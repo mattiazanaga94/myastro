@@ -14,10 +14,10 @@ function info(){ const S=U.S(), p=S&&S.profile?U.person(S.profile):null, m=U.moo
 function build(){
   const i=info(); const Z=MA.zodiac||[];
   el=document.createElement("div"); el.id="intro"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Introduzione");
-  el.innerHTML=`<div class="in-photo" style="background-image:url('${new URL("img/bg2/notte.jpg",location.href).href}')"></div>
+  el.innerHTML=`<div class="in-divine"><div class="in-rays"></div><div class="in-halo"></div></div><div class="in-photo" style="background-image:url('${new URL("img/bg2/notte.jpg",location.href).href}')"></div>
    <canvas class="in-cv"></canvas><div class="in-grain"></div><div class="in-vig"></div>
    <div class="in-gate">
-     <div class="in-orb"><i></i><i></i><i></i></div>
+     <div class="in-star"><i class="h"></i><i class="v"></i><i class="d1"></i><i class="d2"></i><b></b></div>
      <h1 class="in-logo">${"MYASTRO".split("").map((c,k)=>`<span style="--k:${k}">${c}</span>`).join("")}</h1>
      <p class="in-sub">Il cielo che ti somiglia</p>
      <button class="in-enter" type="button"><span>Tocca per entrare</span></button>
