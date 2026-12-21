@@ -33,7 +33,8 @@ if(FINE&&!REDUCE){ const d=document.createElement("div"), r=document.createEleme
   addEventListener("pointerover",e=>{ r.classList.toggle("big",!!(e.target.closest&&e.target.closest("a,button,.card,input,select,textarea,label"))); });
   (function lp(){ rx+=(x-rx)*.16; ry+=(y-ry)*.16; r.style.transform=`translate(${rx.toFixed(1)}px,${ry.toFixed(1)}px)`; requestAnimationFrame(lp); })(); }
 /* dopo ogni pagina */
-function apply(page){ const hero=document.querySelector("#view .hero"); if(hero){ hero.classList.remove("split-in"); split(hero.querySelector("h1")); requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.add("split-in"))); }
+function absImg(){ $$('#view [style*="--img"]').forEach(e=>{ const m=e.getAttribute('style').match(/--img:\s*url\(['"]?([^'")]+)['"]?\)/); if(m&&!/^(https?:|data:|file:)/.test(m[1])) e.style.setProperty('--img',`url("${new URL(m[1],location.href).href}")`); }); }
+function apply(page){ absImg(); const hero=document.querySelector("#view .hero"); if(hero){ hero.classList.remove("split-in"); split(hero.querySelector("h1")); requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.add("split-in"))); }
   vary(); tilt(); magnet(); onS(); if(MA.space&&MA.space.go) MA.space.go(page); }
 const ar=MA.afterRoute; MA.afterRoute=(page,arg)=>{ ar&&ar(page,arg); apply(page); };
 apply((location.hash.replace(/^#\/?/,"")||"home").split("/")[0]);
