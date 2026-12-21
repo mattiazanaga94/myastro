@@ -25,7 +25,7 @@ const av=(p,sz=30)=>`<span class="mp-av" style="--c:${L.color(p.id)};--s:${sz}px
 const meP=()=>{ const p=U.me(); return {id:L.myId(),name:p.name,glyph:p.z?p.z.glyph:"",sign:p.sign||""}; };
 
 /* ---------- le domande di ogni gioco (uguali su tutti i telefoni grazie al seme) ---------- */
-function steps(g){ const r=rnd(g.seed), pl=g.pl||[];
+function steps(g){ if(Array.isArray(g.S)) return g.S; const r=rnd(g.seed), pl=g.pl||[];
   if(g.type==="intesa") return shuf(MA.coupleQuiz,r).map(q=>({q:q[0],opts:q[1]}));
   if(g.type==="probabile") return shuf(MA.chiProbabile,r).slice(0,8).map(x=>({q:"Chi è più probabile che "+x+"?",opts:pl.map(id=>pname(id)),ppl:true}));
   if(g.type==="conosci") return shuf(MA.TRAITQ,r).slice(0,Math.max(4,pl.length*2)).map((q,i)=>({q:q[0],opts:q[1].map(o=>o[0]),subj:pl[i%pl.length]}));
@@ -89,7 +89,12 @@ function qgame(g){ const S=steps(g), k=g.step||0;
   else { if(s.zen) lead=`${esc(pname(s.send))} sta guardando un simbolo`; if(s.subj) lead=s.subj===me?"Rispondi su di te":`Cosa risponderebbe ${esc(pname(s.subj))}?`; body=optsHTML(g,s,k); }
   return `<div class="mp-stage th-${g.type}" data-a="st-${g.n}-${k}"><div class="mp-top"><span class="eyebrow">${esc(title(g))}</span><span class="mp-n">${k+1} / ${S.length}</span></div><div class="mp-prog"><i style="width:${k/S.length*100}%"></i></div>
    ${lead?`<div class="mp-lead">${lead}</div>`:""}<div class="mp-q">${esc(s.q)}</div>${body}
-   <div class="mp-wait">${all?`<div class="mp-verdict" data-a="v-${g.n}-${k}">${verdict(g,s,k)}</div><button class="btn gold" id="mp-next" data-tk="next">${k+1<S.length?"Avanti":"Vedi il risultato"}</button>`:`<span>${vs.filter(p=>ansOf(p.id,k)===undefined).map(p=>`<span class="mp-think" style="--c:${L.color(p.id)}">${esc(p.name)} sta pensando</span>`).join("")}</span>`}</div></div>`; }
+   <div class="mp-wait">${all?`<div class="mp-verdict" data-a="v-${g.n}-${k}">${verdict(g,s,k)}</div>${readyHTML(g,k,S)}`:`<span>${vs.filter(p=>ansOf(p.id,k)===undefined).map(p=>`<span class="mp-think" style="--c:${L.color(p.id)}">${esc(p.name)} sta pensando</span>`).join("")}</span>`}</div></div>`; }
+function readyHTML(g,k,S){ const need=needReady(g), me=L.me.id, mine=!!ansOf(me,readyKey(k)), ok=need.filter(p=>ansOf(p.id,readyKey(k)));
+  const next=k+1<S.length?"la prossima domanda":"il risultato";
+  return `<div class="mp-ready"><div class="mp-rl">${need.map(p=>`<span class="mp-rp ${ansOf(p.id,readyKey(k))?"ok":""}" style="--c:${L.color(p.id)}">${av(p,26)}<small>${ansOf(p.id,readyKey(k))?"pronto":"legge…"}</small></span>`).join("")}</div>
+   ${mine?`<button class="btn ghost" id="mp-unready">In attesa ${need.length-ok.length>0?"di "+need.filter(p=>!ansOf(p.id,readyKey(k))).map(p=>esc(p.name)).join(", "):""} · annulla</button>`:`<button class="btn gold" id="mp-ready" data-tk="ready-${k}">Pronto</button>`}
+   <small class="muted">Si passa a ${next} quando tutti hanno premuto Pronto.</small></div>`; }
 const title=g=>{ const a=ACTS.find(a=>a[0]===g.type); return g.type==="test"?clean(MA.TESTS.find(t=>t.id===g.test).n).split(/ [–-] /)[0]:(a?a[1]:""); };
 function tarot(g){ const d=U.deck, cs=g.cards.map(id=>d.find(c=>c.id===id)); const lab=["Passato","Presente","Futuro"];
   return `<div class="mp-stage"><div class="mp-top"><span class="eyebrow">Tarocchi condivisi</span></div><div class="mp-q">Toccate una carta per girarla: si gira per tutti</div>
@@ -114,7 +119,12 @@ function room(){ const g=L.st.game; let body="";
 const newGame=(type,extra={})=>{ const g={type,n:Date.now()%1e9,seed:Math.random().toString(36).slice(2),step:0,pl:online().map(p=>p.id),...extra};
   if(type==="tarocchi"){ g.cards=shuf(U.deck,rnd(g.seed)).slice(0,3).map(c=>c.id); g.flip=[0,0,0]; }
   if(type==="domande") g.q=Math.floor(Math.random()*MA.deepQ.length);
+  try{ const S=steps(g); if(S.length) g.S=JSON.parse(JSON.stringify(S)); }catch(e){}
   L.send({t:"game",g}); };
+const readyKey=k=>"r"+k, needReady=g=>online().filter(p=>(g.pl||[]).includes(p.id));
+let advSent="";
+function autoAdvance(){ const g=L.st.game; if(!g||!Array.isArray(g.S)) return; const k=g.step||0; if(k>=g.S.length) return; const need=needReady(g); if(!need.length) return;
+  if(!need.every(p=>ansOf(p.id,readyKey(k)))) return; const leader=need.map(p=>p.id).sort()[0]; const tag=g.n+"-"+k; if(leader!==L.me.id||advSent===tag) return; advSent=tag; L.send({t:"gset",s:{step:k+1}}); }
 function bindRoom(){ const v=$("#mp"); if(!v) return;
   v.querySelectorAll("[data-tk]").forEach(b=>b.addEventListener("pointerdown",()=>L.send({t:"tap",id:L.me.id,k:b.dataset.tk}),{passive:true}));
   v.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{ const t=b.dataset.act;
@@ -124,6 +134,9 @@ function bindRoom(){ const v=$("#mp"); if(!v) return;
   v.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{ const g=L.st.game; L.send({t:"ans",id:L.me.id,k:g.step||0,v:+b.dataset.o}); MA.audio.sfx("click"); });
   const on=(id,f)=>{ const e=v.querySelector("#"+id); if(e) e.onclick=f; };
   on("mp-next",()=>{ L.send({t:"gset",s:{step:(L.st.game.step||0)+1}}); MA.audio.sfx("flip"); });
+  on("mp-ready",()=>{ const g=L.st.game; L.send({t:"ans",id:L.me.id,k:readyKey(g.step||0),v:1}); MA.audio.sfx("click"); });
+  on("mp-unready",()=>{ const g=L.st.game; L.send({t:"ans",id:L.me.id,k:readyKey(g.step||0),v:0}); });
+  try{ autoAdvance(); }catch(e){}
   on("mp-back",()=>L.send({t:"game",g:null})); on("mp-back2",()=>L.send({t:"game",g:null}));
   on("mp-again",()=>{ const g=L.st.game; newGame(g.type,g.test?{test:g.test}:{}); });
   on("mp-reshuffle",()=>newGame("tarocchi"));
