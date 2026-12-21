@@ -1,0 +1,40 @@
+/* ===== Sapere ===== */
+.sap-c{display:flex!important;flex-direction:column;justify-content:flex-end;min-height:230px;text-decoration:none;color:inherit}
+.sap-c h3{margin:6px 0 8px;font-size:1.35rem;line-height:1.15}
+.sap-tease{font-size:.85rem;line-height:1.5;margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sap-go{font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:#e8d7ae}
+.sap-fact{display:block;text-decoration:none;color:inherit;margin:8px 0 26px}
+.sap-big{font-family:var(--ff-title);font-size:clamp(1.15rem,3.6vw,1.5rem);line-height:1.4;margin:10px 0}
+.sap-sec h2{margin-bottom:4px}
+.sap-art{max-width:780px;margin:0 auto}
+.sap-hero{position:relative;isolation:isolate;min-height:min(62vh,520px);display:flex;flex-direction:column;justify-content:flex-end;padding:28px 22px;margin:-10px -4px 26px;border-radius:24px;overflow:hidden}
+.sap-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,6,8,.05) 0,rgba(6,6,8,.35) 45%,rgba(6,6,8,.92) 100%),var(--ci) center/cover;animation:sapKen 20s ease-in-out infinite alternate}
+@keyframes sapKen{from{transform:scale(1.02)}to{transform:scale(1.12) translateY(-1%)}}
+.sap-hero h1{font-size:clamp(2.2rem,8vw,4rem);line-height:1.02;margin:8px 0;text-shadow:0 4px 30px rgba(0,0,0,.8)}
+.sap-k{font-family:var(--ff-title);font-style:italic;font-size:1.2rem;color:#e8d7ae;margin:0;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.sap-body p{font-size:1.05rem;line-height:1.85;color:#e6e1d6;margin:0 0 1.2em}
+.sap-body .sap-lead{font-family:var(--ff-title);font-size:1.35rem;line-height:1.6;color:#f4efe4}
+.sap-body .sap-lead::first-letter{float:left;font-size:3.6em;line-height:.85;padding:6px 10px 0 0;color:#e8d7ae}
+.sap-did{margin:30px 0;padding:22px 24px;border-left:2px solid #e8d7ae;background:linear-gradient(90deg,rgba(232,215,174,.1),rgba(232,215,174,0));border-radius:0 16px 16px 0}
+.sap-did p{margin:8px 0 0;font-family:var(--ff-title);font-size:1.2rem;line-height:1.55}
+.sap-src{font-size:.78rem!important;color:#8d877c!important;font-style:italic}
+.sap-nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin:26px 0 10px}
+.sap-nav .btn{max-width:48%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sap-tool{margin:26px 0}
+.sap-t{width:100%;border-collapse:collapse;font-size:.85rem;margin:14px 0}
+.sap-t th{text-align:left;font-weight:500;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#a8a399;padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sap-t td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.06)}
+.sap-t tr.me td,.sap-t td.me{color:#f3dfb0;background:rgba(232,215,174,.1)}
+.sap-t .pos{color:#a9cf9e}.sap-t .neg{color:#e7a6a1}
+.sap-hours{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px;margin-top:12px}
+.sap-hours div{padding:8px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;gap:2px}
+.sap-hours div.me{border-color:#e8d7ae;background:rgba(232,215,174,.14)}
+.sap-hours small{font-size:.66rem;color:#a8a399}
+.sap-stars{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:14px}
+.sap-st{padding:14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.sap-st b{display:block;font-family:var(--ff-title);font-size:1.15rem}.sap-st p{font-size:.85rem!important;margin:6px 0!important;line-height:1.5!important}
+.sap-st small{font-size:.7rem;color:#a8a399}
+@media (max-width:760px){.sap-t{font-size:.78rem}.sap-t th,.sap-t td{padding:6px 4px}.sap-hero{margin:-6px 0 22px;padding:22px 18px}}
+.sap-hero{margin-top:6px!important}
+.sap-body{background:rgba(8,8,10,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.06);border-radius:22px;padding:26px 22px}
+@media (max-width:760px){.sap-body{padding:22px 18px}}

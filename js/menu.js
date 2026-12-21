@@ -46,7 +46,7 @@ const m=$("#m2"); m.innerHTML=`<div class="mbg" id="mbg"></div><div class="mh"><
 <div class="mwrap"><div class="mtop"><div class="eyebrow">Tutto MyAstro</div><h2>Dove vuoi andare?</h2><input class="mq" id="mq" placeholder="Cerca una sezione, un gioco, un test" autocomplete="off"></div>
 <div class="mtabs" id="mtabs"></div><div class="mlist" id="mlist"></div></div>`;
 const bg=$("#mbg"); bg.innerHTML=U.NAV.map((g,i)=>`<div data-i="${i}" style="background-image:url('${abs(MA.IMG[GIMG[i]]||MA.IMG.default)}')"></div>`).join("");
-function feats(id){ const f=(FEAT[id]||[]).map(s=>{ const [l,j]=s.split("|"); return {l,j:j||l,h:"#/"+id}; });
+function feats(id){ const f=(FEAT[id]||(MA.FEATX&&MA.FEATX[id])||[]).map(s=>{ const [l,j]=s.split("|"); return {l,j:j||l,h:"#/"+id}; });
   if(id==="test"&&MA.TESTS) return MA.TESTS.map(t=>({l:clean(t.n).split(/ [–-] /)[0],h:"#/test/"+t.id})).concat(f);
   return f; }
 function draw(q){ q=(q||"").trim().toLowerCase();
