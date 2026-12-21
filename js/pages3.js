@@ -25,14 +25,24 @@ const chosen=id=>[...document.querySelectorAll("#"+id+" .chip.on")].map(c=>c.dat
 const pByName=n=>{ const p=allPeople().find(x=>x.name===n); return p&&p.birth?person(p):{name:n}; };
 
 /* ---------- runner a schermo intero (domande una alla volta, passa-il-telefono) ---------- */
-function runner(seq,done,opt={}){ const el=document.createElement("div"); el.className="runner"; document.body.appendChild(el); let i=0,prev=null; const ans=[]; const multi=new Set(seq.map(s=>s.who)).size>1;
-  const close=()=>{el.remove();}; MA.audio.sfx("magic");
-  const show=()=>{ if(i>=seq.length){ close(); MA.audio.sfx("win"); done(ans); return; } const s=seq[i];
-    if(multi&&s.who!==prev){ prev=s.who; el.innerHTML=`<button class="btn ghost close">✕</button><div class="qbox"><div class="reveal"><div class="rg">📱</div><h2>Passa il telefono a</h2><h1>${esc(s.who)}</h1><p class="muted">${opt.secret?"Non sbirciate: le risposte restano segrete fino alla fine.":"Rispondi d'istinto, non c'è giusto o sbagliato."}</p><button class="btn gold" id="rn-go">Sono ${esc(s.who)}, inizio ✦</button></div></div>`;
-      el.querySelector(".close").onclick=close; $("#rn-go").onclick=show; return; }
-    prev=s.who; el.innerHTML=`<button class="btn ghost close">✕</button><div class="qbox"><div class="who">${esc(s.who||"")}${opt.title?" · "+esc(opt.title):""}</div><div class="q">${esc(s.q)}</div><div class="${s.lik?"lik":"opts"}">${s.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o[0])}</button>`).join("")}</div><div class="bar"><i style="width:${i/seq.length*100}%"></i></div><small class="muted">${i+1} / ${seq.length}</small></div>`;
-    el.querySelector(".close").onclick=close;
-    el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ ans.push({who:s.who,v:s.opts[+b.dataset.k][1],q:s.q,label:s.opts[+b.dataset.k][0]}); MA.audio.sfx("click"); i++; show(); }); };
+function runner(seq,done,opt={}){ const page=(location.hash.replace(/^#\/?/,"")||"home").split("/")[0];
+  const TH={coppia:"rose",fiducia:"rose",intimita:"ember",sfide:"rose",capsula:"rose",album:"rose",test:"gold",sefossi:"lilac",anima:"lilac",giochi:"azure",gruppo:"azure",fortuna:"azure",veggenza:"mist",futuro:"mist",vitepassate:"mist",karma:"lilac"}; const th=TH[page]||"gold";
+  const img=new URL((MA.IMG&&(MA.IMG[page]||MA.IMG.default))||"img/bg2/default.jpg",location.href).href;
+  const el=document.createElement("div"); el.className="runner rn2 th-"+th; el.innerHTML=`<div class="rn-bg" style="background-image:url('${img}')"></div><div class="rn-veil"></div><div class="rn-stage"></div>`; document.body.appendChild(el); requestAnimationFrame(()=>el.classList.add("on"));
+  const stage=el.querySelector(".rn-stage"); let i=0,prev=null,busy=false; const ans=[]; const multi=new Set(seq.map(s=>s.who)).size>1;
+  const X='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const close=()=>{ el.classList.remove("on"); setTimeout(()=>el.remove(),450); }; MA.audio.sfx("magic");
+  const swap=html=>{ const old=stage.querySelector(".rn-card"); const n=document.createElement("div"); n.className="rn-card in"; n.innerHTML=html; if(old){ old.classList.add("out"); setTimeout(()=>old.remove(),420); } stage.appendChild(n); return n; };
+  const head=()=>`<div class="rn-top"><div class="rn-seg">${seq.length<=24?seq.map((_,k)=>`<i class="${k<i?"done":k===i?"now":""}"></i>`).join(""):`<b style="width:${i/seq.length*100}%"></b>`}</div><span class="rn-n">${i+1}/${seq.length}</span><button class="rn-x" aria-label="Chiudi">${X}</button></div>`;
+  const show=()=>{ busy=false; if(i>=seq.length){ close(); MA.audio.sfx("win"); done(ans); return; } const s=seq[i];
+    if(multi&&s.who!==prev){ prev=s.who; const c=swap(`<div class="rn-top"><span></span><button class="rn-x" aria-label="Chiudi">${X}</button></div><div class="rn-pass"><div class="rn-av">${esc(String(s.who||"?").trim()[0]||"?")}</div><div class="rn-who">Passa il telefono a</div><h2>${esc(s.who)}</h2><p>${opt.secret?"Non sbirciate: le risposte restano segrete fino alla fine.":"Rispondi d'istinto, non c'è giusto o sbagliato."}</p><button class="rn-go">Inizio</button><a class="rn-far" href="#/live">Siete lontani? Giocate ognuno dal suo telefono</a></div>`);
+      c.querySelector(".rn-x").onclick=close; c.querySelector(".rn-go").onclick=show; c.querySelector(".rn-far").onclick=close; return; }
+    prev=s.who; const long=s.opts.some(o=>String(o[0]).length>26);
+    const c=swap(`${head()}<div class="rn-meta">${esc(s.who||"")}${opt.title?`<span>${esc(opt.title)}</span>`:""}</div><div class="rn-q">${esc(s.q)}</div>
+      ${s.lik?`<div class="rn-lik">${s.opts.map((o,k)=>`<button class="opt" data-k="${k}" style="--k:${k}" aria-label="${esc(o[0])}"><i></i></button>`).join("")}</div><div class="rn-likl"><span>${esc(s.opts[0][0])}</span><span>${esc(s.opts[s.opts.length-1][0])}</span></div>`
+      :`<div class="rn-opts ${long||s.opts.length<3?"one":""}">${s.opts.map((o,k)=>`<button class="opt" data-k="${k}" style="--k:${k}"><em>${"ABCDEFGHIJ"[k]}</em><span>${esc(o[0])}</span></button>`).join("")}</div>`}`);
+    c.querySelector(".rn-x").onclick=close;
+    c.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ if(busy) return; busy=true; b.classList.add("pick"); ans.push({who:s.who,v:s.opts[+b.dataset.k][1],q:s.q,label:s.opts[+b.dataset.k][0]}); MA.audio.sfx("click"); i++; setTimeout(show,340); }); };
   show(); }
 MA.v2.runner=runner;
 

@@ -27,7 +27,7 @@ const svg=k=>`<svg viewBox="0 0 24 24">${I[k]}</svg>`;
 /* ---------- barra in alto, menu, barra in basso ---------- */
 document.body.insertAdjacentHTML("beforeend",`<header class="topbar"><div class="wm" id="wm">MyAstro</div><button class="mb" id="mb" aria-label="Apri il menu">Menu <i></i></button></header>
 <div id="m2" aria-hidden="true"></div>
-<nav class="bbar"><a href="#/home" data-t="home">${svg("home")}Oggi</a><a href="#/tarocchi" data-t="tarocchi">${svg("card")}Oracoli</a><a href="#/giochi" data-t="giochi"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.1"/><circle cx="15" cy="15" r="1.1"/><circle cx="15" cy="9" r="1.1"/><circle cx="9" cy="15" r="1.1"/></svg>Giochi</a><a href="#/test" data-t="test">${svg("moon")}Test</a><a href="#/coppia" data-t="coppia">${svg("two")}Coppia</a></nav>`);
+<nav class="bbar"><a href="#/home" data-t="home">${svg("home")}Oggi</a><a href="#/tarocchi" data-t="tarocchi">${svg("card")}Oracoli</a><a href="#/giochi" data-t="giochi"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.1"/><circle cx="15" cy="15" r="1.1"/><circle cx="15" cy="9" r="1.1"/><circle cx="9" cy="15" r="1.1"/></svg>Giochi</a><a href="#/live" data-t="live"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c.8-3 2.7-4.5 5-4.5s4.2 1.5 5 4.5M11 19c.8-3 2.7-4.5 5-4.5s4.2 1.5 5 4.5"/></svg>Insieme</a><a href="#/coppia" data-t="coppia">${svg("two")}Coppia</a></nav>`);
 const strip=s=>clean(s).trim();
 let cur="home";
 $("#wm").onclick=()=>{location.hash="#/home";};
@@ -39,12 +39,12 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.ta
 function reveal(){ document.querySelectorAll("#view .section,#view .panel,#view .grid>.card,#view .two>*").forEach((el,i)=>{ if(el.closest(".hero")||el.classList.contains("rv")) return; el.classList.add("rv"); el.style.transitionDelay=((i%4)*70)+"ms"; io.observe(el); }); }
 
 /* ---------- dopo ogni pagina ---------- */
-const GROUPS=[["Il tuo cielo","oroscopo","Oroscopo, tema natale, luna, eventi"],["Coppia e amore","coppia","Sinastria, sfide, album, intimità"],["Gruppo, giochi e test","test","Talenti, personalità, fortuna"],["Oracoli e veggenza","tarocchi","Tarocchi, rune, I Ching, futuro"],["Conoscenza","zodiaco","Zodiaco, pianeti, numeri, chakra"],["Il mondo","tradizioni","Tradizioni, storia, scienza, biblioteca"]];
+const GROUPS=[["Insieme a distanza","live","Fino a 6 telefoni in diretta: giochi, test, tarocchi"],["Il tuo cielo","oroscopo","Oroscopo, tema natale, luna, eventi"],["Coppia e amore","coppia","Sinastria, sfide, album, intimità"],["Gruppo, giochi e test","test","Talenti, personalità, fortuna"],["Oracoli e veggenza","tarocchi","Tarocchi, rune, I Ching, futuro"],["Conoscenza","zodiaco","Zodiaco, pianeti, numeri, chakra"],["Il mondo","tradizioni","Tradizioni, storia, scienza, biblioteca"]];
 const ar=MA.afterRoute; MA.afterRoute=(page,arg)=>{ ar&&ar(page,arg); cur=page; onScroll();
   document.querySelectorAll(".bbar [data-t]").forEach(a=>a.classList.toggle("on",a.dataset.t===page));
   const h=document.querySelector("#view .hero"); if(h){ const img=MA.IMG[page]||MA.IMG.default; h.style.setProperty("--img",`url("${new URL(img,location.href).href}")`); if(page==="home"){ h.classList.add("home"); h.insertAdjacentHTML("beforeend",'<div class="scroll-cue"></div>'); } }
   if(page==="home"){ const secs=[...document.querySelectorAll("#view .section")]; const ex=secs.find(s=>/Esplora/.test(s.textContent.slice(0,40)));
-    if(ex) ex.outerHTML=`<div class="section"><div class="eyebrow">Esplora</div><h2>Sei mondi da attraversare</h2><div class="grid" style="--min:300px">${GROUPS.map(([g,id,d])=>`<a class="card img-card" href="#/${id}" style="--img:url('${MA.IMG[id]||MA.IMG.default}');min-height:420px"><div class="eyebrow">${d}</div><h3>${g}</h3></a>`).join("")}</div></div>`; }
+    if(ex) ex.outerHTML=`<div class="section"><div class="eyebrow">Esplora</div><h2>Sette mondi da attraversare</h2><div class="grid" style="--min:300px">${GROUPS.map(([g,id,d])=>`<a class="card img-card" href="#/${id}" style="--img:url('${MA.IMG[id]||MA.IMG.default}');min-height:420px"><div class="eyebrow">${d}</div><h3>${g}</h3></a>`).join("")}</div></div>`; }
   scrub(document.getElementById("view")); reveal(); };
 
 scrub(document.body); U.route();

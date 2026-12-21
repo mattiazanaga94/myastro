@@ -14,7 +14,7 @@ const FEAT={
  anima:["Raccontati in 16 domande|16 domande"],
  coppia:["Sinastria e compatibilità|Il partner","Test d'intesa","Attività di coppia"],
  capsula:["Le vostre capsule"],
- live:["Crea una stanza","Entra in una stanza"],
+ live:["Test d'intesa|","Chi è più probabile|","Quanto mi conosci|","Test insieme|","Se fossi…|","Fiducia e amore|","Telepatia|","Tarocchi condivisi|","Ruota della fortuna|","Dadi e moneta|","Domande profonde|"],
  giochi:["Chi è più probabile","Quanto mi conosci","Ruota della fortuna","Il più fortunato oggi|più fortunato","Moneta del destino","Carta alta del destino","Dadi della sfida"],
  fortuna:["Palla di cristallo","Biscotto della fortuna","Numeri fortunati","Superstizioni"],
  gruppo:["Membri del gruppo|Membri","Giochi di gruppo"],
@@ -38,7 +38,7 @@ const FEAT={
  scienza:["Test di Carlson|Carlson","Effetto Barnum","Precessione","Perché ci crediamo"],
  biblioteca:["Classici dell'astrologia","Tarocchi e oracoli","Testi sacri"],
  crediti:["Immagini","Dati e calcoli"]};
-const GIMG=["home","coppia","giochi","tarocchi","pianeti","tradizioni"];
+const GIMG=["home","live","coppia","giochi","tarocchi","pianeti","tradizioni"];
 const pageOf=()=>(location.hash.replace(/^#\/?/,"")||"home").split("/")[0];
 const groupOf=id=>Math.max(0,U.NAV.findIndex(g=>g[1].some(x=>x[0]===id)));
 let tab=0;
@@ -57,7 +57,7 @@ function draw(q){ q=(q||"").trim().toLowerCase();
   const html=groups.flatMap(([g,it])=>it.map(([id,,lab])=>{ const L=clean(lab); let fs=feats(id);
     const hit=!q||L.toLowerCase().includes(q); if(q){ fs=fs.filter(f=>f.l.toLowerCase().includes(q)); if(!hit&&!fs.length) return ""; }
     const more=fs.length>6&&!q?fs.length-6:0; const show=more?fs.slice(0,6):fs;
-    return `<div class="msec${id===cur?" cur":""}" style="--img:url('${abs(MA.IMG[id]||MA.IMG.default)}');--d:${Math.min(k++,14)*45}ms">
+    return `<div class="msec${id===cur?" here":""}" style="--img:url('${abs(MA.IMG[id]||MA.IMG.default)}');--d:${Math.min(k++,14)*45}ms">
       <a class="mt" href="#/${id}"><span class="mg">${esc(g)}</span><b>${esc(L)}</b><span class="mn">${fs.length?fs.length+(fs.length===1?" funzione":" funzioni"):"Apri"}</span><i class="ma"></i></a>
       ${show.length?`<div class="mfs">${show.map(f=>`<a href="${f.h}" data-j="${esc(f.j||"")}">${esc(f.l)}</a>`).join("")}${more?`<a href="#/${id}" class="mmore">+${more}</a>`:""}</div>`:""}</div>`; })).join("");
   $("#mlist").innerHTML=html||`<p class="mnone">Nessun risultato per “${esc(q)}”.</p>`; }
@@ -76,4 +76,15 @@ MA.jump=()=>{ const j=sessionStorage.getItem("ma.jump"); if(!j) return; sessionS
     const box=el.closest(".panel,.card,.section")||el; box.querySelectorAll(".rv").forEach(x=>x.classList.add("in")); box.classList.add("in");
     const y=box.getBoundingClientRect().top+scrollY-84; scrollTo({top:y,behavior:"smooth"}); box.classList.add("flash"); setTimeout(()=>box.classList.remove("flash"),1800); },450); };
 const ar=MA.afterRoute; MA.afterRoute=(page,arg)=>{ ar&&ar(page,arg); MA.jump(); };
+})();
+/* ===== tasto indietro unico, sempre nello stesso posto (in alto a sinistra) ===== */
+(function(){
+const tb=document.querySelector(".topbar"); if(!tb) return;
+const b=document.createElement("button"); b.className="tb-back"; b.setAttribute("aria-label","Indietro"); b.innerHTML='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Indietro</span>';
+tb.insertBefore(b,tb.firstChild); let target=null, depth=0;
+addEventListener("hashchange",()=>depth++);
+b.onclick=()=>{ MA.audio.sfx&&MA.audio.sfx("click"); if(target){ location.hash=target; return; } if(depth>0&&history.length>1){ depth-=2; history.back(); } else location.hash="#/home"; };
+const ar=MA.afterRoute; MA.afterRoute=(page,arg)=>{ ar&&ar(page,arg);
+  const inl=document.querySelector("#view a.back"); target=inl?inl.getAttribute("href"):(arg?"#/"+page:null); if(inl) inl.style.display="none";
+  document.body.classList.toggle("has-back",page!=="home"&&page!=="benvenuto"); };
 })();

@@ -175,7 +175,8 @@ A.notte=()=>document.querySelectorAll("[data-ns]").forEach(c=>c.onclick=()=>nigh
 /* ================= MENU: portale a schermo intero + barra in basso ================= */
 const NAVN=[
  ["Il tuo cielo",[["home","✦","Home"],["mattino","☀️","Il mio mattino"],["oroscopo","☉","Oroscopo"],["tema","🪐","Tema natale"],["luna","☽","Luna e diario"],["eventi","🌠","Eventi astrali"],["notte","🌙","Modalità notte"],["profilo","👤","Profilo e badge"],["anima","🪞","Profilo profondo"]]],
- ["Coppia e amore",[["coppia","💞","Coppia"],["sfide","🎯","Sfida del giorno"],["album","📸","Album della relazione"],["capsula","⏳","Capsula del tempo"],["fiducia","🤝","Fiducia e amore"],["intimita","🔥","Intimità 18+"],["live","📡","Live a distanza"]]],
+ ["Insieme a distanza",[["live","📡","Gioca a distanza"]]],
+ ["Coppia e amore",[["coppia","💞","Coppia"],["sfide","🎯","Sfida del giorno"],["album","📸","Album della relazione"],["capsula","⏳","Capsula del tempo"],["fiducia","🤝","Fiducia e amore"],["intimita","🔥","Intimità 18+"]]],
  ["Gruppo, giochi e test",[["test","🧪","Centro test"],["sefossi","🦋","Se fossi…"],["giochi","🎲","Giochi e fortuna"],["fortuna","🍀","Fortuna e sfera"],["gruppo","👥","Gruppo e famiglia"],["karma","🕸️","Mappa karmica"],["domande","💬","Domande profonde"]]],
  ["Oracoli e veggenza",[["tarocchi","🃏","Tarocchi"],["rune","ᚱ","Rune"],["iching","☯","I Ching"],["oracoli","🔮","Altri oracoli"],["veggenza","👁️","Veggenza ed ESP"],["futuro","🔭","Il tuo futuro"],["vitepassate","🏺","Vite passate"],["sogni","🌌","Sogni"]]],
  ["Conoscenza",[["zodiaco","♈","Zodiaco"],["pianeti","♄","Pianeti e case"],["elementi","🜂","Elementi e Cina"],["numerologia","🔢","Numerologia"],["chakra","🪷","Chakra"],["mano","✋","Chiromanzia"],["archetipi","🎭","Archetipi"],["cristalli","💎","Cristalli"],["mandala","🌀","Mandala e sigilli"],["fengshui","🧭","Feng Shui e colori"],["olistica","🌿","Salute olistica"],["suoni","🎶","Suoni e frequenze"]]],
