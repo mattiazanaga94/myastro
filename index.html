@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MyAstro – Il portale delle stelle</title>
+<meta name="theme-color" content="#07051a">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+</head>
+<body>
+<canvas id="sky"></canvas>
+<button class="btn ghost menu-btn" id="menu" aria-label="Menu">☰</button>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="orb"></div><b>MyAstro</b></div>
+    <nav class="nav" id="nav"></nav>
+  </aside>
+  <main class="main" id="view"></main>
+</div>
+<script>if(/^#\/(live|sfide)\//.test(location.hash)) sessionStorage.setItem("myastro.after",location.hash);</script>
+<script src="js/data/zodiac.js"></script>
+<script src="js/data/planets.js"></script>
+<script src="js/data/tarot.js"></script>
+<script src="js/data/esoteric.js"></script>
+<script src="js/data/world.js"></script>
+<script src="js/data/generator.js"></script>
+<script src="js/data/events.js"></script>
+<script src="js/data/expand.js"></script>
+<script src="js/data/images.js"></script>
+<script src="js/data/tests.js"></script>
+<script src="js/data/more.js"></script>
+<script src="js/astro.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/live.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pages2.js"></script>
+<script src="js/pages3.js"></script>
+<script src="js/pages4.js"></script>
+<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js");</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+// Eventi astrali e ricorrenze culturali (fonti: NASA eclipse.gsfc.nasa.gov, timeanddate.com, MOM Singapore)
+MA.astroEvents = [
+ ["2026-12-21","☀️","Solstizio d'inverno","La notte più lunga dell'anno nell'emisfero nord: da qui la luce torna a crescere. Celebrato come Yule, Dongzhi in Cina e Natale del Sole Invitto a Roma.","Rinascita della luce, intenzioni per il nuovo ciclo."],
+ ["2026-12-22","🌠","Sciame delle Ursidi (picco)","Piccolo sciame (5-10 meteore/ora) legato alla cometa 8P/Tuttle.","Esprimi un desiderio legato alla casa."],
+ ["2027-01-03","🌠","Quadrantidi (picco)","Uno degli sciami più intensi ma brevi (fino a 100/ora per poche ore).","Nuovi inizi, energia per l'anno."],
+ ["2027-02-06","🌑","Eclissi anulare di Sole","Visibile in Sud America e Africa: l'anello di fuoco. Coincide con il Capodanno cinese.","Nuovo inizio con un 'anello' di luce: chiusure e aperture."],
+ ["2027-02-20","🌕","Eclissi penumbrale di Luna","Visibile anche dall'Europa: la Luna si scurisce leggermente (massimo 23:13 UT).","Rilascio emotivo delicato."],
+ ["2027-03-20","🌸","Equinozio di primavera","Giorno e notte uguali; il Sole entra in Ariete: capodanno astrologico (in Italia il 21 marzo dopo mezzanotte).","Semina, nuovi progetti, Nowruz persiano."],
+ ["2027-04-22","🌠","Liridi","Sciame primaverile dalla cometa Thatcher.","Comunicazione e ispirazione."],
+ ["2027-05-06","🌠","Eta Aquaridi","Detriti della cometa di Halley.","Visione del futuro."],
+ ["2027-06-21","🌞","Solstizio d'estate","Il giorno più lungo. Feste di San Giovanni, notte delle streghe e delle erbe.","Pienezza, gioia, rituali di fuoco."],
+ ["2027-07-18","🌕","Eclissi penumbrale di Luna","Visibile in Asia, Australia, Africa orientale.","Lasciare andare."],
+ ["2027-08-02","🌘","ECLISSI TOTALE DI SOLE","L'eclissi del secolo: oltre 6 minuti di totalità a Luxor (Egitto); visibile come totale nel sud della Spagna, Marocco, Libia, Egitto, Arabia. Parziale in Italia.","Evento potentissimo: svolte del destino."],
+ ["2027-08-12","🌠","Perseidi","Le 'lacrime di San Lorenzo', fino a 100 meteore/ora.","Desideri d'estate."],
+ ["2027-08-17","🌕","Eclissi penumbrale di Luna","Visibile in Europa occidentale e Americhe.","Equilibrio emotivo."],
+ ["2027-09-23","🍂","Equinozio d'autunno","Il Sole entra in Bilancia: equilibrio e raccolto.","Gratitudine e bilanci."],
+ ["2027-10-21","🌠","Orionidi","Altro sciame dalla cometa di Halley.","Intuizioni."],
+ ["2027-11-17","🌠","Leonidi","Celebri per le grandi 'tempeste' storiche (1833, 1966).","Coraggio."],
+ ["2027-12-14","🌠","Geminidi","Lo sciame più ricco dell'anno (120/ora), dall'asteroide 3200 Phaethon.","Chiudere l'anno con desideri."]
+];
+MA.festivals = [
+ ["2026-12-25","🎄","Natale","Nascita di Gesù; la data riprende la festa romana del Sole Invitto e il solstizio."],
+ ["2026-12-31","🎆","San Silvestro","Lenticchie, intimo rosso, botti per scacciare gli spiriti: tutte usanze di buon auspicio."],
+ ["2027-01-06","⭐","Epifania","I Magi, astrologi dall'Oriente, seguono la stella. In Italia arriva la Befana."],
+ ["2027-02-06","🧧","Capodanno cinese – Anno della Capra di Fuoco","Festa di Primavera: buste rosse, lanterne, fuochi per scacciare il mostro Nian."],
+ ["2027-02-20","🏮","Festa delle Lanterne","Chiude il Capodanno cinese con la prima luna piena."],
+ ["2027-02-02","🕯️","Candelora / Imbolc","Festa della luce: celtica (Imbolc, dea Brigid) e cristiana (presentazione al Tempio)."],
+ ["2027-03-10","🌙","Eid al-Fitr","Fine del Ramadan, il mese di digiuno islamico (data indicativa, dipende dall'avvistamento della luna)."],
+ ["2027-03-21","🌷","Nowruz","Capodanno persiano all'equinozio, Patrimonio UNESCO: la tavola delle 7 'S' (Haft-sin)."],
+ ["2027-03-28","🐣","Pasqua","Cade la domenica dopo la prima luna piena di primavera: una festa calcolata sul cielo!"],
+ ["2027-04-30","🔥","Notte di Valpurga / Beltane","Fuochi per l'arrivo dell'estate celtica e la fertilità."],
+ ["2027-05-20","☸️","Vesak","Nascita, illuminazione e morte del Buddha, nel plenilunio di maggio."],
+ ["2027-06-24","🌿","San Giovanni","Notte magica: erbe raccolte, rugiada, 'acqua di San Giovanni' per la fortuna."],
+ ["2027-08-15","☀️","Ferragosto","Dalle Feriae Augusti romane all'Assunzione di Maria."],
+ ["2027-09-15","🥮","Festa di Metà Autunno","Si ammira la luna piena mangiando i mooncake; leggenda della dea lunare Chang'e."],
+ ["2027-10-28","🪔","Diwali","Festa indù delle luci: vittoria della luce sulle tenebre, devozione a Lakshmi, dea della prosperità."],
+ ["2027-10-31","🎃","Samhain / Halloween","Capodanno celtico: il velo tra i mondi si assottiglia."],
+ ["2027-11-01","💀","Ognissanti e Día de Muertos","In Messico si onorano i defunti con altari, calendule e teschi di zucchero."],
+ ["2027-12-21","❄️","Yule","Solstizio d'inverno nella tradizione nordica: il ceppo, il vischio, il ritorno del sole."]
+];
