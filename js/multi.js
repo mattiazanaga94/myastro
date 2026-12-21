@@ -145,10 +145,11 @@ function syncAnims(){ const g=L.st&&L.st.game; if(!g) return;
     if(!first){ const prev=g.spin.deg-360*5-((360-g.spin.seg*45-22.5)); wd.style.transition="none"; wd.style.transform=`rotate(${prev}deg)`; void wd.offsetWidth; wd.style.transition="transform 4.6s cubic-bezier(.12,.75,.12,1)"; wd.style.transform=`rotate(${g.spin.deg}deg)`; const r=$("#mp-wres"); if(r){ r.style.opacity=0; setTimeout(()=>{ r.style.opacity=1; MA.audio.sfx("win"); },4600); } MA.audio.sfx("magic"); } }
   const di=$("#mp-dice"); if(di&&g.roll&&g.roll.n!==lastRoll){ lastRoll=g.roll.n; di.classList.remove("roll"); void di.offsetWidth; di.classList.add("roll"); MA.audio.sfx("flip"); } }
 let lastSig="";
+function stbar(v){ let e=v.querySelector("#mp-st"); if(!e){ e=document.createElement("div"); e.id="mp-st"; e.className="mp-st"; v.prepend(e); } e.textContent=L.status||""; e.hidden=!L.status; }
 function render(force){ const v=$("#mp"); if(!v||!location.hash.startsWith("#/live")) return;
-  if(!L.st){ if(v.dataset.mode!=="lobby"||force){ v.dataset.mode="lobby"; v.innerHTML=lobby(location.hash.split("/")[2]); bindLobby(); } return; }
-  const sig=JSON.stringify([L.st.players,L.st.game,L.st.answers,L.st.chat.length]); if(sig===lastSig&&!force) return; lastSig=sig;
-  const y=scrollY; v.dataset.mode="room"; v.innerHTML=room(); stamp(v); bindRoom(); syncAnims(); if(Math.abs(scrollY-y)>2) scrollTo(0,y); }
+  if(!L.st){ if(v.dataset.mode!=="lobby"||force){ v.dataset.mode="lobby"; v.innerHTML=lobby(location.hash.split("/")[2]); bindLobby(); } stbar(v); return; }
+  const sig=JSON.stringify([L.st.players.map(p=>[p.id,p.name,p.on]),L.st.game,L.st.answers,L.st.chat.length]); if(sig===lastSig&&!force){ stbar(v); return; } lastSig=sig;
+  const y=scrollY; v.dataset.mode="room"; v.innerHTML=room(); stamp(v); bindRoom(); syncAnims(); stbar(v); if(Math.abs(scrollY-y)>2) scrollTo(0,y); }
 /* tocchi degli altri in diretta */
 L.onTap=m=>{ if(m.id===L.me?.id) return; const el=document.querySelector(`[data-tk="${m.k}"]`); if(!el) return; const r=document.createElement("span"); r.className="mp-ripple"; r.style.setProperty("--c",L.color(m.id)); r.textContent=pname(m.id); el.appendChild(r); setTimeout(()=>r.remove(),1300); };
 L.onFx=m=>{ const f=document.createElement("div"); f.className="mp-float"; f.textContent=m.s; f.style.setProperty("--c",L.color(m.id)); f.style.left=(12+Math.random()*76)+"%"; document.body.appendChild(f); setTimeout(()=>f.remove(),2600); if(m.id!==L.me?.id) MA.audio.sfx("hover"); };
@@ -159,5 +160,5 @@ function bindLobby(){ const msg=t=>{ const e=$("#lv-msg"); if(e) e.innerHTML=`<p
   const j2=$("#lv-join2"); if(j2) j2.onclick=()=>join(location.hash.split("/")[2]);
   const ci=$("#lv-code"); if(ci){ ci.oninput=()=>{ ci.value=ci.value.toUpperCase().replace(/[^A-Z0-9]/g,""); if(ci.value.length===5) jb.focus(); }; ci.onkeydown=e=>{ if(e.key==="Enter") join(ci.value); }; } }
 P.live=()=>`<div id="mp"></div>`;
-A.live=()=>{ L.onUpdate=()=>render(); lastSig=""; render(true); };
+A.live=()=>{ L.onUpdate=()=>render(); lastSig=""; render(true); if(!L.st&&!L.peer&&L.saved&&L.saved()){ const p=L.resume(meP()); render(); p&&p.then(()=>render(true)); } };
 })();

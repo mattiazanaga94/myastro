@@ -5,7 +5,7 @@ const clean=s=>String(s).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\
 const abs=u=>new URL(u,location.href).href;
 /* funzioni dentro ogni sezione: "Etichetta|testo da cercare nella pagina" */
 const FEAT={
- home:["Carta del giorno","La Luna di oggi|Gibbosa","Oggi per te","Prossimo evento"],
+ home:["Carta del giorno","La Luna di oggi|@a[href=\"#/luna\"]","Oggi per te","Prossimo evento"],
  mattino:["Promemoria del mattino","Widget sulla Home|schermata Home"],
  luna:["Prossimi 30 giorni","Diario lunare"],
  eventi:["Calendario degli eventi|Eventi astrali","Solstizi ed equinozi|Solstizio","Eclissi|Eclissi","Stelle cadenti|Perseidi"],
@@ -72,7 +72,7 @@ $("#mlist").addEventListener("click",e=>{ const a=e.target.closest("a"); if(!a) 
 addEventListener("keydown",e=>{ if(e.key==="Escape"&&m.classList.contains("on")) close(); },true);
 /* salta alla funzione scelta nella pagina */
 MA.jump=()=>{ const j=sessionStorage.getItem("ma.jump"); if(!j) return; sessionStorage.removeItem("ma.jump"); const n=j.toLowerCase();
-  setTimeout(()=>{ const el=[...document.querySelectorAll("#view h2,#view h3,#view h4")].find(h=>h.textContent.toLowerCase().includes(n)); if(!el) return;
+  setTimeout(()=>{ const el=j[0]==="@"?document.querySelector("#view "+j.slice(1)):[...document.querySelectorAll("#view h2,#view h3,#view h4")].find(h=>h.textContent.toLowerCase().includes(n))||[...document.querySelectorAll("#view .eyebrow,#view label")].find(h=>h.textContent.toLowerCase().includes(n)); if(!el) return;
     const box=el.closest(".panel,.card,.section")||el; box.querySelectorAll(".rv").forEach(x=>x.classList.add("in")); box.classList.add("in");
     const y=box.getBoundingClientRect().top+scrollY-84; scrollTo({top:y,behavior:"smooth"}); box.classList.add("flash"); setTimeout(()=>box.classList.remove("flash"),1800); },450); };
 const ar=MA.afterRoute; MA.afterRoute=(page,arg)=>{ ar&&ar(page,arg); MA.jump(); };

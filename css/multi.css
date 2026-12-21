@@ -149,3 +149,6 @@
 .mp-o .mp-dots{position:absolute;right:8px;top:-8px;margin:0}
 .mp-opts{padding-top:6px}
 .mp-o.lk .mp-dots{position:static}
+.mp-st{position:sticky;top:64px;z-index:5;margin:0 auto 12px;max-width:560px;padding:10px 16px;border-radius:999px;background:rgba(20,16,10,.92);border:1px solid rgba(230,217,189,.35);color:#e6d9bd;font-size:.85rem;text-align:center;letter-spacing:.02em;animation:mpst 1.6s ease-in-out infinite alternate}
+.mp-st[hidden]{display:none}
+@keyframes mpst{from{box-shadow:0 0 0 rgba(230,217,189,0)}to{box-shadow:0 0 22px rgba(230,217,189,.25)}}

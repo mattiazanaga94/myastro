@@ -276,7 +276,7 @@ A.veggenza=()=>{ const Z=MA.zener; let n=0,h=0,on=false;
     pd.animate(anim,{duration:1400,iterations:3,easing:"ease-in-out"}); MA.audio.sfx("magic"); $("#pd-out").textContent="…"; setTimeout(()=>$("#pd-out")&&($("#pd-out").textContent=["Il pendolo oscilla: SÌ","Il pendolo vibra fermo: NO","Il pendolo gira in cerchio: NON ANCORA / riformula"][k]),4200); };
   $("#sc-go").onclick=()=>{ const f=document.createElement("div"); f.className="fullblack"; f.innerHTML=`<div style="width:60vmin;height:60vmin;border-radius:50%;background:radial-gradient(circle at 50% 55%,#1a1030,#000 70%);box-shadow:0 0 120px #2a1650 inset" id="sc-m"></div><p style="position:fixed;bottom:30px;color:#555;text-align:center;width:100%">Respira lentamente, rilassa lo sguardo… tocca per uscire · <span id="sc-t">3:00</span></p>`;
     document.body.appendChild(f); MA.audio.setMood("meditazione"); f.requestFullscreen&&f.requestFullscreen().catch(()=>{}); let t=180; const m=f.querySelector("#sc-m"); const iv=setInterval(()=>{t--; f.querySelector("#sc-t").textContent=`${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`; m.style.opacity=.75+Math.random()*.25; if(t<=0) end();},1000);
-    const end=()=>{clearInterval(iv); f.remove(); document.fullscreenElement&&document.exitFullscreen().catch(()=>{}); $("#sc-note").focus();}; f.onclick=end; }; };
+    const end=()=>{clearInterval(iv); f.remove(); document.fullscreenElement&&document.exitFullscreen().catch(()=>{}); const sn=$("#sc-note"); sn&&sn.focus();}; f.onclick=end; }; };
 
 /* ================= FUTURO ================= */
 let futN=0;

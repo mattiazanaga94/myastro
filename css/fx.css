@@ -88,3 +88,9 @@ body.has3d #view .section>p,body.has3d #view .section>.muted,.hero p{color:#e4df
 .muted{color:#b5b0a6!important}
 body.has3d .hero::after{background:linear-gradient(180deg,rgba(5,5,6,.5) 0%,rgba(5,5,6,.1) 30%,rgba(5,5,6,.35) 70%,rgba(5,5,6,.55) 100%),linear-gradient(90deg,rgba(5,5,6,.7) 0%,rgba(5,5,6,0) 70%)!important}
 .hero h1,.hero p{position:relative}
+/* debug: niente elementi più larghi dello schermo */
+.form-row>*{min-width:0;max-width:100%}
+.two>*,.grid>*{min-width:0}
+#view canvas,#view svg,#view img,#view input,#view select,#view textarea{max-width:100%}
+@media (max-width:760px){.form-row>div,.form-row>label{flex:1 1 100%!important}.two{grid-template-columns:minmax(0,1fr)!important}}
+@media (min-width:761px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}

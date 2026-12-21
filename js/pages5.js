@@ -10,17 +10,18 @@ Object.entries({zodiaco:"storia",numerologia:"scienza",chakra:"anima",mano:"mano
 /* ---------- niente emoji: restano solo i simboli astrologici veri ---------- */
 const KEEP=/^[\u2648-\u2653\u2609\u263D\u263E\u263F\u2640\u2642-\u2647\u260A\u260B\u2726\u2727\u2605\u2606\u262F\u26CE]/;
 const EMO=/(?:\p{Extended_Pictographic}|\p{Regional_Indicator}|[\u{1F3FB}-\u{1F3FF}])(?:\uFE0F|\uFE0E|\u20E3|\u200D\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*/gu;
-const clean=t=>t.replace(EMO,m=>KEEP.test(m)?m[0]+"\uFE0E":"").replace(/\uFE0F/g,"");
+const clean=t=>t.replace(/[\u{1F700}-\u{1F77F}]/gu,"").replace(EMO,m=>KEEP.test(m)?m[0]+"\uFE0E":"").replace(/\uFE0F/g,"");
 const SKIP=new Set(["SCRIPT","STYLE","TEXTAREA","INPUT","CODE"]);
 function scrub(root){ if(!root) return; if(root.nodeType===3){ fix(root); return; } if(root.nodeType!==1||SKIP.has(root.tagName)) return;
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>SKIP.has(n.parentNode&&n.parentNode.tagName)?2:1}); const L=[]; while(w.nextNode()) L.push(w.currentNode); L.forEach(fix);
   root.querySelectorAll&&root.querySelectorAll("[placeholder],[title]").forEach(e=>{ ["placeholder","title"].forEach(a=>{ const v=e.getAttribute(a); if(v&&EMO.test(v)) e.setAttribute(a,clean(v)); EMO.lastIndex=0; }); }); }
-function fix(n){ const v=n.nodeValue; if(!v) return; EMO.lastIndex=0; if(!EMO.test(v)) return; EMO.lastIndex=0; const c=clean(v); if(c===v) return; n.nodeValue=c; const p=n.parentElement;
+function fix(n){ const v=n.nodeValue; if(!v) return; EMO.lastIndex=0; if(!EMO.test(v)&&!/[\u{1F700}-\u{1F77F}]/u.test(v)) return; EMO.lastIndex=0; const c=clean(v); if(c===v) return; n.nodeValue=c; const p=n.parentElement;
   if(p&&!c.trim()&&!p.textContent.trim()&&!p.querySelector("img,svg,canvas,input,select,textarea")) p.classList.add("ma-empty"); }
 MA.scrub=scrub;
 new MutationObserver(ms=>ms.forEach(m=>{ if(m.type==="characterData") fix(m.target); else m.addedNodes.forEach(scrub); })).observe(document.body,{childList:true,subtree:true,characterData:true});
 
 /* ---------- icone sottili (SVG) ---------- */
+Object.keys(MA.IMG).forEach(k=>{ try{ MA.IMG[k]=new URL(MA.IMG[k],location.href).href; }catch(e){} });
 const I={home:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',card:'<rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M12 8.5l2 3.5-2 3.5-2-3.5z"/>',menu:'<path d="M4 9h16M4 15h10"/>',moon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',two:'<circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24">${I[k]}</svg>`;
 
