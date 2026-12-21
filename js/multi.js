@@ -64,10 +64,50 @@ function verdict(g,s,k){ const vs=voters(g,s), A_=vs.map(p=>ansOf(p.id,k));
   if(g.type==="zener"){ const ok=vs.filter(p=>ansOf(p.id,k)===s.target).map(p=>p.name); return `Era <b>${ZS[s.target]}</b>. ${ok.length?"Sentito da "+esc(ok.join(", ")):"Nessuno l'ha sentito questa volta"}`; }
   if(vs.length>1&&A_.every(v=>v===A_[0])) return `<b>Stessa risposta per tutti.</b> Sintonia piena.`;
   if(s.lik){ const d=Math.max(...A_)-Math.min(...A_); return d<=1?"<b>Molto vicini</b>: la vedete quasi allo stesso modo.":"<b>Punti di vista diversi</b>: parlatene, è qui che ci si conosce."; }
-  return vs.length>1?"<b>Risposte diverse</b>: raccontatevi il perché.":"Risposta registrata."; }
+  if(vs.length>1&&!s.zen){ const who=vs.map(p=>`<span class="mp-why"><i style="--c:${L.color(p.id)}"></i>${esc(p.name)}: <b>${esc(s.opts[ansOf(p.id,k)])}</b></span>`).join("");
+    return `<b>Risposte diverse.</b> ${who}<br><small>${esc(whyDiff(s,vs.map(p=>ansOf(p.id,k))))}</small>`; }
+  return "Risposta registrata."; }
+MA.whyDiff=(s,v)=>whyDiff(s,v);
+function whyDiff(s,vals){ const t=s.q.toLowerCase();
+  if(/soldi|spes|risparm/.test(t)) return "Sul denaro uno cerca sicurezza, l'altro libertà: insieme potete avere entrambe, se decidete prima le regole comuni.";
+  if(/futuro|anni|sogn/.test(t)) return "Sognate futuri diversi: non è un problema, è materiale per un progetto che contenga un pezzo di ciascuno.";
+  if(/litig|conflit|arrabb/.test(t)) return "Reagite in modo diverso ai conflitti: conoscere il modo dell'altro è il primo passo per non ferirsi.";
+  if(/vacanz|viagg|weekend|sera/.test(t)) return "Ricaricate le energie in modi diversi: alternate, e ognuno scoprirà qualcosa di nuovo.";
+  if(/amat|amore|bacio|romant|coccol/.test(t)) return "Esprimete e ricevete l'affetto in lingue diverse: impararle è uno dei regali più belli della coppia.";
+  if(/ritmo|mattin|notte|dorm/.test(t)) return "Avete orologi interni diversi: lasciatevi i vostri momenti e create un orario solo vostro a metà strada.";
+  return "Ognuno ha guardato la domanda dal proprio punto di vista: chiedetevi il perché, spesso è lì che vi conoscete davvero."; }
+/* ---------- spiegazioni: cosa siete, cosa non siete, dove siete diversi e perché ---------- */
+const sec=(t,b)=>b?`<div class="mp-an"><h3>${t}</h3>${b}</div>`:"";
+function analysis(g,S,pl,pc){ if(pl.length<2) return ""; const same=[],diff=[];
+  S.forEach((s,k)=>{ const v=pl.map(p=>ansOf(p.id,k)); if(v.some(x=>x===undefined)) return; (v.every(x=>x===v[0])?same:diff).push({s,k,v}); });
+  const names=pl.map(p=>esc(p.name)).join(pl.length===2?" e ":", ");
+  const lvl=pc>=70?"a":pc>=45?"b":pc>=25?"c":"d";
+  const intro={a:`${names}, la vostra sintonia è altissima: guardate il mondo dalla stessa finestra. Vi capite al volo e spesso finite le frasi l'uno dell'altra.`,
+    b:`${names}, avete una sintonia forte: condividete i valori di fondo e vi differenziate nei dettagli, ed è proprio questo che rende viva una relazione.`,
+    c:`${names}, siete complementari: dove uno è forte l'altro porta qualcosa di diverso. Le coppie e i gruppi più solidi sono spesso così, perché insieme coprono più cose.`,
+    d:`${names}, siete molto diversi nelle risposte: è un punto di partenza bellissimo, perché ogni differenza è una cosa nuova da scoprire dell'altro.`}[lvl];
+  const siete=same.slice(0,6).map(x=>`<li><b>${esc(x.s.opts[x.v[0]])}</b><br><small class="muted">${esc(x.s.q)}</small></li>`).join("");
+  const diversi=diff.slice(0,6).map(x=>`<li><small class="muted">${esc(x.s.q)}</small><br>${pl.map((p,i)=>`<span class="mp-why"><i style="--c:${L.color(p.id)}"></i>${esc(p.name)}: <b>${esc(x.s.opts[x.v[i]])}</b></span>`).join("")}<br><small>${esc(whyDiff(x.s,x.v))}</small></li>`).join("");
+  const nonSiete=[pc<100?"Non siete copie: ognuno ha una voce propria, e questo vi rende interessanti l'uno per l'altra.":"Non siete due mondi separati: su ciò che conta remate nella stessa direzione.",
+    same.length?"Non siete distanti: avete basi comuni solide su cui costruire.":"Non siete prevedibili: vi sorprenderete ancora a lungo.",
+    diff.length?"Non siete in competizione: le differenze sono risorse da scambiarvi, non partite da vincere.":"Non dovete convincervi a vicenda: siete già d'accordo."].map(t=>`<li>${t}</li>`).join("");
+  const consiglio=diff.length?`Scegliete una delle differenze qui sopra e raccontatevi il perché della vostra risposta, cinque minuti a testa senza interrompervi. È l'esercizio che lo psicologo John Gottman chiama "mappe dell'amore": conoscere il mondo interiore dell'altro.`:`Siete in piena sintonia: celebratela con qualcosa di nuovo da fare insieme questa settimana.`;
+  return `<div class="mp-analysis"><p class="mp-an-lead">${intro}</p>${sec("Cosa siete",siete?`<ul>${siete}</ul>`:"")}${sec("Dove siete diversi e perché",diversi?`<ul>${diversi}</ul>`:"")}${sec("Cosa non siete",`<ul>${nonSiete}</ul>`)}${sec("Il consiglio",`<p>${consiglio}</p>`)}</div>`; }
+function dimAnalysis(pl,SC,dims){ if(pl.length<2) return ""; const nm=k=>{ const d=dims[k]; return clean(Array.isArray(d)?d[0]:d||k).split("(")[0].trim(); }, ds=k=>{ const d=dims[k]; return Array.isArray(d)?clean(d[1]||""):""; };
+  const tops=pl.map(p=>(SC[p.id]||{top:[]}).top); const shared=(tops[0]||[]).slice(0,3).filter(k=>tops.every(t=>t.slice(0,3).includes(k)));
+  const firsts=pl.map((p,i)=>({p,k:tops[i][0]})).filter(x=>x.k);
+  const lead=shared.length?`In comune avete soprattutto <b>${shared.map(nm).join(", ")}</b>: è il terreno su cui vi riconoscete subito.`:`Le vostre qualità principali sono diverse: insieme coprite più aree di quanto fareste da soli.`;
+  const each=firsts.map(x=>`<li><span class="mp-why"><i style="--c:${L.color(x.p.id)}"></i>${esc(x.p.name)}</span> porta soprattutto <b>${esc(nm(x.k))}</b>${ds(x.k)?`: ${esc(ds(x.k).toLowerCase())}`:""}.</li>`).join("");
+  const diffK=new Set(firsts.map(x=>x.k)).size>1;
+  return `<div class="mp-analysis"><p class="mp-an-lead">${lead}</p>${sec("Cosa porta ciascuno",`<ul>${each}</ul>`)}
+   ${sec("Cosa siete",shared.length?`<p>Siete simili in ${esc(shared.map(nm).join(", ").toLowerCase())}: vi capite senza spiegarvi, e lì vi sentite a casa.</p>`:`<p>Siete una squadra di talenti diversi: ognuno vede ciò che all'altro sfugge.</p>`)}
+   ${sec("Dove siete diversi e perché",diffK?`<p>${firsts.map(x=>`${esc(x.p.name)} parte da ${esc(nm(x.k).toLowerCase())}`).join(", ")}. Non è uno scontro: sono due strade per arrivare alla stessa meta. Quando non vi capite, chiedetevi da quale punto sta partendo l'altro.</p>`:"<p>Le vostre qualità principali coincidono: le differenze stanno nelle sfumature delle barre qui sopra.</p>")}
+   ${sec("Cosa non siete",`<ul><li>Non siete etichette: questi risultati descrivono preferenze di oggi, non un destino.</li><li>Non siete incompatibili dove siete diversi: è proprio lì che potete insegnarvi qualcosa.</li></ul>`)}
+   ${sec("Il consiglio",`<p>Ognuno dica all'altro quale qualità dell'altro ammira di più e perché. Poi per una settimana provate a "prestarvi" la qualità principale dell'altro.</p>`)}</div>`; }
 function summary(g,S){ const pl=(g.pl||[]).map(id=>L.st.players.find(p=>p.id===id)).filter(Boolean); const out=[];
   if(g.type==="intesa"||g.type==="sefossi"){ let same=0,tot=0; S.forEach((s,k)=>{ const v=pl.map(p=>ansOf(p.id,k)).filter(x=>x!==undefined); if(v.length>1){ tot++; if(v.every(x=>x===v[0])) same++; } }); const pc=tot?Math.round(same/tot*100):0;
     out.push(`<div class="mp-big-n" data-a="sum-${g.n}">${pc}%</div><p class="muted">di risposte identiche su ${tot} domande</p>`);
+    out.push(analysis(g,S,pl,pc));
     if(g.type==="sefossi") out.push(`<div class="mp-sum">${pl.map(p=>`<div class="mp-row">${av(p)}<div><b>${esc(p.name)}</b><small>${S.map((s,k)=>ansOf(p.id,k)!==undefined?esc(s.opts[ansOf(p.id,k)]):"").filter(Boolean).join(" · ")}</small></div></div>`).join("")}</div>`); }
   if(g.type==="probabile"){ const c={}; S.forEach((s,k)=>pl.forEach(p=>{ const v=ansOf(p.id,k); if(v!==undefined){ const who=g.pl[v]; c[who]=(c[who]||0)+1; } }));
     out.push(`<div class="mp-sum">${pl.map(p=>({p,n:c[p.id]||0})).sort((a,b)=>b.n-a.n).map((x,i)=>`<div class="mp-row" data-a="sr-${g.n}-${i}" style="--i:${i}">${av(x.p)}<div><b>${esc(x.p.name)}</b><small>${x.n} voti ricevuti</small></div><div class="mp-bar"><i style="width:${Math.min(100,x.n/(S.length)*100)}%;--c:${L.color(x.p.id)}"></i></div></div>`).join("")}</div>`); }
@@ -75,11 +115,13 @@ function summary(g,S){ const pl=(g.pl||[]).map(id=>L.st.players.find(p=>p.id===i
     const tries=id=>S.filter(s=>(s.subj||s.send)!==id).length;
     out.push(`<div class="mp-sum">${pl.map(p=>`<div class="mp-row">${av(p)}<div><b>${esc(p.name)}</b><small>${pts[p.id]||0} su ${tries(p.id)} indovinati${g.type==="zener"?` · il caso darebbe circa ${Math.round(tries(p.id)/5*10)/10}`:""}</small></div><div class="mp-bar"><i style="width:${tries(p.id)?(pts[p.id]||0)/tries(p.id)*100:0}%;--c:${L.color(p.id)}"></i></div></div>`).join("")}</div>`);
     if(g.type==="zener") out.push(`<p class="muted">Indovinare 1 volta su 5 è quello che ci si aspetta dal caso. Nei test controllati nessuno ha mai superato il caso in modo ripetibile: qui è un gioco per sentirsi vicini.</p>`); }
+  const SC={};
   if(g.type==="test"||g.type==="fiducia"){ const dims=g.type==="test"?MA.TESTS.find(t=>t.id===g.test).dims:MA.fiducia.dims;
     const score=p=>{ const sc={}; S.forEach((s,k)=>{ const v=ansOf(p.id,k); if(v===undefined) return; if(s.lik) sc[s.dim]=(sc[s.dim]||0)+v; else sc[s.dims[v]]=(sc[s.dims[v]]||0)+1; }); return sc; };
     out.push(`<div class="mp-sum">${pl.map(p=>{ const sc=score(p), tot=Math.max(1,...Object.values(sc)), top=Object.entries(sc).sort((a,b)=>b[1]-a[1]);
       const nm=k=>{ const d=dims[k]; return clean(Array.isArray(d)?d[0]:d||k).split("(")[0]; };
-      return `<div class="mp-card"><div class="mp-row">${av(p)}<div><b>${esc(p.name)}</b><small>${top[0]?"Prevale: "+esc(nm(top[0][0])):""}</small></div></div>${top.slice(0,4).map(([k,v])=>`<div class="mp-dim"><span>${esc(nm(k))}</span><div class="mp-bar"><i style="width:${Math.round(v/tot*100)}%;--c:${L.color(p.id)}"></i></div></div>`).join("")}</div>`; }).join("")}</div>`); }
+      SC[p.id]={top:top.map(x=>x[0]),sc}; return `<div class="mp-card"><div class="mp-row">${av(p)}<div><b>${esc(p.name)}</b><small>${top[0]?"Prevale: "+esc(nm(top[0][0])):""}</small></div></div>${top.slice(0,4).map(([k,v])=>`<div class="mp-dim"><span>${esc(nm(k))}</span><div class="mp-bar"><i style="width:${Math.round(v/tot*100)}%;--c:${L.color(p.id)}"></i></div></div>`).join("")}</div>`; }).join("")}</div>`);
+    out.push(dimAnalysis(pl,SC,dims)); }
   return out.join(""); }
 function qgame(g){ const S=steps(g), k=g.step||0;
   if(k>=S.length) return `<div class="mp-stage mp-end" data-a="end-${g.n}"><div class="eyebrow">${esc(title(g))}</div><h2>Ecco com'è andata</h2>${summary(g,S)}<div class="mp-cta"><button class="btn gold" id="mp-again">Rigioca</button><button class="btn ghost" id="mp-back2">Altre attività</button></div></div>`;
