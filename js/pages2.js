@@ -118,8 +118,9 @@ mu.onclick=()=>{ MA.audio.on?MA.audio.stop():MA.audio.start(); setMu(); }; setMu
 $("#mv").oninput=e=>MA.audio.setVol(+e.target.value);
 $("#fs").onclick=()=>{ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{}); };
 // avvia la musica al primo tocco (i browser lo richiedono) se l'utente non l'ha spenta
-const first=()=>{ if(localStorage.getItem("myastro.music")!=="0"&&!MA.audio.on){ MA.audio.start(); setMu(); } removeEventListener("pointerdown",first); };
-addEventListener("pointerdown",first);
+const EV=["pointerdown","pointerup","touchend","click","keydown"];
+const first=()=>{ if(localStorage.getItem("myastro.music")==="0"){ EV.forEach(t=>removeEventListener(t,first,true)); return; } if(!MA.audio.on){ MA.audio.start(); setMu(); } else if(MA.audio.ctx&&MA.audio.ctx.state!=="running"){ MA.audio.ctx.resume(); } if(MA.audio.ctx&&MA.audio.ctx.state==="running") EV.forEach(t=>removeEventListener(t,first,true)); };
+EV.forEach(t=>addEventListener(t,first,true));
 document.addEventListener("click",e=>{ if(e.target.closest(".btn,.card.click,.nav a")) MA.audio.sfx("click"); if(e.target.closest(".tcard")) MA.audio.sfx("flip"); });
 document.addEventListener("pointerover",e=>{ const c=e.target.closest(".card.click,.nav a"); if(c&&c!==document._lastHover){ document._lastHover=c; MA.audio.sfx("hover"); } });
 MA.afterRoute=(page)=>{ MA.audio.setMood(MA.audio.moodFor(page)); const img=MA.IMG&&(MA.IMG[page]||MA.IMG.default); const h=document.querySelector(".hero");

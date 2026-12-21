@@ -26,22 +26,12 @@ const svg=k=>`<svg viewBox="0 0 24 24">${I[k]}</svg>`;
 
 /* ---------- barra in alto, menu, barra in basso ---------- */
 document.body.insertAdjacentHTML("beforeend",`<header class="topbar"><div class="wm" id="wm">MyAstro</div><button class="mb" id="mb" aria-label="Apri il menu">Menu <i></i></button></header>
-<div id="m2" aria-hidden="true"><div class="mh"><div class="topbar-wm" style="font-family:var(--ff-title);letter-spacing:.42em;text-transform:uppercase">MyAstro</div><button class="mb" id="mx" style="background:none;border:0;color:#f2efe9;font:500 .7rem var(--ff-body);letter-spacing:.3em;text-transform:uppercase;cursor:pointer">Chiudi</button></div>
- <div class="ml"><input class="mq" id="mq" placeholder="Cerca una sezione"><div id="mg"></div></div><div class="mr" id="mr"></div></div>
-<nav class="bbar"><a href="#/home" data-t="home">${svg("home")}Oggi</a><a href="#/tarocchi" data-t="tarocchi">${svg("card")}Oracoli</a><button id="bm">${svg("menu")}Menu</button><a href="#/test" data-t="test">${svg("moon")}Test</a><a href="#/coppia" data-t="coppia">${svg("two")}Coppia</a></nav>`);
+<div id="m2" aria-hidden="true"></div>
+<nav class="bbar"><a href="#/home" data-t="home">${svg("home")}Oggi</a><a href="#/tarocchi" data-t="tarocchi">${svg("card")}Oracoli</a><a href="#/giochi" data-t="giochi"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.1"/><circle cx="15" cy="15" r="1.1"/><circle cx="15" cy="9" r="1.1"/><circle cx="9" cy="15" r="1.1"/></svg>Giochi</a><a href="#/test" data-t="test">${svg("moon")}Test</a><a href="#/coppia" data-t="coppia">${svg("two")}Coppia</a></nav>`);
 const strip=s=>clean(s).trim();
 let cur="home";
-function drawMenu(q){ q=(q||"").toLowerCase(); let k=0; $("#mg").innerHTML=U.NAV.map(([g,it])=>{ const f=it.filter(x=>!q||x[2].toLowerCase().includes(q)||x[0].includes(q)); if(!f.length) return "";
-  return `<div class="g"><h4>${esc(g)}</h4>${f.map(([id,,l])=>`<a href="#/${id}" data-id="${id}" class="${id===cur?"cur":""}" style="animation-delay:${Math.min(k++,30)*28}ms">${esc(strip(l))}</a>`).join("")}</div>`; }).join("");
-  const imgs=[...new Set(U.NAV.flatMap(g=>g[1]).map(x=>MA.IMG[x[0]]).filter(Boolean))]; if(!$("#mr").children.length) $("#mr").innerHTML=imgs.map(u=>`<div data-u="${u}" style="background-image:url('${u}')"></div>`).join(""); showImg(MA.IMG[cur]||MA.IMG.default); }
-function showImg(u){ document.querySelectorAll("#mr div").forEach(d=>d.classList.toggle("on",d.dataset.u===u)); }
-const open=()=>{ drawMenu(""); $("#mq").value=""; $("#m2").classList.add("on"); document.body.style.overflow="hidden"; MA.audio.sfx("magic"); };
-const close=()=>{ $("#m2").classList.remove("on"); document.body.style.overflow=""; };
-$("#mb").onclick=open; $("#bm").onclick=open; $("#mx").onclick=close; $("#wm").onclick=()=>{location.hash="#/home";};
-$("#mq").oninput=e=>drawMenu(e.target.value);
-$("#mg").addEventListener("click",e=>{ if(e.target.closest("a")) close(); });
-$("#mg").addEventListener("pointerover",e=>{ const a=e.target.closest("a"); if(a) showImg(MA.IMG[a.dataset.id]||MA.IMG.default); });
-addEventListener("keydown",e=>{ if(e.key==="Escape") close(); if((e.key==="m"||e.key==="M")&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) open(); });
+$("#wm").onclick=()=>{location.hash="#/home";};
+addEventListener("keydown",e=>{ if((e.key==="m"||e.key==="M")&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&MA.menu) MA.menu.open(); });
 const tb=$(".topbar"); const onScroll=()=>tb.classList.toggle("solid",scrollY>40); addEventListener("scroll",onScroll,{passive:true});
 
 /* ---------- comparsa elegante allo scorrimento ---------- */

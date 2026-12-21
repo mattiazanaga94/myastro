@@ -1,5 +1,5 @@
 /* ===== 3D + cinema ===== */
-#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;opacity:0;transition:opacity .9s var(--ease);pointer-events:none;display:block}
+#gl{position:fixed;left:0;top:0;width:100vw;height:100lvh;z-index:0;opacity:0;transition:opacity .9s var(--ease);pointer-events:none;display:block}
 #gl.on{opacity:1}
 body.has3d .app,body.has3d .footer{position:relative;z-index:2}
 body.has3d .topbar,body.has3d .bbar{z-index:50}
@@ -78,3 +78,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .img-card{isolation:isolate}.img-card::before{z-index:0!important}.img-card::after{z-index:0!important;display:block!important;opacity:1!important}
 .img-card::before{-webkit-mask:none!important;mask:none!important;padding:0!important}
 @media (max-width:760px){.grid:has(>.img-card)>*{min-height:300px!important;flex-basis:76%}}
+/* ===== leggibilità + fluidità ===== */
+body.has3d .hero::before{mix-blend-mode:normal!important;opacity:.3;translate:none!important;will-change:auto}
+@media (max-width:900px){.hero::before{animation:none!important}}
+body.has3d #view :is(h1,h2,h3,h4,p,li,label,.eyebrow,.muted,small,.stat b,.stat span){text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.75)}
+body.has3d .card,body.has3d .panel{background-color:rgba(9,9,11,.88)!important;border-color:rgba(255,255,255,.1)!important}
+body.has3d #view .section>p,body.has3d #view .section>.muted,.hero p{color:#e4dfd6!important}
+.eyebrow{color:#cdbf9f!important}
+.muted{color:#b5b0a6!important}
+body.has3d .hero::after{background:linear-gradient(180deg,rgba(5,5,6,.5) 0%,rgba(5,5,6,.1) 30%,rgba(5,5,6,.35) 70%,rgba(5,5,6,.55) 100%),linear-gradient(90deg,rgba(5,5,6,.7) 0%,rgba(5,5,6,0) 70%)!important}
+.hero h1,.hero p{position:relative}

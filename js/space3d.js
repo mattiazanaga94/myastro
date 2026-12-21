@@ -96,7 +96,7 @@ B.plexus=()=>{ const s=new T.Scene(),sm=stars(s); const n=MOBILE?160:280, R=16; 
   return {s,base:[0,4,52],look:[0,0,0],mats:[sm,pm],u(t){ grp.rotation.y=t*.07+M.x*.5; grp.rotation.x=M.y*.3; cam.userData.target=[0,4-SC*6,52-SC*16]; }}; };
 
 /* ---------- motore ---------- */
-function size(){ if(!R) return; R.setSize(innerWidth,innerHeight,false); cam.aspect=innerWidth/innerHeight; cam.updateProjectionMatrix(); }
+let lw=0,lh=0; function size(){ if(!R) return; const w=innerWidth, h=MOBILE?Math.max(innerHeight,lh&&Math.abs(w-lw)<2?lh:0):innerHeight; if(w===lw&&h===lh) return; lw=w; lh=h; R.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); }
 function dispose(sc){ sc.s.traverse(o=>{ o.geometry&&o.geometry.dispose(); const m=o.material; if(m){ (Array.isArray(m)?m:[m]).forEach(x=>{ x.map&&x.map.dispose(); x.dispose(); }); } }); }
 function show(type){ if(!R||type===curType) return; curType=type; cv.classList.remove("on");
   setTimeout(()=>{ if(cur) dispose(cur); cur=B[type](); const b=cur.base; cam.position.set(b[0]*1.3,b[1]*1.6+6,b[2]*1.55); cam.userData.target=b.slice(); cam.userData.look=new T.Vector3(...cur.look); intro=0; cv.classList.add("on"); },cur?450:0); }
@@ -110,9 +110,9 @@ function loop(now){ requestAnimationFrame(loop); if(!running||!cur||document.hid
 MA.space={ go(page){ if(!R) return; show(TYPE[page]||"galaxy"); }, ready:false };
 load().then(()=>{ T=THREE; cv=document.createElement("canvas"); cv.id="gl"; document.body.prepend(cv);
   try{ R=new T.WebGLRenderer({canvas:cv,antialias:!MOBILE,powerPreference:"high-performance"}); }catch(e){ cv.remove(); return; }
-  R.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1.35:1.75)); R.setClearColor(0x050506,1); cam=new T.PerspectiveCamera(55,1,.1,3000); clock=new T.Clock(); size(); addEventListener("resize",size);
+  R.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1:1.5)); R.setClearColor(0x050506,1); cam=new T.PerspectiveCamera(55,1,.1,3000); clock=new T.Clock(); size(); addEventListener("resize",size);
   addEventListener("pointermove",e=>{ M.tx=e.clientX/innerWidth*2-1; M.ty=e.clientY/innerHeight*2-1; },{passive:true});
   addEventListener("deviceorientation",e=>{ if(e.gamma==null) return; M.tx=Math.max(-1,Math.min(1,e.gamma/30)); M.ty=Math.max(-1,Math.min(1,(e.beta-45)/30)); },{passive:true});
-  const sc=()=>{ SC=Math.min(1.5,scrollY/innerHeight); cv.style.opacity=cv.classList.contains("on")?String(Math.max(.28,1-SC*.6)):""; }; addEventListener("scroll",sc,{passive:true});
+  let scT=false,lastO=""; const sc=()=>{ if(scT) return; scT=true; requestAnimationFrame(()=>{ scT=false; SC=Math.min(1.5,scrollY/innerHeight); const o=cv.classList.contains("on")?(Math.round(Math.max(.28,1-SC*.6)*20)/20).toFixed(2):""; if(o!==lastO){ lastO=o; cv.style.opacity=o; } }); }; addEventListener("scroll",sc,{passive:true});
   document.body.classList.add("has3d"); MA.space.ready=true; const p=(location.hash.replace(/^#\/?/,"")||"home").split("/")[0]; show(TYPE[p]||"galaxy"); requestAnimationFrame(loop); }).catch(()=>{});
 })();

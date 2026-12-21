@@ -13,7 +13,7 @@ const SCALES = { // modi musicali per atmosfere diverse
 };
 const hz=(root,semi)=>root*Math.pow(2,semi/12);
 function impulse(sec=4){ const r=C.sampleRate,l=r*sec,b=C.createBuffer(2,l,r); for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<l;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/l,2.5);} return b; }
-function init(){ if(C) return; C=new (window.AudioContext||window.webkitAudioContext)();
+function init(){ if(C) return; C=Au.ctx=new (window.AudioContext||window.webkitAudioContext)();
   master=C.createGain(); master.gain.value=0; master.connect(C.destination);
   verb=C.createConvolver(); verb.buffer=impulse(5); const vg=C.createGain(); vg.gain.value=.55; verb.connect(vg).connect(master);
   dry=C.createGain(); dry.gain.value=.45; dry.connect(master); }
@@ -35,7 +35,7 @@ function schedule(){ stopLoops(); const m=SCALES[Au.mood]||SCALES.cosmo; drone(m
   timers.push(setTimeout(mel,800));
   timers.push(setInterval(()=>{ if(Math.random()<.5) shimmer(); },7000)); }
 function stopLoops(){ timers.forEach(t=>{clearInterval(t);clearTimeout(t);}); timers=[]; pads.forEach(p=>p.stop()); pads=[]; }
-Au.start=()=>{ init(); C.resume(); Au.on=true; master.gain.cancelScheduledValues(C.currentTime); master.gain.setTargetAtTime(Au.vol,C.currentTime,1.5); schedule(); localStorage.setItem("myastro.music","1"); };
+Au.start=()=>{ init(); C.resume(); Au.on=true; master.gain.cancelScheduledValues(C.currentTime); master.gain.setTargetAtTime(Au.vol,C.currentTime,.25); schedule(); try{ const m=SCALES[Au.mood]||SCALES.cosmo; bell(hz(m.root*2,m.scale[0]+12),.11); setTimeout(()=>bell(hz(m.root*2,m.scale[2%m.scale.length]+12),.08),260); }catch(e){} localStorage.setItem("myastro.music","1"); };
 Au.stop=()=>{ if(!C) return; Au.on=false; master.gain.setTargetAtTime(0,C.currentTime,.6); setTimeout(stopLoops,1500); localStorage.setItem("myastro.music","0"); };
 Au.setMood=(m)=>{ if(m===Au.mood) return; Au.mood=m; if(Au.on){ master.gain.setTargetAtTime(Au.vol*.25,C.currentTime,.5); setTimeout(()=>{schedule();master.gain.setTargetAtTime(Au.vol,C.currentTime,2);},900);} };
 Au.setVol=v=>{Au.vol=v; if(C&&Au.on) master.gain.setTargetAtTime(v,C.currentTime,.2);};

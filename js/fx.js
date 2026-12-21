@@ -9,7 +9,7 @@ let last=location.hash;
 addEventListener("hashchange",()=>{ const a=last.split("/")[1]||"", b=location.hash.split("/")[1]||""; last=location.hash; if(a!==b&&!REDUCE){ cu.classList.remove("go"); void cu.offsetWidth; cu.classList.add("go"); } });
 /* scroll: progress + parallasse hero */
 let tick=false; const onS=()=>{ if(tick) return; tick=true; requestAnimationFrame(()=>{ tick=false; const h=document.documentElement.scrollHeight-innerHeight; pr.style.setProperty("--p",h>0?(scrollY/h).toFixed(4):0);
-  const hero=document.querySelector("#view .hero"); if(hero&&scrollY<innerHeight*1.2) hero.style.setProperty("--py",(scrollY*.35).toFixed(1)+"px"); }); };
+  const hero=document.querySelector("#view .hero");  }); };
 addEventListener("scroll",onS,{passive:true});
 /* titolo spezzato in parole */
 function split(h){ if(!h||h.dataset.sp) return; h.dataset.sp=1; let i=0;
