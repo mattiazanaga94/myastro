@@ -232,10 +232,66 @@ function pickPhoto(cb,cam=true){ const i=document.createElement("input"); i.type
 function camPanel(id,title,txt,tips){ return `<div class="panel pc-panel" id="${id}"><div class="pc-glow"></div><div class="eyebrow">Novità · funziona offline</div><h2>${title}</h2><p>${txt}</p>
   <ul class="pc-tips">${tips.map(t=>`<li>${t}</li>`).join("")}</ul><div class="form-row"><button class="btn gold" data-cam="1">Scatta una foto</button><button class="btn" data-cam="0">Scegli dalla galleria</button></div><div id="pc-res"></div></div>`; }
 
+/* ---------- solo il polso: le rascette dalla foto, senza bisogno della mano intera ---------- */
+const RASM=[["La prima rascetta","la più vicina al palmo","Nella tradizione è la linea della salute: quando è netta e continua indica una costituzione solida e una buona energia vitale."],
+ ["La seconda rascetta","al centro","È la linea della prosperità: netta, parla di risorse che arrivano con costanza; a catena, di benessere costruito con impegno."],
+ ["La terza rascetta","verso l'avambraccio","È la linea della saggezza: secondo la tradizione cresce con l'esperienza e indica chi impara dalla vita."],
+ ["La quarta rascetta","la più bassa","È rara: i chiromanti la leggono come segno di una vita lunga, piena e ricca di incontri."]];
+function skinBox(W,d){ const {w,h}=W; let mnx=w,mny=h,mxx=0,mxy=0,n=0,sx=0,sy=0,sxx=0,syy=0,sxy=0;
+  for(let y=0;y<h;y+=2) for(let x=0;x<w;x+=2){ const i=(y*w+x)*4, r=d[i],g=d[i+1],b=d[i+2]; if(r>90&&g>40&&b>20&&r>g&&r>b&&r-Math.min(g,b)>15&&Math.abs(r-g)>12){ n++; sx+=x; sy+=y; sxx+=x*x; syy+=y*y; sxy+=x*y; mnx=Math.min(mnx,x); mny=Math.min(mny,y); mxx=Math.max(mxx,x); mxy=Math.max(mxy,y); } }
+  if(n<200) return null; const cx=sx/n, cy=sy/n, vx=sxx/n-cx*cx, vy=syy/n-cy*cy, cv=sxy/n-cx*cy; const ang=.5*Math.atan2(2*cv,vx-vy);
+  return {cx,cy,ang,n,box:[mnx,mny,mxx,mxy]}; }
+async function scanWrist(file){ const O=overlay(); try{
+  const im=await loadImg(file); const W=work(im,640); const x=fitCanvas(O.cv,W); drawBase(x,W,.2); O.ov.classList.add("scan");
+  await O.say("Preparo","Cerco il polso nella foto. Tutto avviene sul telefono, la foto non viene inviata.",.08);
+  const d=W.c.getContext("2d").getImageData(0,0,W.w,W.h).data; const sk=skinBox(W,d);
+  // direzione delle pieghe dal tensore dei gradienti al centro della foto; l'asse del braccio è perpendicolare
+  const {w:WW,h:HH,B:BB}=W; let gxx=0,gyy=0,gxy=0; const x0=Math.round(WW*.3),x1=Math.round(WW*.7),y0=Math.round(HH*.3),y1=Math.round(HH*.7);
+  for(let y=y0;y<y1;y++) for(let xx=x0;xx<x1;xx++){ const i=y*WW+xx, gx=BB[i+1]-BB[i-1], gy=BB[i+WW]-BB[i-WW]; gxx+=gx*gx; gyy+=gy*gy; gxy+=gx*gy; }
+  const ga=.5*Math.atan2(2*gxy,gxx-gyy); let ax={x:Math.cos(ga),y:Math.sin(ga)}; if(Math.abs(ax.y)>Math.abs(ax.x)?ax.y<0:ax.x<0) ax={x:-ax.x,y:-ax.y};
+  const pr={x:-ax.y,y:ax.x}; const C={x:sk?(sk.cx*.4+WW*.3):WW/2,y:sk?(sk.cy*.4+HH*.3):HH/2};
+  const mn=Math.min(WW,HH); let span=mn*.3; if(sk){ let l=0,r=0; const inSkin=(px,py)=>{ px=Math.round(px); py=Math.round(py); if(px<0||py<0||px>=WW||py>=HH) return false; const i=(py*WW+px)*4, R=d[i],G=d[i+1],Bv=d[i+2]; return R>90&&G>40&&Bv>20&&R>G&&R>Bv&&R-Math.min(G,Bv)>15; };
+    while(l<mn*.5&&inSkin(C.x-pr.x*l,C.y-pr.y*l)) l+=2; while(r<mn*.5&&inSkin(C.x+pr.x*r,C.y+pr.y*r)) r+=2; if(l+r>mn*.15){ span=(l+r)/2*.82; C.x+=pr.x*(r-l)/2; C.y+=pr.y*(r-l)/2; } }
+  const len=mn*.75;
+  const prof=[]; for(let t=-len/2;t<len/2;t+=1){ const c=V.add(C,V.mul(ax,t)); let s=0,k=0; for(let j=-6;j<=6;j++){ const v=at(W,c.x+pr.x*j*span/6,c.y+pr.y*j*span/6); if(isFinite(v)){ s+=v; k++; } } prof.push(k>8?s/k:NaN); }
+  const sm=prof.map((v,i)=>{ let t=0,k=0; for(let j=-3;j<=3;j++){ const q=prof[i+j]; if(isFinite(q)){ t+=q; k++; } } return k?t/k:NaN; });
+  const dips=[]; const gap=Math.max(8,len*.035);
+  for(let i=6;i<sm.length-6;i++){ const v=sm[i]; if(!isFinite(v)) continue; let ok=true; for(let j=-5;j<=5;j++) if(sm[i+j]<v) ok=false; if(!ok) continue;
+    let l=v,r=v; for(let j=1;j<gap*1.6&&i-j>=0;j++) l=Math.max(l,sm[i-j]||v); for(let j=1;j<gap*1.6&&i+j<sm.length;j++) r=Math.max(r,sm[i+j]||v);
+    const prom=Math.min(l,r)-v; if(prom>v*.02) dips.push({i,prom}); }
+  const top=dips.sort((a,b)=>b.prom-a.prom).filter((d2,ix,arr)=>arr.slice(0,ix).every(o=>Math.abs(o.i-d2.i)>gap)).slice(0,4).sort((a,b)=>a.i-b.i);
+  O.ov.classList.remove("scan");
+  if(!top.length){ await O.say("Non vedo le pieghe","Fotografa l'interno del polso da vicino, con il polso leggermente piegato verso il palmo e una luce laterale: le rascette diventano più evidenti.",1);
+    O.ov.querySelector(".pc-ctl").innerHTML=`<button class="btn gold">Riprova</button>`; O.ov.querySelector(".pc-ctl .btn").onclick=()=>{ O.close(); pickPhoto(scanWrist); }; return; }
+  sfx("sparkle"); const p0=V.add(C,V.mul(ax,-len/2)), p1=V.add(C,V.mul(ax,len/2));
+  await anim(1100,k=>{ drawBase(x,W,.4); x.save(); x.strokeStyle="rgba(245,210,122,.8)"; x.setLineDash([6,6]); x.lineWidth=1.5; x.beginPath(); x.moveTo(p0.x,p0.y); const e=V.lerp(p0,p1,k); x.lineTo(e.x,e.y); x.stroke(); x.restore(); });
+  await O.say("L'asse del braccio",`Trovo la direzione del braccio e scorro lungo il polso misurando la luminosità: ogni piega è un avvallamento scuro. Ne trovo ${top.length}.`,.3);
+  // la palma è dal lato più largo della pelle: ordino dalla più vicina al palmo
+  const palmSide=sk&&((sk.box[1]+sk.box[3])/2<C.y)?-1:1; const lines=top.map(t=>{ const c=V.add(C,V.mul(ax,t.i-len/2)); const a=V.add(c,V.mul(pr,-span)), b=V.add(c,V.mul(pr,span)); const tl=traceLine(W,a,V.lerp(a,b,.5),b,Math.max(3,len*.018),40); return {t,tl,pos:t.i}; });
+  lines.sort((a,b)=>palmSide<0?a.pos-b.pos:b.pos-a.pos);
+  const lw=Math.max(2,span*.03), drawn=[], RES=[];
+  for(const [n,L] of lines.entries()){ sfx("whoosh"); const q=L.tl, chain=q.breaks>0||q.cont<.6, arc=q.curve>.06;
+    const desc=`${q.depth>.06?"netta e profonda":q.depth>.035?"visibile":"sottile"}${chain?", a catena":", continua"}${arc?", leggermente arcuata":""}`;
+    RES.push({n,desc,chain,arc,depth:q.depth});
+    const s=O.say(RASM[n][0],`${RASM[n][0]}, ${RASM[n][1]}: contrasto ${pct(q.depth)}, continuità ${pct(q.cont)}. La leggo ${desc}.`,.35+.5*(n+1)/lines.length);
+    await anim(1300,k=>{ drawBase(x,W,.45); drawn.forEach(pp=>strokePath(x,pp,"#d9b8ff",1,lw*.7)); strokePath(x,q.pts,"#d9b8ff",k,lw); }); drawn.push(q.pts); await s; }
+  sfx("gong"); await O.say("Fatto",`${lines.length===1?"Una rascetta":lines.length+" rascette"}: lettura pronta.`,1);
+  const shot=O.cv.toDataURL("image/jpeg",.82);
+  const n=lines.length, intro=["Una sola rascetta netta: una base solida e serena, la tradizione la lega a una buona salute.","Due rascette: equilibrio tra corpo e mente, salute e risorse che si sostengono a vicenda.","Tre rascette: il segno classico di salute, prosperità e saggezza nel corso della vita.","Quattro rascette: un segno raro, letto come vita lunga, piena di esperienze e incontri."][n-1];
+  O.ov.querySelector(".pc-ctl").innerHTML=`<button class="btn gold">Leggi tutto</button>`;
+  O.ov.querySelector(".pc-ctl .btn").onclick=()=>{ O.close(); const box=$("#pc-res"); if(!box) return;
+    box.innerHTML=`<div class="result panel pc-result"><div class="pc-img"><img src="${shot}" alt="Il tuo polso con le rascette evidenziate"></div><div class="eyebrow">Il tuo polso</div><h2>${n===1?"Una rascetta":n+" rascette"}</h2><p class="pc-lead">${esc(intro)}</p>
+     ${RES.map(r=>`<div class="pc-sec"><h3 style="color:#d9b8ff">${RASM[r.n][0]} · ${esc(r.desc)}</h3><p>${esc(RASM[r.n][2])}${r.chain?" Una linea a catena racconta un cammino fatto di tappe: ciò che ottieni lo costruisci passo dopo passo.":""}${r.arc&&r.n===0?" La prima rascetta arcuata verso il palmo era osservata con attenzione già dai chiromanti greci: oggi la leggiamo come invito a prendersi cura di sé.":""}</p></div>`).join("")}
+     <div class="pc-sec"><h3>Da dove viene</h3><p>Le rascette, chiamate anche braccialetti o linee del polso, sono studiate dalla chiromanzia indiana (Samudrika Shastra) e da quella europea rinascimentale. La tradizione attribuiva a ciascuna circa 25-30 anni di vita; oggi sappiamo che sono pieghe di flessione della pelle, e le leggiamo come simboli, non come previsioni.</p></div>
+     <p class="note">Le pieghe sono trovate dal telefono analizzando la foto; con poca luce o polso disteso possono sfuggire. La foto non viene salvata né inviata.</p>
+     <div class="form-row"><button class="btn gold" id="wr-again">Nuova foto del polso</button></div></div>`;
+    box.scrollIntoView({behavior:"smooth",block:"start"}); $("#wr-again").onclick=()=>pickPhoto(scanWrist); };
+ }catch(e){ if(e===0) return; console.warn(e); try{ await O.say("Errore","Non sono riuscito ad analizzare la foto. Riprova più da vicino, con buona luce.",1); }catch(x){} } }
 /* ---------- pagina Mano: pannello in cima ---------- */
 const ar=MA.afterRoute; MA.afterRoute=(page,arg)=>{ ar&&ar(page,arg); if(page!=="mano") return; const h=document.querySelector("#view .hero"); if(!h||$("#pc-hand")) return;
   h.insertAdjacentHTML("afterend",camPanel("pc-hand","Leggi la mano dalla foto","Fotografa il palmo: il telefono trova la mano, misura palmo e dita, segue le tue linee e conta le pieghe del polso. Vedi le linee accendersi una a una con il ragionamento in tempo reale.",["Palmo verso la fotocamera, dita leggermente aperte","Luce buona, meglio laterale, così le linee si vedono","Includi anche il polso per leggere le rascette","Usa la mano dominante per il presente, l'altra per il potenziale"]));
-  document.querySelectorAll("#pc-hand [data-cam]").forEach(b=>b.onclick=()=>pickPhoto(f=>scanHand(f,"me"),b.dataset.cam==="1")); };
+  document.querySelectorAll("#pc-hand [data-cam]").forEach(b=>b.onclick=()=>pickPhoto(f=>scanHand(f,"me"),b.dataset.cam==="1"));
+  const fr=document.querySelector("#pc-hand .form-row"); if(fr){ fr.insertAdjacentHTML("afterend",`<div class="pc-wr"><div><b>Solo il polso?</b><small>Fotografa l'interno del polso, leggermente piegato: leggo le rascette una per una.</small></div><button class="btn" id="pc-wrist">Foto del polso</button></div>`); $("#pc-wrist").onclick=()=>pickPhoto(scanWrist); } };
 
 /* ================= FONDI DI CAFFÈ / TÈ ================= */
 const SYM={
@@ -315,5 +371,5 @@ A.fondi=()=>{ document.querySelectorAll("#pc-cup [data-cam]").forEach(b=>b.oncli
 try{ const g=U.NAV.find(g=>g[1].some(x=>x[0]==="mano")); if(g&&!g[1].some(x=>x[0]==="fondi")) g[1].splice(g[1].findIndex(x=>x[0]==="mano")+1,0,["fondi","☕","Fondi di caffè"]); }catch(e){}
 if(MA.IMG){ MA.IMG.fondi=abs("img/w/fondi.jpg"); }
 const mf=MA.audio.moodFor; MA.audio.moodFor=p=>p==="fondi"?"oriente":mf(p);
-MA.palmScan=scanHand; MA.cupScan=scanCup;
+MA.palmScan=scanHand; MA.wristScan=scanWrist; MA.cupScan=scanCup;
 })();

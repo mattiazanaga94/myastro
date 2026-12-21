@@ -49,5 +49,5 @@ function chipify(root){ root.querySelectorAll("select").forEach(sel=>{ if(sel.da
   draw(); box.onclick=e=>{ const b=e.target.closest("button"); if(!b) return; sel.selectedIndex=+b.dataset.i; sel.dispatchEvent(new Event("input",{bubbles:true})); sel.dispatchEvent(new Event("change",{bubbles:true})); draw(); };
   sel.addEventListener("change",draw); sel.classList.add("tapsel-src"); sel.after(box); }); }
 MA.chipify=chipify;
-const ar=MA.afterRoute; MA.afterRoute=(p,a)=>{ ar&&ar(p,a); const v=document.getElementById("view"); if(v){ chipify(v); if(!v._chipObs){ v._chipObs=new MutationObserver(()=>chipify(v)); v._chipObs.observe(v,{childList:true,subtree:true}); } } };
+const ar=MA.afterRoute; MA.afterRoute=(p,a)=>{ ar&&ar(p,a); const v=document.getElementById("view"); if(v){ chipify(v); if(!v._chipObs){ let q=0; v._chipObs=new MutationObserver(()=>{ if(q) return; q=requestAnimationFrame(()=>{ q=0; if(v.getElementsByTagName("select").length) chipify(v); }); }); v._chipObs.observe(v,{childList:true,subtree:true}); } } };
 })();

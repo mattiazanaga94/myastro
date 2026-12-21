@@ -24,7 +24,7 @@ const TH=[
 const CATT={miti:"const",luna:"water",storia:"const",esperti:"const",india:"embers",buddha:"rays",islam:"geometry",antichi:"sand",popoli:"embers",festemondo:"lantern",piante:"leaves",meditazioni:"rays",respiri:"smoke",rituali:"embers",corpo:"leaves",stress:"water",sapori:"smoke",profumi:"smoke",maestri:"geometry",esoterismo:"geometry",simboli:"geometry",tarot:"rays",leggende:"aurora",feste:"embers"};
 let cv,ctx,W=0,H=0,DPR=1,breaks=[],host=null,raf=0,constPts=null,running=false;
 function ensure(){ if(cv) return; cv=document.createElement("canvas"); cv.id="sfx-c"; document.body.appendChild(cv); ctx=cv.getContext("2d"); size(); addEventListener("resize",size,{passive:true}); addEventListener("scroll",kick,{passive:true}); }
-function size(){ DPR=Math.min(devicePixelRatio||1,1.5); W=innerWidth; H=innerHeight; cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0); }
+function size(){ if(cv.width&&Math.abs(innerWidth-W)<2&&Math.abs(innerHeight-H)<140) return; DPR=Math.min(devicePixelRatio||1,1.5); W=innerWidth; H=innerHeight; cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0); }
 const rnd=s=>()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,(s^s>>>14)>>>0)/4294967296);
 /* particelle stabili per ogni pausa (scroll-driven: la posizione dipende da p, il tempo aggiunge vita) */
 function parts(b,n){ if(b.P) return b.P; const r=rnd(b.seed); b.P=Array.from({length:n},()=>({x:r(),y:r(),s:r(),a:r()*6.283,v:.5+r()})); return b.P; }

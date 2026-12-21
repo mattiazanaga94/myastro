@@ -109,3 +109,6 @@
 .mp-an-lead{font-size:1.04rem;line-height:1.65;margin:0 0 6px}
 .mp-an{padding:12px 0;border-top:1px solid rgba(232,215,174,.12)}.mp-an h3{margin:0 0 8px;font-family:var(--ff-title);color:var(--gold)}
 .mp-an ul{margin:0;padding-left:18px}.mp-an li{margin:8px 0;line-height:1.5}
+.pc-wr{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;padding:14px 16px;border-radius:16px;border:1px solid rgba(217,184,255,.35);background:rgba(217,184,255,.06)}
+.pc-wr small{display:block;opacity:.8;font-size:.82rem;margin-top:2px}.pc-wr .btn{flex:none}
+@media (max-width:760px){.pc-wr{flex-direction:column;align-items:stretch;text-align:left}}

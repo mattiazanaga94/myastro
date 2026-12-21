@@ -85,3 +85,9 @@ body.has-back .topbar{justify-content:flex-start}
 body.has-back .topbar .mb{margin-left:auto}
 @media (max-width:760px){.tb-back span{display:none}.tb-back{margin-right:10px}body.has-back .topbar .wm{font-size:.9rem;letter-spacing:.34em}}
 a.back{display:none!important}
+.srch{display:flex;flex-direction:column;gap:22px;padding-bottom:30px}
+.srch-g{display:flex;flex-direction:column;gap:8px}
+.srch-i{display:block;padding:14px 16px;border-radius:16px;background:rgba(18,14,24,.78);border:1px solid rgba(232,215,174,.16);color:#f4ead6;text-decoration:none;transition:border-color .3s,transform .2s}
+.srch-i:active{transform:scale(.98)}.srch-i:hover{border-color:rgba(245,210,122,.6)}
+.srch-i b{display:block;font-family:var(--ff-title);font-size:1.08rem}.srch-i small{color:var(--gold);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.srch-i p{margin:6px 0 0;font-size:.86rem;line-height:1.5;opacity:.85}.srch-i mark{background:rgba(245,210,122,.35);color:#fff;border-radius:3px;padding:0 2px}

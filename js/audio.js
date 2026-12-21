@@ -1,5 +1,6 @@
 /* ===== MyAstro – motore musicale generativo (Web Audio, nessun file, mai uguale) ===== */
 (function(){
+const MOB=matchMedia("(pointer:coarse)").matches;
 const Au = MA.audio = {on:false, mood:"cosmo", vol:.5};
 let C, master, verb, dry, timers=[], pads=[];
 const SCALES = { // modi musicali per atmosfere diverse
@@ -18,7 +19,7 @@ const hz=(root,semi)=>root*Math.pow(2,semi/12);
 function impulse(sec=4){ const r=C.sampleRate,l=r*sec,b=C.createBuffer(2,l,r); for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<l;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/l,2.5);} return b; }
 function init(){ if(C) return; C=Au.ctx=new (window.AudioContext||window.webkitAudioContext)();
   master=C.createGain(); master.gain.value=0; master.connect(C.destination);
-  verb=C.createConvolver(); verb.buffer=impulse(5); const vg=C.createGain(); vg.gain.value=.55; verb.connect(vg).connect(master);
+  verb=C.createConvolver(); verb.buffer=impulse(MOB?2.8:5); const vg=C.createGain(); vg.gain.value=.55; verb.connect(vg).connect(master);
   dry=C.createGain(); dry.gain.value=.45; dry.connect(master); }
 function out(node){ node.connect(dry); node.connect(verb); }
 function pad(freqs,dur,bright){ const t=C.currentTime, g=C.createGain(), f=C.createBiquadFilter(); f.type="lowpass"; f.frequency.value=bright*.5; f.Q.value=.7;
@@ -44,7 +45,7 @@ Au.stop=()=>{ if(!C) return; Au.on=false; const k=++tok; master.gain.setTargetAt
 Au.setMood=(m)=>{ if(m===Au.mood) return; Au.mood=m; if(Au.on&&C){ const k=++tok; master.gain.setTargetAtTime(Au.vol*.25,C.currentTime,.5); setTimeout(()=>{ if(k!==tok||!Au.on||document.hidden) return; schedule(); master.gain.setTargetAtTime(Au.vol,C.currentTime,2);},900);} };
 Au.setVol=v=>{Au.vol=v; if(C&&Au.on) master.gain.setTargetAtTime(v,C.currentTime,.2);};
 // effetti d'interfaccia
-Au.sfx=(type)=>{ if(!Au.on||!C) return; const t=C.currentTime;
+let lastFx=0; Au.sfx=(type)=>{ if(!Au.on||!C||document.hidden) return; const now=performance.now(); if(now-lastFx<(type==="hover"?250:110)) return; lastFx=now; const t=C.currentTime;
   if(type==="hover") bell(1760+Math.random()*400,.015);
   if(type==="click") bell(880,.05);
   if(type==="flip"){ shimmer(); bell(hz(440,[0,4,7,12][Math.floor(Math.random()*4)]),.08); }
