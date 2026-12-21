@@ -199,9 +199,8 @@ if(MA.IMG) Object.entries({anima:"profilo",test:"archetipi",sefossi:"archetipi",
 /* home: inviti personalizzati */
 const ar=MA.afterRoute; MA.afterRoute=(page,arg)=>{ ar&&ar(page,arg); document.body.classList.toggle("onb-on",page==="benvenuto"); document.querySelectorAll(".tabbar a").forEach(a=>a.classList.toggle("on",a.dataset.t===page));
   if(page==="home"){ const s=S(), v=$("#view .page"); if(!v) return; const tips=[]; if(!s.deep) tips.push(["anima","🪞","Completa il profilo profondo","2 minuti: giochi e test diventano tutti personali"]); if(s.partner) tips.push(["sfide","🎯","Sfida di coppia di oggi","Nasce dalla Luna di oggi"]); tips.push(["test","🧪","Centro test","Talenti, Big Five, fortuna, amore"],["sefossi","🦋","Se fossi…","9 ritratti della tua anima"],["notte","🌙","Storia della buonanotte","Costellazioni, musica e voce"]);
-    const h=v.querySelector(".hero"); if(h) h.insertAdjacentHTML("afterend",`<div class="grid" style="--min:220px;margin-bottom:24px">${tips.slice(0,4).map(([id,i,t,d])=>`<a class="card click pulse-in" href="#/${id}" style="text-decoration:none;color:inherit"><div class="glyph">${i}</div><h3>${t}</h3><small>${d}</small></a>`).join("")}</div>`); } };
+    const h=v.querySelector(".hero"); if(h) h.insertAdjacentHTML("afterend",`<div class="section"><div class="eyebrow">Per te, oggi</div><div class="grid" style="--min:260px;margin-top:16px">${tips.slice(0,4).map(([id,i,t,d])=>`<a class="card img-card" href="#/${id}" style="--img:url('${MA.IMG[id]||MA.IMG.default}')"><div class="eyebrow">${d}</div><h3>${t}</h3></a>`).join("")}</div></div>`); } };
 
-buildChrome();
 MA.boot();
 $("#menu").onclick=()=>$("#pbtn").click();
 })();

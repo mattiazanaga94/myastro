@@ -111,9 +111,9 @@ P.crediti=()=>`${hero("Trasparenza","Fonti e crediti","Tutte le immagini sono gr
 
 /* ---------- Immersione: musica, schermo intero, suoni, immagini ---------- */
 const ctl=document.createElement("div"); ctl.className="ctl";
-ctl.innerHTML=`<button class="ctl-b" id="mu" title="Musica">🎵</button><input type="range" id="mv" min="0" max="1" step=".05" value=".5" title="Volume"><button class="ctl-b" id="fs" title="Schermo intero">⛶</button>`;
+ctl.innerHTML=`<button class="ctl-b" id="mu" title="Musica"></button><input type="range" id="mv" min="0" max="1" step=".05" value=".5" title="Volume"><button class="ctl-b" id="fs" title="Schermo intero"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>`;
 document.body.appendChild(ctl);
-const mu=$("#mu"); const setMu=()=>{mu.classList.toggle("on",MA.audio.on);mu.textContent=MA.audio.on?"🎵":"🔇";};
+const mu=$("#mu"); const setMu=()=>{mu.classList.toggle("on",MA.audio.on);mu.innerHTML=MA.audio.on?"<svg viewBox=\"0 0 24 24\"><path d=\"M9 18V6l10-2v12\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\"/><circle cx=\"16.5\" cy=\"16\" r=\"2.5\"/></svg>":"<svg viewBox=\"0 0 24 24\"><path d=\"M9 18V6l10-2v12\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\"/><path d=\"M3 3l18 18\"/></svg>";};
 mu.onclick=()=>{ MA.audio.on?MA.audio.stop():MA.audio.start(); setMu(); }; setMu();
 $("#mv").oninput=e=>MA.audio.setVol(+e.target.value);
 $("#fs").onclick=()=>{ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{}); };

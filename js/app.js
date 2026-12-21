@@ -46,7 +46,7 @@ function renderNav(){ $("#nav").innerHTML=NAV.map(([g,items])=>`<div class="nav-
 function route(){ const h=location.hash.replace(/^#\/?/,"")||"home"; const [page,arg]=h.split("/");
   if(!S.profile && page!=="benvenuto"){ location.hash="#/benvenuto"; return; }
   document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("active",a.dataset.id===page));
-  $(".sidebar").classList.remove("open"); const fn=P[page]||P.home; $("#view").innerHTML=`<div class="page">${fn(arg)}</div>`+footer(); window.scrollTo({top:0,behavior:"smooth"}); (A[page]||(()=>{}))(arg); MA.afterRoute&&MA.afterRoute(page,arg); }
+  $(".sidebar").classList.remove("open"); const fn=P[page]||P.home; $("#view").innerHTML=`<div class="page">${fn(arg)}</div>`+footer(); window.scrollTo(0,0); (A[page]||(()=>{}))(arg); MA.afterRoute&&MA.afterRoute(page,arg); }
 const footer=()=>`<div class="footer">MyAstro – a scopo culturale, di intrattenimento e di riflessione personale. Le pratiche divinatorie non hanno valore predittivo dimostrato: vedi <a href="#/scienza">Scienza e scetticismo</a>. I tuoi dati restano solo su questo dispositivo.</div>`;
 const hero=(eb,t,p,extra="")=>`<div class="hero"><div class="eyebrow">${eb}</div><h1>${t}</h1><p>${p}</p>${extra}</div>`;
 const me=()=>person(S.profile);
@@ -298,7 +298,7 @@ P.storia=()=>`${hero("Dalle caverne alle app","Storia dell'astrologia e della di
 P.scienza=()=>`${hero("Onestà intellettuale","Scienza e scetticismo",MA.scienceIntro)}<div class="grid" style="--min:300px">${MA.science.map(s=>`<div class="card"><h3>${s.t}</h3><p>${s.d}</p>${s.ref?`<small class="muted">${s.ref.startsWith("http")?`<a href="${s.ref}" target="_blank" rel="noopener">${s.ref}</a>`:s.ref}</small>`:""}</div>`).join("")}</div>`;
 
 /* ---------- cielo animato (stelle, pulsar, stelle cadenti) ---------- */
-function sky(){ const cv=$("#sky"),c=cv.getContext("2d"); let W,H,st=[],sh=[]; const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;st=[...Array(Math.round(W*H/5000))].map(()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.2,p:Math.random()*6,s:Math.random()*.02+.005}));}; rs(); addEventListener("resize",rs);
+function sky(){ return; const cv=$("#sky"),c=cv.getContext("2d"); let W,H,st=[],sh=[]; const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;st=[...Array(Math.round(W*H/5000))].map(()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.2,p:Math.random()*6,s:Math.random()*.02+.005}));}; rs(); addEventListener("resize",rs);
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   (function f(){ c.clearRect(0,0,W,H); st.forEach(s=>{s.p+=s.s;const a=.35+Math.sin(s.p)*.35;c.fillStyle=`rgba(255,245,225,${a})`;c.beginPath();c.arc(s.x,s.y,s.r,0,7);c.fill();});
    if(Math.random()<.006) sh.push({x:Math.random()*W,y:Math.random()*H*.4,l:0});

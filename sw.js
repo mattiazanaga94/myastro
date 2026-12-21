@@ -1,6 +1,7 @@
-const C="myastro-v2";
+const C="myastro-v4";
 self.addEventListener("install",e=>self.skipWaiting());
-self.addEventListener("activate",e=>e.waitUntil(clients.claim()));
-self.addEventListener("fetch",e=>{ if(e.request.method!=="GET") return;
-  e.respondWith(caches.open(C).then(c=>c.match(e.request).then(r=>{ const f=fetch(e.request).then(n=>{ if(n.ok&&new URL(e.request.url).origin===location.origin) c.put(e.request,n.clone()); return n; }).catch(()=>r); return r||f; }))); });
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+// rete prima, cache solo se offline: niente versioni vecchie mescolate alle nuove
+self.addEventListener("fetch",e=>{ if(e.request.method!=="GET") return; const same=new URL(e.request.url).origin===location.origin;
+  e.respondWith(fetch(e.request).then(n=>{ if(n.ok&&same){ const c=n.clone(); caches.open(C).then(x=>x.put(e.request,c)); } return n; }).catch(()=>caches.match(e.request))); });
 self.addEventListener("notificationclick",e=>{ e.notification.close(); e.waitUntil(clients.matchAll({type:"window"}).then(l=>l.length?l[0].focus():clients.openWindow("./index.html#/mattino"))); });
