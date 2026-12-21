@@ -113,13 +113,14 @@ P.crediti=()=>`${hero("Trasparenza","Fonti e crediti","Tutte le immagini sono gr
 const ctl=document.createElement("div"); ctl.className="ctl";
 ctl.innerHTML=`<button class="ctl-b" id="mu" title="Musica"></button><input type="range" id="mv" min="0" max="1" step=".05" value=".5" title="Volume"><button class="ctl-b" id="fs" title="Schermo intero"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>`;
 document.body.appendChild(ctl);
-const mu=$("#mu"); const setMu=()=>{mu.classList.toggle("on",MA.audio.on);mu.innerHTML=MA.audio.on?"<svg viewBox=\"0 0 24 24\"><path d=\"M9 18V6l10-2v12\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\"/><circle cx=\"16.5\" cy=\"16\" r=\"2.5\"/></svg>":"<svg viewBox=\"0 0 24 24\"><path d=\"M9 18V6l10-2v12\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\"/><path d=\"M3 3l18 18\"/></svg>";};
-mu.onclick=()=>{ MA.audio.on?MA.audio.stop():MA.audio.start(); setMu(); }; setMu();
+const mu=$("#mu"); const setMu=()=>{ const want=MA.audio.on||sessionStorage.getItem("myastro.music")!=="0"; mu.classList.toggle("on",want);mu.innerHTML=want?"<svg viewBox=\"0 0 24 24\"><path d=\"M9 18V6l10-2v12\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\"/><circle cx=\"16.5\" cy=\"16\" r=\"2.5\"/></svg>":"<svg viewBox=\"0 0 24 24\"><path d=\"M9 18V6l10-2v12\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\"/><path d=\"M3 3l18 18\"/></svg>";};
+localStorage.removeItem("myastro.music");
+mu.onclick=e=>{ e.stopPropagation(); MA.audio.on?MA.audio.stop():MA.audio.start(); setMu(); }; setMu();
 $("#mv").oninput=e=>MA.audio.setVol(+e.target.value);
 $("#fs").onclick=()=>{ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{}); };
 // avvia la musica al primo tocco (i browser lo richiedono) se l'utente non l'ha spenta
 const EV=["pointerdown","pointerup","touchend","click","keydown"];
-const first=()=>{ if(localStorage.getItem("myastro.music")==="0"){ EV.forEach(t=>removeEventListener(t,first,true)); return; } if(!MA.audio.on){ MA.audio.start(); setMu(); } else if(MA.audio.ctx&&MA.audio.ctx.state!=="running"){ MA.audio.ctx.resume(); } if(MA.audio.ctx&&MA.audio.ctx.state==="running") EV.forEach(t=>removeEventListener(t,first,true)); };
+const first=e=>{ if(e&&e.target&&e.target.closest&&e.target.closest("#mu")) return; if(sessionStorage.getItem("myastro.music")==="0"){ EV.forEach(t=>removeEventListener(t,first,true)); return; } if(!MA.audio.on){ MA.audio.start(); setMu(); } else if(MA.audio.ctx&&MA.audio.ctx.state!=="running"){ MA.audio.ctx.resume(); } if(MA.audio.ctx&&MA.audio.ctx.state==="running") EV.forEach(t=>removeEventListener(t,first,true)); };
 EV.forEach(t=>addEventListener(t,first,true));
 document.addEventListener("click",e=>{ if(e.target.closest(".btn,.card.click,.nav a")) MA.audio.sfx("click"); if(e.target.closest(".tcard")) MA.audio.sfx("flip"); });
 document.addEventListener("pointerover",e=>{ const c=e.target.closest(".card.click,.nav a"); if(c&&c!==document._lastHover){ document._lastHover=c; MA.audio.sfx("hover"); } });

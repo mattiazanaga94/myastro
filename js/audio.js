@@ -35,8 +35,8 @@ function schedule(){ stopLoops(); const m=SCALES[Au.mood]||SCALES.cosmo; drone(m
   timers.push(setTimeout(mel,800));
   timers.push(setInterval(()=>{ if(Math.random()<.5) shimmer(); },7000)); }
 function stopLoops(){ timers.forEach(t=>{clearInterval(t);clearTimeout(t);}); timers=[]; pads.forEach(p=>p.stop()); pads=[]; }
-Au.start=()=>{ init(); C.resume(); Au.on=true; master.gain.cancelScheduledValues(C.currentTime); master.gain.setTargetAtTime(Au.vol,C.currentTime,.25); schedule(); try{ const m=SCALES[Au.mood]||SCALES.cosmo; bell(hz(m.root*2,m.scale[0]+12),.11); setTimeout(()=>bell(hz(m.root*2,m.scale[2%m.scale.length]+12),.08),260); }catch(e){} localStorage.setItem("myastro.music","1"); };
-Au.stop=()=>{ if(!C) return; Au.on=false; master.gain.setTargetAtTime(0,C.currentTime,.6); setTimeout(stopLoops,1500); localStorage.setItem("myastro.music","0"); };
+Au.start=()=>{ init(); C.resume(); Au.on=true; master.gain.cancelScheduledValues(C.currentTime); master.gain.setTargetAtTime(Au.vol,C.currentTime,.25); schedule(); try{ const m=SCALES[Au.mood]||SCALES.cosmo; bell(hz(m.root*2,m.scale[0]+12),.11); setTimeout(()=>bell(hz(m.root*2,m.scale[2%m.scale.length]+12),.08),260); }catch(e){} sessionStorage.removeItem("myastro.music"); };
+Au.stop=()=>{ if(!C) return; Au.on=false; master.gain.setTargetAtTime(0,C.currentTime,.6); setTimeout(stopLoops,1500); sessionStorage.setItem("myastro.music","0"); };
 Au.setMood=(m)=>{ if(m===Au.mood) return; Au.mood=m; if(Au.on){ master.gain.setTargetAtTime(Au.vol*.25,C.currentTime,.5); setTimeout(()=>{schedule();master.gain.setTargetAtTime(Au.vol,C.currentTime,2);},900);} };
 Au.setVol=v=>{Au.vol=v; if(C&&Au.on) master.gain.setTargetAtTime(v,C.currentTime,.2);};
 // effetti d'interfaccia
