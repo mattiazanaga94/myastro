@@ -1,0 +1,25 @@
+/* ===== Caselle con immagine a tema + pulsanti in vetro ===== */
+#view .card.ci,#view .panel.ci{position:relative;isolation:isolate;overflow:hidden;background-color:rgba(10,10,13,.30)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border-color:rgba(230,217,189,.16)!important}
+#view .card.ci::after,#view .panel.ci::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(180deg,rgba(7,7,9,.12) 0,rgba(7,7,9,.5) 140px,rgba(7,7,9,.8) 360px,rgba(7,7,9,.86) 100%),var(--ci) center top/cover no-repeat;
+ opacity:.92;transform:scale(1.04);transition:transform 1.6s cubic-bezier(.2,.7,.1,1),opacity .6s}
+#view .panel.ci::after{background:linear-gradient(180deg,rgba(7,7,9,.3) 0,rgba(7,7,9,.62) 160px,rgba(7,7,9,.82) 420px,rgba(7,7,9,.88) 100%),var(--ci) center top/cover no-repeat}
+#view .card.ci:hover::after{transform:scale(1.1)}
+#view .card.ci>*,#view .panel.ci>*{position:relative}
+#view .ci h2,#view .ci h3,#view .ci h4,#view .ci b,#view .ci strong{text-shadow:0 2px 14px rgba(0,0,0,.85)}
+#view .ci p,#view .ci li,#view .ci small,#view .ci .muted,#view .ci label{color:#e9e4da!important;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+#view .ci .eyebrow{color:#e8d7ae!important;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+#view .ci input,#view .ci select,#view .ci textarea{background:rgba(8,8,10,.55)!important;border-color:rgba(230,217,189,.3)!important}
+/* immagine visibile un po' di più in alto sulle caselle piccole */
+#view .grid>.card.ci{min-height:150px;display:flex;flex-direction:column;justify-content:flex-end}
+
+/* pulsanti: niente più nero pieno, vetro champagne che lascia vedere lo sfondo */
+.btn{background:linear-gradient(135deg,rgba(230,217,189,.24),rgba(230,217,189,.07))!important;-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);border:1px solid rgba(230,217,189,.5)!important;color:#fbf6ea!important;text-shadow:0 1px 6px rgba(0,0,0,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 24px rgba(0,0,0,.25)!important;transition:background .4s,border-color .4s,transform .3s!important}
+.btn:hover{background:linear-gradient(135deg,rgba(230,217,189,.38),rgba(230,217,189,.12))!important;border-color:#f2e6c8!important}
+.btn.gold{background:linear-gradient(135deg,rgba(246,232,200,.92),rgba(214,190,140,.85))!important;color:#141109!important;text-shadow:none;border-color:rgba(255,245,220,.9)!important}
+.btn.gold:hover{background:linear-gradient(135deg,#fbf0d4,#dcc493)!important}
+.btn.ghost{background:rgba(255,255,255,.06)!important}
+/* chip e opzioni scure diventano anch'esse in vetro */
+.chips button,.sugg button,.chips-tabs button,.mtabs button{background:rgba(230,217,189,.1)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-color:rgba(230,217,189,.32)!important}
+
+@media (max-width:760px){#view .grid:has(>.panel){grid-template-columns:minmax(0,1fr)!important}}
