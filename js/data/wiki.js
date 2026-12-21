@@ -159,6 +159,5 @@ tema:{o:"Il tema natale è la mappa del cielo al momento della nascita: posizion
 biblioteca:{o:"Molti classici dell'astrologia, della mitologia e delle religioni sono di pubblico dominio e si possono leggere gratis online.",
  m:"La Biblioteca di Alessandria custodiva centinaia di migliaia di rotoli, tra cui opere di astronomia oggi perdute.",
  s:"Leggere le fonti originali è il modo migliore per distinguere la tradizione autentica dalle invenzioni moderne.",
- f:"Project Gutenberg, la più antica biblioteca digitale, nasce nel 1971.",src:"Project Gutenberg; Internet Archive"},
-veggenza2:{}
+ f:"Project Gutenberg, la più antica biblioteca digitale, nasce nel 1971.",src:"Project Gutenberg; Internet Archive"}
 };
