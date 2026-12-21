@@ -133,8 +133,8 @@ A.tarocchi=()=>{ const enc=(q="")=>$("#t-enc").innerHTML=deck.filter(c=>c.name.t
    $("#t-out").innerHTML=`<div class="spread">${cards.map((c,i)=>`<div><div class="tcard ${c.r?"rev":""}" data-i="${i}"><div class="inner"><div class="face back-f"></div>${tfront(c)}</div></div><div class="pos-label">${sp.pos[i]}</div></div>`).join("")}</div><div id="t-read" class="panel" style="display:none"></div>`;
    let open=0; document.querySelectorAll(".tcard").forEach(el=>el.onclick=()=>{ if(el.classList.contains("flipped"))return; el.classList.add("flipped"); open++;
     const c=cards[el.dataset.i]; const rd=$("#t-read"); rd.style.display="block";
-    rd.innerHTML+=`<div class="result" style="margin-bottom:14px"><div class="eyebrow">${sp.pos[el.dataset.i]}</div><h3>${c.sym} ${c.name}${c.r?" (rovesciata)":""}</h3><p>${c.r?c.rev:c.up}</p></div>`;
-    if(open===cards.length){ const maj=cards.filter(c=>c.major).length; rd.innerHTML+=`<p class="quote">${maj>cards.length/2?"Molti Arcani Maggiori: è un momento di svolte importanti, guidate dal destino.":"Prevalgono gli Arcani Minori: la situazione è nelle tue mani, nelle scelte quotidiane."}</p>`; badge("tarot"); } }); }; };
+    rd.insertAdjacentHTML("beforeend",`<div class="result td" style="margin-bottom:14px"><div class="eyebrow">${sp.pos[el.dataset.i]}</div><h3>${c.name}${c.r?" (rovesciata)":""}</h3>${MA.tarotDeep?MA.tarotDeep(c,sp.pos[el.dataset.i],$("#t-q").value.trim()):`<p>${c.r?c.rev:c.up}</p>`}</div>`);
+    if(open===cards.length){ rd.insertAdjacentHTML("beforeend",MA.tarotSynth?MA.tarotSynth(cards,sp,$("#t-q").value.trim()):""); badge("tarot"); } }); }; };
 
 /* --- Luna & diario --- */
 P.luna=()=>{ const m=moon(); const days=[...Array(30)].map((_,i)=>{const d=new Date(Date.now()+i*864e5).toISOString().slice(0,10);return [d,moon(d)];});

@@ -112,7 +112,7 @@ load().then(()=>{ T=THREE; cv=document.createElement("canvas"); cv.id="gl"; docu
   try{ R=new T.WebGLRenderer({canvas:cv,antialias:!MOBILE,powerPreference:"high-performance"}); }catch(e){ cv.remove(); return; }
   R.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1:1.5)); R.setClearColor(0x050506,1); cam=new T.PerspectiveCamera(55,1,.1,3000); clock=new T.Clock(); size(); addEventListener("resize",size);
   addEventListener("pointermove",e=>{ M.tx=e.clientX/innerWidth*2-1; M.ty=e.clientY/innerHeight*2-1; },{passive:true});
-  addEventListener("deviceorientation",e=>{ if(e.gamma==null) return; M.tx=Math.max(-1,Math.min(1,e.gamma/30)); M.ty=Math.max(-1,Math.min(1,(e.beta-45)/30)); },{passive:true});
+  addEventListener("deviceorientation",e=>{ if(e.gamma==null) return; if(!/^(galaxy|zodiac|moon|planet|nebula|binary)$/.test(curType)){ M.tx=0; M.ty=0; return; } M.tx=Math.max(-1,Math.min(1,e.gamma/30)); M.ty=Math.max(-1,Math.min(1,(e.beta-45)/30)); },{passive:true});
   let scT=false,lastO=""; const sc=()=>{ if(scT) return; scT=true; requestAnimationFrame(()=>{ scT=false; SC=Math.min(1.5,scrollY/innerHeight); const o=cv.classList.contains("on")?(Math.round(Math.max(.28,1-SC*.6)*20)/20).toFixed(2):""; if(o!==lastO){ lastO=o; cv.style.opacity=o; } }); }; addEventListener("scroll",sc,{passive:true});
   document.body.classList.add("has3d"); MA.space.ready=true; const p=(location.hash.replace(/^#\/?/,"")||"home").split("/")[0]; show(TYPE[p]||"galaxy"); requestAnimationFrame(loop); }).catch(()=>{});
 })();

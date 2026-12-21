@@ -64,23 +64,30 @@ const POOL=["notte","home","benvenuto","oroscopo","tema","pianeti","luna","event
 let tarotByName=null;
 function tarot(n){ if(!tarotByName){ tarotByName={}; try{ U.deck().forEach(c=>tarotByName[c.name.toLowerCase()]=c.id); }catch(e){} } const id=tarotByName[n]; return id?"img/tarot/"+id+".jpg":null; }
 const hash=s=>{ let h=0; for(const c of s) h=(h*31+c.charCodeAt(0))|0; return Math.abs(h); };
-function pick(title,text,page){
-  const t=title.toLowerCase().trim();
-  const tc=tarot(t); if(tc) return tc;
-  const pl=PL.find(p=>t===p||t.startsWith(p+" ")); if(pl&&page!=="eventi") return IMG["p:"+pl];
+const SKY=/^(notte|eventi|zodiaco|sapere|tema|oroscopo|pianeti|mattino|home)$/;
+const CW=["orsa maggiore","orsa minore","grande carro","cassiopea","cassiopeia","pleiadi","orione","andromeda","perseo","pegaso","cigno","lira","corona boreale","croce del sud","ofiuco","ercole","centauro","cane maggiore","sirio","vega","antares","aldebaran","betelgeuse","rigel","algol","deneb","altair","arturo","spica","regolo","stella polare","canopo","castore","polluce","ariete","toro","gemelli","cancro","leone","vergine","bilancia","scorpione","sagittario","capricorno","acquario","pesci","boote","auriga","dragone","eridano","idra"];
+function constImg(t){ if(!MA.CONSTN) return null; const k=CW.filter(w=>new RegExp("(^|[^a-zà-ù])"+w+"([^a-zà-ù]|$)").test(t)).sort((a,b)=>b.length-a.length)[0]; return k&&MA.CONSTN[k]?"img/const/s/"+MA.CONSTN[k]+".jpg":null; }
+const small=u=>/img\/(bg2|bg|const)\/[^/]+\.jpg$/.test(u)?u.replace(/\/([^/]+\.jpg)$/,"/s/$1"):u;
+function cands(title,text,page){
+  const t=title.toLowerCase().trim(); const out=[];
+  const tc=tarot(t); if(tc) out.push(tc);
+  if(SKY.test(page)||/costellaz|stell/.test(t+" "+text)){ const ci=constImg(t); if(ci) out.push(ci); }
+  const pl=PL.find(p=>t===p||t.startsWith(p+" ")); if(pl&&page!=="eventi") out.push(IMG["p:"+pl]);
   const hay=t+" "+text;
-  for(const [re,keys] of R){ if(re.test(t)||(!t&&re.test(text))){ const ks=keys.split(" ").filter(has); if(ks.length) return IMG[ks[hash(t)%ks.length]]; } }
-  for(const [re,keys] of R){ if(re.test(hay)){ const ks=keys.split(" ").filter(has); if(ks.length) return IMG[ks[hash(t)%ks.length]]; } }
-  const base=MA.IMG&&MA.IMG[page]; if(base&&!(hash(t)%3)) return base;
-  return IMG[POOL[hash(t+page)%POOL.length]];
-}
+  for(const [re,keys] of R){ if(re.test(t)||(!t&&re.test(text))){ const ks=keys.split(" ").filter(has); ks.forEach((k,i)=>out.push(IMG[ks[(hash(t)+i)%ks.length]])); break; } }
+  for(const [re,keys] of R){ if(re.test(hay)){ const ks=keys.split(" ").filter(has); ks.forEach((k,i)=>out.push(IMG[ks[(hash(t)+i)%ks.length]])); } }
+  const base=MA.IMG&&MA.IMG[page]; if(base) out.push(base);
+  return out.filter(Boolean).map(small); }
+function pick(title,text,page){ return cands(title,text,page)[0]||small(IMG[POOL[hash(title+page)%POOL.length]]); }
 function apply(page){
-  const v=document.querySelector("#view"); if(!v) return; let prev="";
+  const v=document.querySelector("#view"); if(!v) return;
+  const used=new Set([...v.querySelectorAll("[data-ci]")].map(c=>(c.style.getPropertyValue("--ci").match(/url\("?([^")]+)/)||[])[1]).filter(Boolean).map(u=>u.replace(location.href.replace(/[#?].*$/,"").replace(/[^/]*$/,""),"")));
   v.querySelectorAll(".card,.panel").forEach(c=>{
     if(c.classList.contains("img-card")||c.dataset.ci||c.closest("#mp,.rn2,.runner")) return;
     const h=c.querySelector("h2,h3,h4,.eyebrow"); const title=h?h.textContent:"";
     const text=(c.textContent||"").slice(0,160).toLowerCase();
-    let src=pick(title,text,page); if(src===prev){ src=IMG[POOL[(hash(title)+1)%POOL.length]]; } prev=src;
+    const L=cands(title,text,page); const pool=POOL.map(k=>small(IMG[k])).concat(Object.keys(IMG).filter(k=>!k.includes(":")).map(k=>small(IMG[k])));
+    let src=L.find(u=>!used.has(u))||pool.find(u=>!used.has(u))||L[0]||pool[0]; used.add(src);
     c.dataset.ci="1"; c.classList.add("ci"); if(c.classList.contains("panel")) c.classList.add("ci-p");
     c.style.setProperty("--ci",`url("${A(src)}")`); });
 }

@@ -7,22 +7,26 @@
   "iss073e0982679",
   "The Milky Way spans the night sky above a bright orange-yellow airglow"
  ],
- "oroscopo": [
-  "54054828189_08b2de91bc_o",
-  "Star trails glitter above Earth's atmosphere"
- ],
- "tema": [
-  "jsc2012e051505_alt",
-  "ISS-30 Star trail composite"
- ],
- "luna": [
-  "art002e009286",
-  "Peeking at the Earth"
- ],
- "eventi": [
-  "AFRC2017-0233-009",
-  "2017 Total Solar Eclipse"
- ],
+ "oroscopo": {
+  "src": "NASA PIA03653",
+  "title": "The Milky Way Center Aglow with Dust",
+  "license": "Public domain (NASA)"
+ },
+ "tema": {
+  "src": "NASA PIA17009",
+  "title": "Hustle and Bustle at Center of Milky Way",
+  "license": "Public domain (NASA)"
+ },
+ "luna": {
+  "src": "NASA iss055e000034",
+  "title": "iss055e000034",
+  "license": "Public domain (NASA)"
+ },
+ "eventi": {
+  "src": "NASA NHQ201708210102",
+  "title": "2017 Total Solar Eclipse",
+  "license": "Public domain (NASA)"
+ },
  "notte": [
   "iss072e159172",
   "The aurora borealis blankets the Earth"
@@ -31,102 +35,122 @@
   "iss071e439624",
   "An orbital sunrise colorfully illuminates the Earth's atmosphere"
  ],
- "profilo": [
-  "art002e009284",
-  "Earthset Over the Lunar Limb"
- ],
- "anima": [
-  "PIA14599",
-  "Dark Moon, Dramatic Plume"
- ],
- "coppia": [
-  "NHQ202501130002",
-  "Full \u201cWolf\u201d Moon Rise"
- ],
- "sfide": [
-  "art002e009280b",
-  "Artemis Era Earthrise"
- ],
- "album": [
-  "MAF_20210525_NOLAMoonrise1",
-  "Nearly full moon rises over New Orleans"
- ],
- "fiducia": [
-  "iss065e013242",
-  "iss065e013242"
- ],
- "intimita": [
-  "iss066e091822",
-  "iss066e091822"
- ],
- "live": [
-  "iss039e009160",
-  "Earth Observations taken by the Expedition 39 Crew"
- ],
- "test": [
-  "iss067e302248",
-  "iss067e302248"
- ],
+ "profilo": {
+  "src": "NASA PIA15226",
+  "title": "Hubble Spies Spectacular Sombrero",
+  "license": "Public domain (NASA)"
+ },
+ "anima": {
+  "src": "NASA iss073e0299808",
+  "title": "The light from an orbital sunrise refrac",
+  "license": "Public domain (NASA)"
+ },
+ "coppia": {
+  "src": "NASA GSFC_20171208_Archive_e001885",
+  "title": "NASA's Hubble Celebrates 21st Anniversar",
+  "license": "Public domain (NASA)"
+ },
+ "sfide": {
+  "src": "NASA NHQ202211160031",
+  "title": "Artemis I Launch",
+  "license": "Public domain (NASA)"
+ },
+ "album": {
+  "src": "NASA art002e021278",
+  "title": "A Breathtaking Earthset from Orion",
+  "license": "Public domain (NASA)"
+ },
+ "fiducia": {
+  "src": "NASA GSFC_20171208_Archive_e001327",
+  "title": "NASA Hubble Sees Sparring Antennae Galax",
+  "license": "Public domain (NASA)"
+ },
+ "intimita": {
+  "src": "NASA GSFC_20171208_Archive_e000273",
+  "title": "NASA's Hubble Captures the Beating Heart",
+  "license": "Public domain (NASA)"
+ },
+ "live": {
+  "src": "NASA GSFC_20171208_Archive_e002130",
+  "title": "NASA Blue Marble 2007 East",
+  "license": "Public domain (NASA)"
+ },
+ "test": {
+  "src": "NASA PIA01322",
+  "title": "Chaos at the Heart of Orion",
+  "license": "Public domain (NASA)"
+ },
  "sefossi": [
   "GSFC_20171208_Archive_e002074",
   "Starry-Eyed Hubble Celebrates 20 Years of Awe and Discovery"
  ],
- "giochi": [
-  "iss070e062746",
-  "iss070e062746"
- ],
- "fortuna": [
-  "NHQ202007120001",
-  "Comet NEOWISE Over Washington"
- ],
- "gruppo": [
-  "iss069e091732",
-  "iss069e091732"
- ],
+ "giochi": {
+  "src": "NASA GSFC_20171208_Archive_e000742",
+  "title": "Hubble Space Telescope Celebrates 25 Yea",
+  "license": "Public domain (NASA)"
+ },
+ "fortuna": {
+  "src": "NASA NHQ202108100009",
+  "title": "Perseid Meteor Shower",
+  "license": "Public domain (NASA)"
+ },
+ "gruppo": {
+  "src": "NASA PIA09262",
+  "title": "Pink Pleiades",
+  "license": "Public domain (NASA)"
+ },
  "karma": [
   "GSFC_20171208_Archive_e000842",
   "Hubble Goes High Def to Revisit the Iconic 'Pillars of Creation'"
  ],
- "domande": [
-  "201012210001HQ",
-  "Total Lunar Eclipse"
- ],
- "tarocchi": [
-  "GRC-2024-C-10128",
-  "Supermoon Lunar Eclipse"
- ],
+ "domande": {
+  "src": "NASA PIA25433",
+  "title": "The Eagle Nebula Observed by WISE",
+  "license": "Public domain (NASA)"
+ },
+ "tarocchi": {
+  "src": "NASA GSFC_20171208_Archive_e001955",
+  "title": "Hubble reveals heart of Lagoon Nebula",
+  "license": "Public domain (NASA)"
+ },
  "rune": [
   "iss023e058455",
   "Earth Observations taken by the Expedition 23 Crew"
  ],
- "iching": [
-  "GSFC_20171208_Archive_e001282",
-  "NASA Google+ Hangout: 'Earthrise' A New Visualization - 45th Anniversary of Apollo 8 Viewing Earth from Space"
- ],
- "oracoli": [
-  "AFRC2017-0233-007",
-  "2017 Total Solar Eclipse"
- ],
- "veggenza": [
-  "art002e010782",
-  "A Solar Eclipse Like No Other "
- ],
+ "iching": {
+  "src": "NASA from-a-million-miles-away-nasa-camera-shows-moon-crossing-face-of-earth_20129140980_o",
+  "title": "From a Million Miles Away, NASA Camera S",
+  "license": "Public domain (NASA)"
+ },
+ "oracoli": {
+  "src": "NASA GSFC_20171208_Archive_e000637",
+  "title": "Hubble Sees the Wings of a Butterfly: Th",
+  "license": "Public domain (NASA)"
+ },
+ "veggenza": {
+  "src": "NASA PIA18164",
+  "title": "Iridescent Glory of Nearby Helix Nebula",
+  "license": "Public domain (NASA)"
+ },
  "futuro": [
   "iss072e487315",
   "An orbital sunrise above Namibia in Africa"
  ],
- "vitepassate": [
-  "PIA14936",
-  "Morning Star"
- ],
- "sogni": [
-  "iss066e146457",
-  "iss066e146457"
- ],
- "pianeti": [
-  "PIA14934",
-  "A Splendor Seldom Seen"
- ],
+ "vitepassate": {
+  "src": "NASA PIA03519",
+  "title": "Cassiopeia A: Death Becomes Her",
+  "license": "Public domain (NASA)"
+ },
+ "sogni": {
+  "src": "NASA GSFC_20171208_Archive_e001518",
+  "title": "Horsehead Nebula",
+  "license": "Public domain (NASA)"
+ },
+ "pianeti": {
+  "src": "NASA PIA21389",
+  "title": "The Edge of Jupiter",
+  "license": "Public domain (NASA)"
+ },
  "elementi": [
   "PIA21958",
   "Major Solar Flare"
@@ -135,14 +159,16 @@
   "PIA24935",
   "Mastcam-Z's First Martian Sunset"
  ],
- "mandala": [
-  "PIA14599",
-  "Dark Moon, Dramatic Plume"
- ],
- "fengshui": [
-  "iss065e013242",
-  "iss065e013242"
- ],
+ "mandala": {
+  "src": "NASA PIA16009",
+  "title": "Dying Star Creates Fantasy-like Sculptur",
+  "license": "Public domain (NASA)"
+ },
+ "fengshui": {
+  "src": "NASA epic-view-of-africa-and-europe-from-a-million-miles-away_19927967400_o",
+  "title": "'EPIC' View of Africa and Europe from a ",
+  "license": "Public domain (NASA)"
+ },
  "suoni": [
   "PIA14934",
   "A Splendor Seldom Seen"
@@ -150,5 +176,10 @@
  "default": [
   "iss073e0982679",
   "The Milky Way spans the night sky above a bright orange-yellow airglow"
- ]
+ ],
+ "capsula": {
+  "src": "NASA PIA14113",
+  "title": "Voyager Special Cargo: The Golden Record",
+  "license": "Public domain (NASA)"
+ }
 }

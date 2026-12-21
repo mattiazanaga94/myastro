@@ -10,12 +10,32 @@ const CIMG={miti:[B2("notte"),B2("tema"),B2("oroscopo"),B2("benvenuto"),B2("home
  esoterismo:[B1("tradizioni"),B2("mandala"),B1("numerologia"),B2("karma")],leggende:[B2("notte"),B2("sogni"),B2("karma"),B2("vitepassate"),B2("veggenza")],
  simboli:[B2("mandala"),B1("archetipi"),B1("tradizioni"),B2("anima")],feste:[B2("eventi"),B2("mattino"),B1("olistica"),B2("luna")],esperti:[B2("tema"),B2("pianeti"),B2("oroscopo"),"img/planets/saturno.jpg"]};
 const OVR={"e-rune":B2("rune"),"e-iching":B2("iching"),"x-saturno":"img/planets/saturno.jpg","x-nakshatra":B2("luna"),"t-matto":"img/tarot/M0.jpg","t-visconti":"img/tarot/M21.jpg","t-goldendawn":"img/tarot/M1.jpg","t-marsiglia":"img/tarot/M10.jpg","t-origini":"img/tarot/M19.jpg","f-samhain":B2("vitepassate"),"x-ore":"img/planets/sole.jpg","x-stelle":B2("notte"),"m-jung":B2("sogni"),"e-alchimia":B1("cristalli"),"l-befana":B2("notte")};
-const img=(a,i)=>OVR[a.id]||(CIMG[a.c]||CIMG.miti)[i%(CIMG[a.c]||CIMG.miti).length];
+/* immagini: ogni testo ha la sua, mai ripetuta. Priorità: foto propria (img/w) > costellazione reale > immagine a tema non ancora usata */
+const MITI={perseo:"Per",orione:"Ori",orsa:"UMa",pleiadi:"Tau",lira:"Lyr",cigno:"Cyg",corona:"CrB",aquila:"Aql",ercole:"Her",ofiuco:"Oph",centauro:"Cen",vergine:"Vir",fetonte:"Eri",argo:"Car",gemelli:"Gem",pegaso:"Peg",leone:"Leo",capricorno:"Cap",pesci:"Psc",cane:"CMa"};
+const WSET=new Set(MA.WIMG||[]);
+const POOLX={meditazioni:["anima","mattino","sogni","benvenuto","home"],respiri:["mattino","anima","elementi"],rituali:["luna","notte","karma","mandala"],corpo:["elementi","mattino","fortuna"],stress:["sogni","notte","mattino"],sapori:["fengshui","mattino"],profumi:["mandala","anima"],festemondo:["eventi","fortuna"],popoli:["veggenza","vitepassate"],piante:["karma","sogni"]};
+const IMGMAP=(()=>{ const m={}, used=new Set();
+  SP.arts.forEach(a=>{ let u=OVR[a.id]; if(!u&&WSET.has(a.id)) u="img/w/"+a.id+".jpg"; if(!u&&MITI[a.id]) u="img/const/"+MITI[a.id]+".jpg"; if(u){ m[a.id]=u; used.add(u); } });
+  const pool=[].concat(...Object.values(CIMG)).concat(Object.values(POOLX).flat().map(B2)).concat(Object.values(MITI).length?[]:[]);
+  const constAll=Object.values(MA.CONSTN||{}).filter((v,i,l)=>l.indexOf(v)===i).map(c=>"img/const/"+c+".jpg");
+  SP.arts.forEach(a=>{ if(m[a.id]) return; const pref=(CIMG[a.c]||[]).concat((POOLX[a.c]||[]).map(B2));
+    const sky=/^(miti|luna|esperti|storia)$/.test(a.c); const cnt=k=>[...Object.values(m)].filter(v=>v===k).length;
+    let u=pref.find(x=>!used.has(x))||(sky?constAll.find(x=>!used.has(x)):null)||pref.slice().sort((x,y)=>cnt(x)-cnt(y))[0]||pool.find(x=>!used.has(x))||B2("notte"); m[a.id]=u; used.add(u); });
+  return m; })();
+const img=a=>IMGMAP[a.id]||B2("notte");
+const small=u=>/img\/(w|bg2|bg|const)\/[^/]+\.jpg$/.test(u)?u.replace(/\/([^/]+\.jpg)$/,"/s/$1"):u;
 const byCat=c=>SP.arts.filter(a=>a.c===c);
 const cat=id=>SP.cats.find(c=>c.id===id)||{n:""};
-const ORDER=["miti","leggende","luna","maestri","storia","tarot","esoterismo","simboli","feste","esperti"];
+const WORLDS=[["Cielo e stelle","Miti delle costellazioni, Luna, storia e tecniche dell'astrologia",["miti","luna","storia","esperti"]],
+ ["Spiritualità del mondo","India, Buddha, Islam, civiltà antiche, popoli e sciamani",["india","buddha","islam","antichi","popoli"]],
+ ["Magia e mistero","Maestri, esoterismo, tarocchi, simboli e leggende",["maestri","esoterismo","tarot","simboli","leggende"]],
+ ["Pratiche guidate","Meditazioni, respiri, corpo e anti-stress con timer e campana",["meditazioni","respiri","corpo","stress"]],
+ ["Feste e riti","Le feste dell'anno, le feste del mondo, rituali e preghiere",["feste","festemondo","rituali"]],
+ ["Sapori, profumi e piante","Cibi sacri, bevande, spezie, incensi, oggetti e piante sacre",["sapori","profumi","piante"]]];
+const ORDER=WORLDS.flatMap(w=>w[2]);
 const cats=()=>ORDER.map(cat).filter(c=>c.id).concat(SP.cats.filter(c=>!ORDER.includes(c.id)));
-const card=(a,i)=>`<a class="card ci sap-c" data-ci="1" style="--ci:url('${abs(img(a,i))}')" href="#/sapere/${a.id}"><div class="eyebrow">${esc(a.k||cat(a.c).n)}</div><h3>${esc(a.t)}</h3><p class="sap-tease">${esc(a.x.split("\n")[0].slice(0,120))}…</p><span class="sap-go">Leggi${a.tool?" · calcolato su di te":""}</span></a>`;
+const dur=a=>a.st?Math.max(1,Math.round(a.st.reduce((t,x)=>t+x[1],0)/60)):0;
+const card=(a,i)=>`<a class="card ci sap-c" data-ci="1" style="--ci:url('${abs(small(img(a)))}')" href="#/sapere/${a.id}"><div class="eyebrow">${esc(a.k||cat(a.c).n)}</div><h3>${esc(a.t)}</h3><p class="sap-tease">${esc(a.x.split("\n")[0].slice(0,120))}…</p><span class="sap-go">${a.st?`Pratica guidata · ${dur(a)} min`:a.sel?`Leggi · selezione di ${a.sel.length}`:"Leggi"}${a.tool?" · calcolato su di te":""}</span></a>`;
 const today=()=>{ const d=new Date(); return Math.floor((d-new Date(d.getFullYear(),0,0))/864e5); };
 const fact=()=>{ const L=SP.arts.filter(a=>a.f); return L[(today()*7)%L.length]; };
 
@@ -85,29 +105,63 @@ const TOOLS={
 
 P.sapere=arg=>{ if(arg){ const a=SP.arts.find(x=>x.id===arg); if(a) return article(a); }
   const fc=fact();
-  return `${U.hero("Miti, storie, maestri e segreti","Sapere",`${SP.arts.length} approfondimenti scritti con fonti verificabili, dai miti delle costellazioni alle tecniche dell'astrologia tradizionale. Tocca una storia per leggerla.`)}
-  ${fc?`<a class="panel ci sap-fact" data-ci="1" style="--ci:url('${abs(img(fc,0))}')" href="#/sapere/${fc.id}"><div class="eyebrow">Lo sapevi? · oggi</div><p class="sap-big">${esc(fc.f)}</p><span class="sap-go">Da «${esc(fc.t)}»</span></a>`:""}
-  ${cats().map(c=>`<div class="section sap-sec" id="sap-${c.id}"><h2>${esc(c.n)}</h2><p class="muted">${esc(c.d)} · ${byCat(c.id).length} storie</p><div class="grid" style="--min:250px">${byCat(c.id).map(card).join("")}</div></div>`).join("")}
+  return `${U.hero("Miti, storie, maestri e segreti","Sapere",`${SP.arts.length} testi con fonti verificabili e ${SP.arts.filter(a=>a.st).length} pratiche guidate con timer, divisi in ${WORLDS.length} mondi. Tocca un mondo per entrarci.`)}
+  ${fc?`<a class="panel ci sap-fact" data-ci="1" style="--ci:url('${abs(small(img(fc)))}')" href="#/sapere/${fc.id}"><div class="eyebrow">Lo sapevi? · oggi</div><p class="sap-big">${esc(fc.f)}</p><span class="sap-go">Da «${esc(fc.t)}»</span></a>`:""}
+  <div class="chips sap-worlds">${WORLDS.map((w,k)=>`<a class="chip" href="#/sapere" data-w="${k}">${esc(w[0])}</a>`).join("")}</div>
+  ${WORLDS.map((w,k)=>`<div class="sap-world" id="sapw-${k}"><div class="sap-wh"><div class="eyebrow">Mondo ${k+1} di ${WORLDS.length}</div><h2>${esc(w[0])}</h2><p class="muted">${esc(w[1])}</p></div>
+   ${w[2].map(cat).filter(c=>c.id).map(c=>`<div class="section sap-sec" id="sap-${c.id}"><h3 class="sap-ch">${esc(c.n)}</h3><p class="muted">${esc(c.d)} · ${byCat(c.id).length} ${/meditazioni|respiri|corpo|stress|rituali/.test(c.id)?"pratiche":"storie"}</p><div class="grid" style="--min:250px">${byCat(c.id).map(card).join("")}</div></div>`).join("")}</div>`).join("")}
+  ${SP.cats.filter(c=>!ORDER.includes(c.id)).map(c=>`<div class="section sap-sec" id="sap-${c.id}"><h2>${esc(c.n)}</h2><p class="muted">${esc(c.d)}</p><div class="grid" style="--min:250px">${byCat(c.id).map(card).join("")}</div></div>`).join("")}
   <p class="note">Le fonti sono indicate in fondo a ogni testo. Miti e leggende sono raccontati come tali; dove la storia vera è diversa dalla credenza popolare, lo diciamo.</p>`; };
 function article(a){ const L=byCat(a.c), i=L.indexOf(a), prev=L[(i-1+L.length)%L.length], next=L[(i+1)%L.length];
   const n=a.tool?natal():null; let tool="";
   if(a.tool){ try{ tool=n?TOOLS[a.tool](n):`<p>Completa il <a href="#/profilo">profilo</a> con la data di nascita per vedere il calcolo.</p>`; }catch(e){ tool=`<p class="muted">Calcolo non disponibile.</p>`; } }
   const more=SP.arts.filter(x=>x.c!==a.c).sort((x,y)=>((x.id.length*7+today())%13)-((y.id.length*7+today())%13)).slice(0,6);
   return `<article class="sap-art">
-   <div class="sap-hero" style="--ci:url('${abs(img(a,i))}')"><div class="eyebrow">${esc(cat(a.c).n)}</div><h1>${esc(a.t)}</h1><p class="sap-k">${esc(a.k||"")}</p></div>
+   <div class="sap-hero" style="--ci:url('${abs(img(a))}')"><div class="eyebrow">${esc(cat(a.c).n)}</div><h1>${esc(a.t)}</h1><p class="sap-k">${esc(a.k||"")}</p></div>
    <div class="sap-body">${a.x.split("\n").map((p,k)=>`<p class="${k===0?"sap-lead":""}">${esc(p)}</p>`).join("")}
+   ${a.sel?`<div class="sap-sel"><div class="eyebrow">Selezione · ${a.sel.length}</div>${a.sel.map((x,k)=>`<div class="sap-si"><span class="sap-sn">${String(k+1).padStart(2,"0")}</span><div><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div></div>`).join("")}</div>`:""}
+   ${a.st?`<div class="panel sap-prat"><div class="eyebrow">Pratica guidata · ${a.st.length} passi · ${dur(a)} min</div><ol class="sap-steps">${a.st.map(x=>`<li><span>${esc(x[0])}</span><small>${x[1]>=60?Math.round(x[1]/60)+" min":x[1]+" s"}</small></li>`).join("")}</ol><div class="row"><button class="btn gold" id="prat-go">Inizia la pratica guidata</button><label class="sap-voice"><input type="checkbox" id="prat-voice" checked> Voce guida</label></div><p class="muted">Ti guido passo per passo con un cerchio che respira, il tempo e una campana tra un passo e l'altro.</p></div>`:""}
    ${a.tool?`<div class="panel sap-tool"><div class="eyebrow">Calcolato sul tuo cielo</div>${tool}</div>`:""}
    ${a.f?`<div class="sap-did"><div class="eyebrow">Lo sapevi?</div><p>${esc(a.f)}</p></div>`:""}
    <p class="sap-src">Fonti: ${esc(a.s||"")}</p>
    <div class="sap-nav"><a class="btn" href="#/sapere/${prev.id}">‹ ${esc(prev.t)}</a><a class="btn" href="#/sapere/${next.id}">${esc(next.t)} ›</a></div></div>
    <div class="section"><h2>Continua a esplorare</h2><div class="grid" style="--min:240px">${more.map(card).join("")}</div></div></article>`; }
-A.sapere=arg=>{ MA.audio&&MA.audio.setMood&&MA.audio.setMood("meditazione"); if(arg) scrollTo(0,0); };
+/* ---------- guida passo passo: cerchio che respira, timer, campana, voce ---------- */
+let BAC; function bell(){ try{ BAC=BAC||new (window.AudioContext||window.webkitAudioContext)(); const t=BAC.currentTime, g=BAC.createGain(); g.connect(BAC.destination);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.28,t+.02); g.gain.exponentialRampToValueAtTime(.0008,t+5.5);
+  [[432,1],[432*2.76,.35],[432*5.4,.12],[436,.6]].forEach(([f,v])=>{ const o=BAC.createOscillator(), og=BAC.createGain(); o.frequency.value=f; og.gain.value=v; o.connect(og); og.connect(g); o.start(t); o.stop(t+6); }); }catch(e){} }
+function say(txt,on){ if(!on||!window.speechSynthesis) return; try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(txt); u.lang="it-IT"; u.rate=.86; u.pitch=.95;
+  const v=speechSynthesis.getVoices().find(v=>/^it/i.test(v.lang)); if(v) u.voice=v; speechSynthesis.speak(u); }catch(e){} }
+function breathMode(txt){ const t=txt.toLowerCase(); if(/inspira|espira|respir|trattieni/.test(t)) return "breath"; if(/luce|sole|fiamma|candela/.test(t)) return "glow"; return "calm"; }
+function player(a){ const voice=$("#prat-voice")?$("#prat-voice").checked:true; let i=0, left=a.st[0][1], paused=false, tm=null;
+  const ov=document.createElement("div"); ov.className="prat-ov"; ov.style.setProperty("--ci",`url('${abs(img(a))}')`);
+  ov.innerHTML=`<button class="prat-x" aria-label="Chiudi">Chiudi</button><div class="prat-top"><div class="eyebrow">${esc(a.t)}</div><div class="prat-bar"><i></i></div></div>
+   <div class="prat-orb"><div class="prat-ring"></div><div class="prat-core"><b class="prat-t"></b><small class="prat-n"></small></div></div>
+   <p class="prat-txt"></p><div class="prat-ctl"><button class="btn" data-k="prev">Indietro</button><button class="btn gold" data-k="pause">Pausa</button><button class="btn" data-k="next">Avanti</button></div>`;
+  document.body.appendChild(ov); document.documentElement.classList.add("prat-open"); MA.audio&&MA.audio.setMood&&MA.audio.setMood("meditazione");
+  const total=a.st.reduce((t,x)=>t+x[1],0), done=()=>a.st.slice(0,i).reduce((t,x)=>t+x[1],0)+(a.st[i]?a.st[i][1]-left:0);
+  const fmt=x=>x>=60?`${Math.floor(x/60)}:${String(x%60).padStart(2,"0")}`:String(x);
+  const show=()=>{ const st=a.st[i]; ov.querySelector(".prat-txt").textContent=st[0]; ov.querySelector(".prat-n").textContent=`passo ${i+1} di ${a.st.length}`;
+    ov.dataset.mode=breathMode(st[0]); const txt=ov.querySelector(".prat-txt"); txt.classList.remove("in"); void txt.offsetWidth; txt.classList.add("in"); bell(); say(st[0],voice); tick(); };
+  const tick=()=>{ ov.querySelector(".prat-t").textContent=fmt(left); ov.querySelector(".prat-bar i").style.width=(done()/total*100)+"%"; };
+  const go=d=>{ i+=d; if(i<0) i=0; if(i>=a.st.length){ end(); return; } left=a.st[i][1]; show(); };
+  const end=()=>{ clearInterval(tm); ov.dataset.mode="glow"; ov.querySelector(".prat-txt").textContent="Hai finito. Resta ancora un momento in silenzio, poi torna con calma. Grazie per questo tempo dedicato a te."; ov.querySelector(".prat-t").textContent="Fine"; ov.querySelector(".prat-n").textContent="completata";
+    ov.querySelector(".prat-bar i").style.width="100%"; bell(); setTimeout(bell,1600); say("Hai finito. Resta ancora un momento in silenzio.",voice); U.badge&&U.badge("pratica"); ov.querySelector(".prat-ctl").innerHTML=`<button class="btn gold" data-k="close">Chiudi</button>`; };
+  const close=()=>{ clearInterval(tm); try{ speechSynthesis.cancel(); }catch(e){} ov.remove(); document.documentElement.classList.remove("prat-open"); };
+  tm=setInterval(()=>{ if(paused||i>=a.st.length) return; left--; if(left<=0) go(1); else tick(); },1000);
+  ov.addEventListener("click",e=>{ const k=e.target.dataset&&e.target.dataset.k; if(e.target.classList.contains("prat-x")||k==="close") close();
+    if(k==="next") go(1); if(k==="prev") go(-1); if(k==="pause"){ paused=!paused; e.target.textContent=paused?"Riprendi":"Pausa"; ov.classList.toggle("paused",paused); } });
+  show(); }
+A.sapere=arg=>{ MA.audio&&MA.audio.setMood&&MA.audio.setMood("meditazione"); if(arg) scrollTo(0,0);
+  const a=arg&&SP.arts.find(x=>x.id===arg); const b=$("#prat-go"); if(a&&a.st&&b) b.onclick=()=>player(a);
+  document.querySelectorAll(".sap-worlds .chip").forEach(c=>c.onclick=e=>{ e.preventDefault(); const el=document.getElementById("sapw-"+c.dataset.w); if(el) scrollTo({top:el.getBoundingClientRect().top+scrollY-70,behavior:"smooth"}); }); };
+MA.sapPlayer=player;
 
 /* menu, immagini, home */
 MA.IMG=MA.IMG||{}; MA.IMG.sapere=B2("notte");
 const g=U.NAV.find(x=>x[0]==="Conoscenza"); if(g&&!g[1].some(x=>x[0]==="sapere")) g[1].unshift(["sapere","✦","Sapere: miti e segreti"]);
-MA.FEATX=MA.FEATX||{}; MA.FEATX.sapere=cats().map(c=>c.n);
+MA.FEATX=MA.FEATX||{}; MA.FEATX.sapere=WORLDS.map(w=>w[0]).concat(cats().map(c=>c.n));
 const ar=MA.afterRoute; MA.afterRoute=(page,arg)=>{ ar&&ar(page,arg);
   if(page==="home"){ const v=document.querySelector("#view .page")||document.querySelector("#view"); const h=v&&v.querySelector(".hero"); const fc=fact(); if(h&&fc&&!v.querySelector(".sap-fact")){
-    const firstSec=v.querySelector(".section:last-of-type")||h; firstSec.insertAdjacentHTML("beforebegin",`<div class="section"><a class="panel ci sap-fact" data-ci="1" style="--ci:url('${abs(img(fc,0))}')" href="#/sapere/${fc.id}"><div class="eyebrow">Lo sapevi? · dal Sapere</div><p class="sap-big">${esc(fc.f)}</p><span class="sap-go">Leggi «${esc(fc.t)}» ›</span></a></div>`); } } };
+    const firstSec=v.querySelector(".section:last-of-type")||h; firstSec.insertAdjacentHTML("beforebegin",`<div class="section"><a class="panel ci sap-fact" data-ci="1" style="--ci:url('${abs(small(img(fc)))}')" href="#/sapere/${fc.id}"><div class="eyebrow">Lo sapevi? · dal Sapere</div><p class="sap-big">${esc(fc.f)}</p><span class="sap-go">Leggi «${esc(fc.t)}» ›</span></a></div>`); } } };
 })();

@@ -15,11 +15,29 @@
 
 /* pulsanti: niente più nero pieno, vetro champagne che lascia vedere lo sfondo */
 .btn{background:linear-gradient(135deg,rgba(230,217,189,.24),rgba(230,217,189,.07))!important;-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);border:1px solid rgba(230,217,189,.5)!important;color:#fbf6ea!important;text-shadow:0 1px 6px rgba(0,0,0,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 24px rgba(0,0,0,.25)!important;transition:background .4s,border-color .4s,transform .3s!important}
-.btn:hover{background:linear-gradient(135deg,rgba(230,217,189,.38),rgba(230,217,189,.12))!important;border-color:#f2e6c8!important}
+.btn:hover,.btn:active,.btn:focus-visible{background:linear-gradient(135deg,rgba(214,178,112,.78),rgba(146,108,190,.62))!important;border-color:#f6e7c3!important;color:#fffaf0!important}
 .btn.gold{background:linear-gradient(135deg,rgba(246,232,200,.92),rgba(214,190,140,.85))!important;color:#141109!important;text-shadow:none;border-color:rgba(255,245,220,.9)!important}
-.btn.gold:hover{background:linear-gradient(135deg,#fbf0d4,#dcc493)!important}
+.btn.gold:hover,.btn.gold:active,.btn.gold:focus-visible{background:linear-gradient(135deg,#f7d98f,#c99b5a)!important;color:#141109!important}
+.chips button:active,.chips button:hover,.chip:active,.chip:hover,.sugg button:active,.mtabs button:active,.chips-tabs button:active{background:linear-gradient(135deg,rgba(214,178,112,.7),rgba(146,108,190,.55))!important;color:#fffaf0!important}
+#view .chip.on,.chip.on,.sugg button.on,.chips-tabs button.on,#m2 .mtabs button.on{background:linear-gradient(135deg,#f3dba4,#c9a46a)!important;color:#141109!important;border-color:#f6e7c3!important}
+#m2 .mfs a:hover,#m2 .mfs a:active{background:linear-gradient(135deg,rgba(214,178,112,.85),rgba(146,108,190,.7))!important;color:#fffaf0!important}
 .btn.ghost{background:rgba(255,255,255,.06)!important}
 /* chip e opzioni scure diventano anch'esse in vetro */
 .chips button,.sugg button,.chips-tabs button,.mtabs button{background:rgba(230,217,189,.1)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-color:rgba(230,217,189,.32)!important}
 
 @media (max-width:760px){#view .grid:has(>.panel){grid-template-columns:minmax(0,1fr)!important}}
+/* letture profonde dei tarocchi */
+.result.td p{line-height:1.8}
+.td-img{font-family:var(--ff-title);font-style:italic;font-size:1.12rem;color:#efe2c2;border-left:2px solid rgba(232,215,174,.5);padding-left:14px}
+.td-q{margin-top:14px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(214,178,112,.14),rgba(146,108,190,.12));font-family:var(--ff-title);font-size:1.1rem;color:#fff6e2}
+.td-meta{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#cdb98a}
+.td-syn{margin-top:22px;padding:24px 22px;border-radius:22px;background:rgba(10,8,14,.82);border:1px solid rgba(232,215,174,.22);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.td-syn h3{font-size:1.6rem}
+/* tasti leggibili sopra le carte che girano */
+#view .tarot-ctl .btn,#view .chips .chip,#view .chips-tabs .chip{background:rgba(12,10,16,.78);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:rgba(232,215,174,.35)}
+/* risultati profondi dei test */
+.tdeep{margin-top:22px;padding-top:18px;border-top:1px solid rgba(232,215,174,.18);text-align:left}
+.tdeep p{line-height:1.8;font-size:1rem;color:#e6e1d6}
+.tdeep h4{font-family:var(--ff-title);font-size:1.25rem;font-weight:400;color:#f3dfb0;margin:22px 0 6px}
+.tdeep-ex{margin:22px 0;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(214,178,112,.13),rgba(146,108,190,.1))}
+.tdeep-q{font-family:var(--ff-title);font-style:italic;font-size:1.2rem!important;text-align:center;color:#fff3d6!important;margin-top:20px}

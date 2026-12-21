@@ -36,5 +36,43 @@
 .sap-st small{font-size:.7rem;color:#a8a399}
 @media (max-width:760px){.sap-t{font-size:.78rem}.sap-t th,.sap-t td{padding:6px 4px}.sap-hero{margin:-6px 0 22px;padding:22px 18px}}
 .sap-hero{margin-top:6px!important}
-.sap-body{background:rgba(8,8,10,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.06);border-radius:22px;padding:26px 22px}
+.sap-body{background:rgba(8,8,10,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.06);border-radius:22px;padding:26px 22px}
 @media (max-width:760px){.sap-body{padding:22px 18px}}
+/* mondi */
+.sap-worlds{position:sticky;top:58px;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;margin:6px 0 10px;scrollbar-width:none;background:linear-gradient(180deg,rgba(6,6,8,.92),rgba(6,6,8,.6) 70%,transparent)}
+.sap-worlds::-webkit-scrollbar{display:none}
+.sap-worlds .chip{white-space:nowrap;flex:0 0 auto}
+.sap-world{margin:40px 0 10px;padding-top:10px;border-top:1px solid rgba(232,215,174,.18)}
+.sap-wh h2{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:6px 0;background:linear-gradient(180deg,#fff8e8,#d9bf86);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sap-ch{font-family:var(--ff-title);font-size:1.5rem;margin:22px 0 2px}
+/* selezioni */
+.sap-sel{margin:30px 0;display:flex;flex-direction:column;gap:10px}
+.sap-si{display:flex;gap:14px;align-items:flex-start;padding:16px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(232,215,174,.07),rgba(146,108,190,.05));border:1px solid rgba(232,215,174,.12)}
+.sap-sn{font-family:var(--ff-title);font-size:1.6rem;line-height:1;color:#e8d7ae;min-width:34px;opacity:.85}
+.sap-si b{display:block;font-family:var(--ff-title);font-size:1.15rem;color:#f6efdf;margin-bottom:4px}
+.sap-si p{margin:0!important;font-size:.95rem!important;line-height:1.6!important}
+/* pratica */
+.sap-prat{margin:28px 0}
+.sap-steps{margin:12px 0 18px;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.sap-steps li{line-height:1.55;color:#e6e1d6}.sap-steps li small{display:inline-block;margin-left:8px;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#cdb98a}
+.sap-voice{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:#cfc8ba;margin-left:10px}
+.prat-ov{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(20px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));color:#f6efdf;isolation:isolate;animation:pratIn .8s ease both}
+.prat-ov::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--ci) center/cover;filter:saturate(1.05) brightness(.55);transform:scale(1.08);animation:sapKen 30s ease-in-out infinite alternate}
+.prat-ov::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% 45%,rgba(10,8,16,.25),rgba(4,4,8,.88) 75%)}
+@keyframes pratIn{from{opacity:0}to{opacity:1}}
+html.prat-open{overflow:hidden}
+.prat-x{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:8px 16px;font-size:.8rem}
+.prat-top{width:min(560px,100%);text-align:center;margin-top:40px}
+.prat-bar{height:3px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:12px;overflow:hidden}.prat-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f7d98f,#b99be0);transition:width 1s linear}
+.prat-orb{position:relative;width:min(62vw,280px);aspect-ratio:1;display:grid;place-items:center}
+.prat-ring{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,244,214,.55),rgba(232,200,140,.18) 45%,rgba(160,120,220,.05) 70%,transparent 72%);box-shadow:0 0 80px rgba(247,217,143,.35),inset 0 0 60px rgba(255,255,255,.15);animation:pratCalm 8s ease-in-out infinite}
+.prat-ov[data-mode=breath] .prat-ring{animation:pratBreath 10s ease-in-out infinite}
+.prat-ov[data-mode=glow] .prat-ring{animation:pratGlow 4s ease-in-out infinite}
+.prat-ov.paused .prat-ring{animation-play-state:paused}
+@keyframes pratBreath{0%,100%{transform:scale(.62);opacity:.7}45%,55%{transform:scale(1);opacity:1}}
+@keyframes pratCalm{0%,100%{transform:scale(.85)}50%{transform:scale(.95)}}
+@keyframes pratGlow{0%,100%{transform:scale(.95);filter:brightness(1)}50%{transform:scale(1.04);filter:brightness(1.4)}}
+.prat-core{position:relative;text-align:center}.prat-core b{display:block;font-family:var(--ff-title);font-size:3rem;font-weight:400;text-shadow:0 2px 20px rgba(0,0,0,.6)}.prat-core small{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:#e8d7ae}
+.prat-txt{width:min(600px,100%);text-align:center;font-family:var(--ff-title);font-size:clamp(1.2rem,4.6vw,1.65rem);line-height:1.5;text-shadow:0 2px 18px rgba(0,0,0,.85);min-height:6.5em;display:flex;align-items:center;justify-content:center;margin:0}
+.prat-txt.in{animation:pratTxt 1.2s ease both}@keyframes pratTxt{from{opacity:0;filter:blur(8px);transform:translateY(10px)}to{opacity:1;filter:none;transform:none}}
+.prat-ctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
