@@ -8,7 +8,10 @@ const SCALES = { // modi musicali per atmosfere diverse
   amore:{root:130.8,scale:[0,2,4,7,9,11],chords:[[0,4,11],[5,9,16],[-3,4,12],[2,7,11]],tempo:2400,bright:2200},
   oriente:{root:116.5,scale:[0,2,5,7,10],chords:[[0,7,12],[5,12,17],[-2,5,10],[0,5,7]],tempo:3000,bright:1600},
   natura:{root:123.5,scale:[0,2,4,7,9],chords:[[0,4,7],[-5,4,7],[-3,0,7],[2,5,9]],tempo:2800,bright:2000},
-  meditazione:{root:65.4,scale:[0,7,12,14,19],chords:[[0,7,12]],tempo:4200,bright:900},
+  meditazione:{root:65.4,scale:[0,7,12,14,19],chords:[[0,7,12]],tempo:4200,bright:900,mel:.45},
+  saggio:{root:87.3,scale:[0,2,4,7,9],chords:[[0,7,16],[-3,7,12],[5,12,16],[2,9,14]],tempo:3600,bright:1300,mel:.35},
+  notte:{root:73.4,scale:[0,2,7,9,14],chords:[[0,7,14],[-5,7,12],[-3,4,12]],tempo:4600,bright:800,mel:.3},
+  festa:{root:130.8,scale:[0,2,4,7,9,12],chords:[[0,4,7],[5,9,12],[-3,4,9],[7,11,14]],tempo:2000,bright:2400},
   gioco:{root:146.8,scale:[0,2,4,7,9,12],chords:[[0,4,7],[5,9,12],[7,11,14],[0,4,9]],tempo:1800,bright:2600}
 };
 const hz=(root,semi)=>root*Math.pow(2,semi/12);
@@ -31,13 +34,14 @@ function drone(root){ const o=C.createOscillator(),o2=C.createOscillator(),g=C.c
 function schedule(){ stopLoops(); const m=SCALES[Au.mood]||SCALES.cosmo; drone(m.root); let step=0;
   const chordLoop=()=>{ const ch=m.chords[step++%m.chords.length]; pad(ch.map(s=>hz(m.root*2,s)),m.tempo*4/1000+2,m.bright); };
   chordLoop(); timers.push(setInterval(chordLoop,m.tempo*4));
-  const mel=()=>{ if(Math.random()<.7){ const s=m.scale[Math.floor(Math.random()*m.scale.length)]+12*Math.floor(Math.random()*2+1); bell(hz(m.root*2,s),.05+Math.random()*.07);} timers.push(setTimeout(mel,m.tempo*(.35+Math.random()*.9))); };
+  const mel=()=>{ if(Math.random()<(m.mel||.7)){ const s=m.scale[Math.floor(Math.random()*m.scale.length)]+12*Math.floor(Math.random()*2+1); bell(hz(m.root*2,s),.05+Math.random()*.07);} timers.push(setTimeout(mel,m.tempo*(.35+Math.random()*.9))); };
   timers.push(setTimeout(mel,800));
   timers.push(setInterval(()=>{ if(Math.random()<.5) shimmer(); },7000)); }
 function stopLoops(){ timers.forEach(t=>{clearInterval(t);clearTimeout(t);}); timers=[]; pads.forEach(p=>p.stop()); pads=[]; }
-Au.start=()=>{ init(); C.resume(); Au.on=true; master.gain.cancelScheduledValues(C.currentTime); master.gain.setTargetAtTime(Au.vol,C.currentTime,.25); schedule(); try{ const m=SCALES[Au.mood]||SCALES.cosmo; bell(hz(m.root*2,m.scale[0]+12),.11); setTimeout(()=>bell(hz(m.root*2,m.scale[2%m.scale.length]+12),.08),260); }catch(e){} sessionStorage.removeItem("myastro.music"); };
-Au.stop=()=>{ if(!C) return; Au.on=false; master.gain.setTargetAtTime(0,C.currentTime,.6); setTimeout(stopLoops,1500); sessionStorage.setItem("myastro.music","0"); };
-Au.setMood=(m)=>{ if(m===Au.mood) return; Au.mood=m; if(Au.on){ master.gain.setTargetAtTime(Au.vol*.25,C.currentTime,.5); setTimeout(()=>{schedule();master.gain.setTargetAtTime(Au.vol,C.currentTime,2);},900);} };
+Au.start=()=>{ init(); C.resume(); Au.on=true; tok++; master.gain.cancelScheduledValues(C.currentTime); master.gain.setTargetAtTime(Au.vol,C.currentTime,.25); schedule(); try{ const m=SCALES[Au.mood]||SCALES.cosmo; bell(hz(m.root*2,m.scale[0]+12),.11); setTimeout(()=>bell(hz(m.root*2,m.scale[2%m.scale.length]+12),.08),260); }catch(e){} sessionStorage.removeItem("myastro.music"); };
+let tok=0;
+Au.stop=()=>{ if(!C) return; Au.on=false; const k=++tok; master.gain.setTargetAtTime(0,C.currentTime,.6); setTimeout(()=>{ if(k===tok&&!Au.on) stopLoops(); },1500); sessionStorage.setItem("myastro.music","0"); };
+Au.setMood=(m)=>{ if(m===Au.mood) return; Au.mood=m; if(Au.on&&C){ const k=++tok; master.gain.setTargetAtTime(Au.vol*.25,C.currentTime,.5); setTimeout(()=>{ if(k!==tok||!Au.on||document.hidden) return; schedule(); master.gain.setTargetAtTime(Au.vol,C.currentTime,2);},900);} };
 Au.setVol=v=>{Au.vol=v; if(C&&Au.on) master.gain.setTargetAtTime(v,C.currentTime,.2);};
 // effetti d'interfaccia
 Au.sfx=(type)=>{ if(!Au.on||!C) return; const t=C.currentTime;
@@ -45,6 +49,30 @@ Au.sfx=(type)=>{ if(!Au.on||!C) return; const t=C.currentTime;
   if(type==="click") bell(880,.05);
   if(type==="flip"){ shimmer(); bell(hz(440,[0,4,7,12][Math.floor(Math.random()*4)]),.08); }
   if(type==="magic"){ [0,4,7,11,14].forEach((s,i)=>setTimeout(()=>bell(hz(523.25,s),.07),i*90)); }
+  if(type==="swish"){ noiseSweep(300,2600,.55,.018); }
+  if(type==="whoosh"){ noiseSweep(200,5200,1.6,.05); setTimeout(()=>bell(hz(880,[0,7,12][Math.floor(Math.random()*3)]),.025),900); }
+  if(type==="sparkle"){ [0,4,7,12,16].forEach((s,i)=>setTimeout(()=>bell(hz(1318.5,s),.018),i*70+Math.random()*40)); }
+  if(type==="drop"){ const o=C.createOscillator(),g=C.createGain(); o.type="sine"; o.frequency.setValueAtTime(1400,t); o.frequency.exponentialRampToValueAtTime(420,t+.18); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.07,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+.6); o.connect(g); out(g); o.start(t); o.stop(t+.7); setTimeout(()=>bell(523.25,.02),260); }
+  if(type==="wind"){ noiseSweep(500,1400,3,.03); [0,5,9,12].forEach((s,i)=>setTimeout(()=>bell(hz(1046.5,s),.02),300+i*260+Math.random()*120)); }
+  if(type==="ember"){ for(let i=0;i<9;i++) setTimeout(()=>tick(2000+Math.random()*3000,.025),Math.random()*1400); noiseSweep(120,600,1.8,.025); }
+  if(type==="gong"){ [1,1.48,2.1,2.9].forEach((h,i)=>{ const o=C.createOscillator(),g=C.createGain(); o.frequency.value=82.4*h; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.06/(i+1),t+.05); g.gain.exponentialRampToValueAtTime(.0001,t+6); o.connect(g); out(g); o.start(t); o.stop(t+6.2); }); }
+  if(type==="open"){ noiseSweep(400,3000,.8,.03); bell(hz(392,12),.04); }
   if(type==="win"){ [0,7,12,16,19,24].forEach((s,i)=>setTimeout(()=>bell(hz(392,s),.08),i*110)); } };
+function noiseSweep(f0,f1,dur,vol){ const t=C.currentTime,l=Math.floor(C.sampleRate*dur),b=C.createBuffer(1,l,C.sampleRate),d=b.getChannelData(0); for(let i=0;i<l;i++)d[i]=Math.random()*2-1;
+  const s=C.createBufferSource(); s.buffer=b; const f=C.createBiquadFilter(); f.type="bandpass"; f.Q.value=1.4; f.frequency.setValueAtTime(f0,t); f.frequency.exponentialRampToValueAtTime(f1,t+dur*.6); f.frequency.exponentialRampToValueAtTime(f0*1.5,t+dur);
+  const g=C.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+dur*.45); g.gain.linearRampToValueAtTime(0,t+dur); s.connect(f).connect(g); out(g); s.start(t); }
+function tick(freq,vol){ const t=C.currentTime,o=C.createOscillator(),g=C.createGain(); o.type="triangle"; o.frequency.value=freq; g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.0001,t+.05); o.connect(g); out(g); o.start(t); o.stop(t+.06); }
 Au.moodFor=(page)=>({tarocchi:"mistero",rune:"mistero",sogni:"mistero",iching:"oriente",tradizioni:"oriente",chakra:"meditazione",suoni:"meditazione",olistica:"natura",cristalli:"natura",coppia:"amore",live:"amore",gruppo:"gioco",fortuna:"gioco",oracoli:"mistero",tema:"cosmo"})[page]||"cosmo";
+
+/* ---- guardiano: niente suoni che restano accesi uscendo da una pagina o dall'app ---- */
+const leave=new Set(), extra=new Set();
+MA.onLeave=fn=>{ leave.add(fn); return fn; };
+Au.reg=c=>{ if(c) extra.add(c); return c; };
+Au.cleanup=()=>{ const fs=[...leave]; leave.clear(); fs.forEach(f=>{ try{ f(); }catch(e){} }); try{ window.speechSynthesis&&speechSynthesis.cancel(); }catch(e){} document.documentElement.classList.remove("prat-open"); };
+addEventListener("hashchange",()=>{ Au.cleanup(); try{ Au.sfx("swish"); }catch(e){} });
+document.addEventListener("visibilitychange",()=>{ try{
+  if(document.hidden){ try{ window.speechSynthesis&&speechSynthesis.cancel(); }catch(e){} if(C){ master.gain.setTargetAtTime(0,C.currentTime,.05); stopLoops(); setTimeout(()=>{ if(document.hidden) C.suspend(); },250); } extra.forEach(c=>{ try{ c.state==="running"&&c.suspend(); }catch(e){} }); }
+  else { extra.forEach(c=>{ try{ c.state==="suspended"&&c.resume(); }catch(e){} }); if(C&&Au.on){ C.resume(); schedule(); master.gain.setTargetAtTime(Au.vol,C.currentTime,1.2); } }
+ }catch(e){} });
+addEventListener("pagehide",()=>{ try{ window.speechSynthesis&&speechSynthesis.cancel(); }catch(e){} });
 })();

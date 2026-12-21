@@ -45,7 +45,7 @@ function screen(e){ const C=(MA.CONSTL||{})[e.iau]; const S=scenes(e);
   el.innerHTML=`<canvas></canvas><div class="n2-ctl"><button class="btn ghost" id="n2-v">Leggi ad alta voce</button><select id="n2-t" aria-label="Timer"><option value="0">Timer</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">60 min</option></select><button class="btn ghost" id="n2-x">Chiudi</button></div>
    <div class="n2-bar"><i></i></div><div class="n2-scroll">${S.map((s,i)=>`<section class="n2-sc${s.soft?" soft":""}${s.end?" end":""}">${s.eb?`<div class="eyebrow">${esc(s.eb)}</div>`:""}${s.h?`<h1>${esc(s.h)}</h1>`:""}${s.sub?`<p class="n2-sub">${esc(s.sub)}</p><p class="n2-hint">Scorri verso l'alto</p>`:""}${s.h2?`<h2>${esc(s.h2)}</h2>`:""}${s.p?`<p>${esc(s.p)}</p>`:""}</section>`).join("")}</div>`;
   document.body.appendChild(el); document.documentElement.classList.add("prat-open");
-  try{ MA.audio.setMood("meditazione"); if(!MA.audio.on&&MA.audio.start) MA.audio.start(); }catch(x){}
+  try{ MA.audio.setMood("notte"); if(!MA.audio.on&&MA.audio.start) MA.audio.start(); MA.audio.sfx("open"); }catch(x){}
   const sc=el.querySelector(".n2-scroll"), cv=el.querySelector("canvas"), c=cv.getContext("2d"); let W,H,DPR,st,run=true,prog=0,sm=0;
   const rs=()=>{ DPR=Math.min(devicePixelRatio||1,1.5); W=innerWidth; H=innerHeight; cv.width=W*DPR; cv.height=H*DPR; c.setTransform(DPR,0,0,DPR,0,0); st=[...Array(Math.round(W*H/2600))].map(()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.1+.2,p:Math.random()*6,d:Math.random()})); }; rs(); addEventListener("resize",rs);
   const segs=C?C.l.flatMap(l=>l.slice(1).map((q,k)=>[l[k],q])):[];
@@ -64,8 +64,8 @@ function screen(e){ const C=(MA.CONSTL||{})[e.iau]; const S=scenes(e);
   /* ogni scena entra al centro e sfuma quando esce */
   const io=new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle("on",x.isIntersecting)),{root:sc,rootMargin:"-30% 0px -30% 0px"});
   el.querySelectorAll(".n2-sc").forEach(s=>io.observe(s)); el.querySelector(".n2-sc").classList.add("on");
-  let tm; const close=()=>{ run=false; io.disconnect(); try{ speechSynthesis.cancel(); }catch(x){} clearTimeout(tm); el.remove(); document.documentElement.classList.remove("prat-open"); try{ MA.audio.setMood(MA.audio.moodFor?MA.audio.moodFor("notte"):"cosmo"); }catch(x){} };
-  el.querySelector("#n2-x").onclick=close;
+  let tm, shut=false; const close=()=>{ if(shut) return; shut=true; run=false; io.disconnect(); try{ speechSynthesis.cancel(); }catch(x){} clearTimeout(tm); el.remove(); document.documentElement.classList.remove("prat-open"); try{ MA.audio.setMood(MA.audio.moodFor?MA.audio.moodFor("notte"):"cosmo"); }catch(x){} };
+  el.querySelector("#n2-x").onclick=close; MA.onLeave&&MA.onLeave(close);
   el.querySelector("#n2-v").onclick=()=>{ if(!window.speechSynthesis){ toast("Lettura vocale non disponibile"); return; } speechSynthesis.cancel();
     const txt=S.map(s=>[s.h,s.h2,s.p].filter(Boolean).join(". ")).join(" ... "); const u=new SpeechSynthesisUtterance(txt); u.lang="it-IT"; u.rate=.8; u.pitch=.9; const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("it")); if(v) u.voice=v;
     let i=0; const secs=[...el.querySelectorAll(".n2-sc")]; u.onboundary=ev=>{ const pos=ev.charIndex/txt.length; const k=Math.min(secs.length-1,Math.floor(pos*secs.length)); if(k!==i){ i=k; secs[k].scrollIntoView({behavior:"smooth",block:"center"}); } }; speechSynthesis.speak(u); };

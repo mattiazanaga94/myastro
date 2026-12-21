@@ -127,7 +127,7 @@ function article(a){ const L=byCat(a.c), i=L.indexOf(a), prev=L[(i-1+L.length)%L
    <div class="sap-nav"><a class="btn" href="#/sapere/${prev.id}">‹ ${esc(prev.t)}</a><a class="btn" href="#/sapere/${next.id}">${esc(next.t)} ›</a></div></div>
    <div class="section"><h2>Continua a esplorare</h2><div class="grid" style="--min:240px">${more.map(card).join("")}</div></div></article>`; }
 /* ---------- guida passo passo: cerchio che respira, timer, campana, voce ---------- */
-let BAC; function bell(){ try{ BAC=BAC||new (window.AudioContext||window.webkitAudioContext)(); const t=BAC.currentTime, g=BAC.createGain(); g.connect(BAC.destination);
+let BAC; function bell(){ try{ if(!BAC){ BAC=new (window.AudioContext||window.webkitAudioContext)(); MA.audio&&MA.audio.reg&&MA.audio.reg(BAC); } const t=BAC.currentTime, g=BAC.createGain(); g.connect(BAC.destination);
   g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.28,t+.02); g.gain.exponentialRampToValueAtTime(.0008,t+5.5);
   [[432,1],[432*2.76,.35],[432*5.4,.12],[436,.6]].forEach(([f,v])=>{ const o=BAC.createOscillator(), og=BAC.createGain(); o.frequency.value=f; og.gain.value=v; o.connect(og); og.connect(g); o.start(t); o.stop(t+6); }); }catch(e){} }
 function say(txt,on){ if(!on||!window.speechSynthesis) return; try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(txt); u.lang="it-IT"; u.rate=.86; u.pitch=.95;
@@ -138,7 +138,7 @@ function player(a){ const voice=$("#prat-voice")?$("#prat-voice").checked:true; 
   ov.innerHTML=`<button class="prat-x" aria-label="Chiudi">Chiudi</button><div class="prat-top"><div class="eyebrow">${esc(a.t)}</div><div class="prat-bar"><i></i></div></div>
    <div class="prat-orb"><div class="prat-ring"></div><div class="prat-core"><b class="prat-t"></b><small class="prat-n"></small></div></div>
    <p class="prat-txt"></p><div class="prat-ctl"><button class="btn" data-k="prev">Indietro</button><button class="btn gold" data-k="pause">Pausa</button><button class="btn" data-k="next">Avanti</button></div>`;
-  document.body.appendChild(ov); document.documentElement.classList.add("prat-open"); MA.audio&&MA.audio.setMood&&MA.audio.setMood("meditazione");
+  document.body.appendChild(ov); document.documentElement.classList.add("prat-open"); MA.audio&&MA.audio.setMood&&MA.audio.setMood("meditazione"); MA.audio.sfx&&MA.audio.sfx("gong");
   const total=a.st.reduce((t,x)=>t+x[1],0), done=()=>a.st.slice(0,i).reduce((t,x)=>t+x[1],0)+(a.st[i]?a.st[i][1]-left:0);
   const fmt=x=>x>=60?`${Math.floor(x/60)}:${String(x%60).padStart(2,"0")}`:String(x);
   const show=()=>{ const st=a.st[i]; ov.querySelector(".prat-txt").textContent=st[0]; ov.querySelector(".prat-n").textContent=`passo ${i+1} di ${a.st.length}`;
@@ -147,12 +147,15 @@ function player(a){ const voice=$("#prat-voice")?$("#prat-voice").checked:true; 
   const go=d=>{ i+=d; if(i<0) i=0; if(i>=a.st.length){ end(); return; } left=a.st[i][1]; show(); };
   const end=()=>{ clearInterval(tm); ov.dataset.mode="glow"; ov.querySelector(".prat-txt").textContent="Hai finito. Resta ancora un momento in silenzio, poi torna con calma. Grazie per questo tempo dedicato a te."; ov.querySelector(".prat-t").textContent="Fine"; ov.querySelector(".prat-n").textContent="completata";
     ov.querySelector(".prat-bar i").style.width="100%"; bell(); setTimeout(bell,1600); say("Hai finito. Resta ancora un momento in silenzio.",voice); U.badge&&U.badge("pratica"); ov.querySelector(".prat-ctl").innerHTML=`<button class="btn gold" data-k="close">Chiudi</button>`; };
-  const close=()=>{ clearInterval(tm); try{ speechSynthesis.cancel(); }catch(e){} ov.remove(); document.documentElement.classList.remove("prat-open"); };
+  let closed=false; const close=()=>{ if(closed) return; closed=true; clearInterval(tm); try{ speechSynthesis.cancel(); }catch(e){} ov.remove(); document.documentElement.classList.remove("prat-open"); try{ MA.audio.setMood(moodSap(location.hash.split("/")[2])); }catch(e){} }; MA.onLeave&&MA.onLeave(close);
+  const esc2=e=>{ if(e.key==="Escape"){ close(); removeEventListener("keydown",esc2); } }; addEventListener("keydown",esc2);
   tm=setInterval(()=>{ if(paused||i>=a.st.length) return; left--; if(left<=0) go(1); else tick(); },1000);
   ov.addEventListener("click",e=>{ const k=e.target.dataset&&e.target.dataset.k; if(e.target.classList.contains("prat-x")||k==="close") close();
     if(k==="next") go(1); if(k==="prev") go(-1); if(k==="pause"){ paused=!paused; e.target.textContent=paused?"Riprendi":"Pausa"; ov.classList.toggle("paused",paused); } });
   show(); }
-A.sapere=arg=>{ MA.audio&&MA.audio.setMood&&MA.audio.setMood("meditazione"); if(arg) scrollTo(0,0);
+const WMOOD=["cosmo","oriente","mistero","meditazione","festa","natura"];
+function moodSap(arg){ const a=arg&&SP.arts.find(x=>x.id===arg); if(!a) return "saggio"; const w=WORLDS.findIndex(x=>x[2].includes(a.c)); return w<0?"saggio":(w===3?"saggio":WMOOD[w]); }
+A.sapere=arg=>{ Promise.resolve().then(()=>{ try{ MA.audio.setMood(moodSap(arg)); }catch(e){} }); if(arg) scrollTo(0,0);
   const a=arg&&SP.arts.find(x=>x.id===arg); const b=$("#prat-go"); if(a&&a.st&&b) b.onclick=()=>player(a);
   document.querySelectorAll(".sap-worlds .chip").forEach(c=>c.onclick=e=>{ e.preventDefault(); const el=document.getElementById("sapw-"+c.dataset.w); if(el) scrollTo({top:el.getBoundingClientRect().top+scrollY-70,behavior:"smooth"}); }); };
 MA.sapPlayer=player;

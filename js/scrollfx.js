@@ -66,11 +66,12 @@ const FX={
    ctx.fillStyle=`rgba(${110+q.s*80|0},${170+q.s*50|0},${90|0},${I*.75})`; ctx.beginPath(); ctx.moveTo(0,-s); ctx.quadraticCurveTo(s*.7,0,0,s); ctx.quadraticCurveTo(-s*.7,0,0,-s); ctx.fill(); ctx.restore(); }); },
  snow(b,p,I,t){ parts(b,160).forEach(q=>{ const x=((q.x+Math.sin(t*.4+q.a)*.02)%1)*W, y=((q.y+p*.8*q.v+t*.02*q.v)%1)*H; ctx.fillStyle=`rgba(255,255,255,${I*(.35+q.s*.6)})`; ctx.beginPath(); ctx.arc(x,y,.8+q.s*2.2,0,6.283); ctx.fill(); }); }
 };
+const SND={comet:"whoosh",const:"sparkle",stardust:"sparkle",rays:"sparkle",geometry:"gong",colors:"sparkle",lantern:"ember",embers:"ember",water:"drop",petals:"wind",leaves:"wind",aurora:"wind",sand:"wind",smoke:"open",snow:"sparkle"};
 function themeFor(txt,cat,prev){ const hits=TH.filter(([k,re])=>re.test(txt)).map(x=>x[0]); const c=hits.find(k=>k!==prev)||(CATT[cat]!==prev?CATT[cat]:null)||["stardust","rays","comet","lantern"].find(k=>k!==prev); return c||"stardust"; }
 function frame(){ raf=0; if(!host||!document.body.contains(host)){ stop(); return; }
   const t=performance.now()/1000; ctx.clearRect(0,0,W,H); let maxI=0;
   breaks.forEach(b=>{ const r=b.el.getBoundingClientRect(); const c=(r.top+r.height/2)/H; const p=Math.max(0,Math.min(1,1-(r.top+r.height)/(H+r.height))); let I=Math.max(0,1-Math.abs(c-.5)/.62); I=I*I*(3-2*I);
-    if(I>.01){ FX[b.k](b,p,I,t); } maxI=Math.max(maxI,I); });
+    if(I>.01){ FX[b.k](b,p,I,t); } if(I>.55&&!b.snd){ b.snd=1; try{ MA.audio.sfx(SND[b.k]||"sparkle"); }catch(e){} } maxI=Math.max(maxI,I); });
   host.style.setProperty("--sfx-i",maxI.toFixed(3)); cv.style.opacity=maxI>.01?1:0;
   if(maxI>.01) raf=requestAnimationFrame(frame); else running=false; }
 function kick(){ if(!host||running) return; running=true; raf=requestAnimationFrame(frame); }

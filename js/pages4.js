@@ -158,15 +158,15 @@ const CONST={
 MA.NIGHTC=CONST;
 function nightScreen(key){ const C=CONST[key]; const el=document.createElement("div"); el.className="night"; el.innerHTML=`<canvas></canvas><div style="position:fixed;top:14px;right:14px;z-index:3;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn ghost" id="ns-v">🔊 Leggi</button><select id="ns-t"><option value="0">Timer</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">60 min</option></select><button class="btn ghost" id="ns-x">✕</button></div>
   <div class="story"><div style="font-size:3rem">${C[1]}</div><h1 style="font-size:2rem">${C[0]}</h1>${C[4].map((t,i)=>`<p style="animation-delay:${2+i*5}s">${t}</p>`).join("")}<p style="animation-delay:${3+C[4].length*5}s;color:#6f6898">Buonanotte ✦</p></div>`; document.body.appendChild(el);
-  el.requestFullscreen&&el.requestFullscreen().catch(()=>{}); MA.audio.setMood("meditazione"); if(!MA.audio.on&&MA.audio.start) try{MA.audio.start();}catch(e){}
+  el.requestFullscreen&&el.requestFullscreen().catch(()=>{}); MA.audio.setMood("notte"); if(!MA.audio.on&&MA.audio.start) try{MA.audio.start();}catch(e){}
   const cv=el.querySelector("canvas"), c=cv.getContext("2d"); let W,H,st,t0=performance.now(),run=true; const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;st=[...Array(Math.round(W*H/3500))].map(()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.2,p:Math.random()*6}));}; rs(); addEventListener("resize",rs);
   (function f(now){ if(!run) return; const T=(now-t0)/1000; c.fillStyle="#02010a"; c.fillRect(0,0,W,H); st.forEach(s=>{s.p+=.008;c.fillStyle=`rgba(220,215,255,${.25+Math.sin(s.p)*.2})`;c.beginPath();c.arc(s.x,s.y,s.r,0,7);c.fill();});
     const S_=Math.min(W,H)*.55, ox=(W-S_)/2, oy=Math.max(20,H*.06); const P_=C[2].map(([x,y])=>[ox+x*S_,oy+y*S_*.8]);
     C[3].forEach(([a,b],i)=>{ const k=Math.max(0,Math.min(1,(T-1-i*.8)/1.5)); if(!k) return; c.strokeStyle=`rgba(232,195,116,${.45*k})`; c.lineWidth=1.2; c.beginPath(); c.moveTo(P_[a][0],P_[a][1]); c.lineTo(P_[a][0]+(P_[b][0]-P_[a][0])*k,P_[a][1]+(P_[b][1]-P_[a][1])*k); c.stroke(); });
     P_.forEach(([x,y],i)=>{ const g=c.createRadialGradient(x,y,0,x,y,14); const a=.6+Math.sin(T*1.5+i)*.3; g.addColorStop(0,`rgba(255,250,230,${a})`); g.addColorStop(1,"transparent"); c.fillStyle=g; c.beginPath(); c.arc(x,y,14,0,7); c.fill(); });
     requestAnimationFrame(f); })(t0);
-  let tm; const close=()=>{ run=false; speechSynthesis&&speechSynthesis.cancel(); clearTimeout(tm); el.remove(); document.fullscreenElement&&document.exitFullscreen().catch(()=>{}); MA.audio.setMood(MA.audio.moodFor("notte")); };
-  el.querySelector("#ns-x").onclick=close;
+  let tm, shut=false; const close=()=>{ if(shut) return; shut=true; run=false; speechSynthesis&&speechSynthesis.cancel(); clearTimeout(tm); el.remove(); document.fullscreenElement&&document.exitFullscreen().catch(()=>{}); MA.audio.setMood(MA.audio.moodFor("notte")); };
+  el.querySelector("#ns-x").onclick=close; MA.onLeave&&MA.onLeave(close);
   el.querySelector("#ns-v").onclick=()=>{ if(!window.speechSynthesis){toast("Lettura vocale non disponibile");return;} speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(C[0]+". "+C[4].join(" ")); u.lang="it-IT"; u.rate=.82; u.pitch=.9; const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("it")); if(v) u.voice=v; speechSynthesis.speak(u); };
   el.querySelector("#ns-t").onchange=e=>{ clearTimeout(tm); const m=+e.target.value; if(m){ toast(`🌙 Si spegne tra ${m} minuti`); tm=setTimeout(()=>{ try{MA.audio.stop();}catch(x){} close(); },m*60000); } }; }
 P.notte=()=>`${hero("Per addormentarsi sotto le stelle","Modalità notte","Storie della buonanotte sulle costellazioni, con la musica rilassante, il cielo che si disegna piano piano e la voce che legge per te. Imposta il timer e lascia che si spenga da sola.")}
@@ -195,7 +195,7 @@ function buildChrome(){
   const st=document.createElement("style"); st.textContent=".onb-on .tabbar,.onb-on .portal-btn{display:none!important}"; document.head.appendChild(st); }
 
 /* musica e immagini per le nuove pagine */
-const mf=MA.audio.moodFor; MA.audio.moodFor=p=>({sefossi:"gioco",giochi:"gioco",test:"gioco",karma:"amore",intimita:"amore",fiducia:"amore",sfide:"amore",album:"amore",capsula:"amore",veggenza:"mistero",futuro:"mistero",vitepassate:"mistero",notte:"meditazione",mandala:"meditazione",anima:"meditazione",fengshui:"oriente",mattino:"cosmo",biblioteca:"cosmo"})[p]||mf(p);
+const mf=MA.audio.moodFor; MA.audio.moodFor=p=>({sefossi:"gioco",giochi:"gioco",test:"gioco",karma:"amore",intimita:"amore",fiducia:"amore",sfide:"amore",album:"amore",capsula:"amore",veggenza:"mistero",futuro:"mistero",vitepassate:"mistero",notte:"notte",sapere:"saggio",mandala:"meditazione",anima:"meditazione",fengshui:"oriente",mattino:"cosmo",biblioteca:"cosmo"})[p]||mf(p);
 if(MA.IMG) Object.entries({anima:"profilo",test:"archetipi",sefossi:"archetipi",giochi:"gruppo",fiducia:"coppia",intimita:"coppia",veggenza:"sogni",futuro:"eventi",biblioteca:"storia",capsula:"tema",album:"coppia",vitepassate:"storia",karma:"gruppo",sfide:"coppia",mandala:"chakra",fengshui:"elementi",mattino:"oroscopo",notte:"sogni"}).forEach(([k,v])=>{ if(!MA.IMG[k]&&MA.IMG[v]) MA.IMG[k]=MA.IMG[v]; });
 
 /* home: inviti personalizzati */
