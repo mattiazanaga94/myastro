@@ -96,8 +96,8 @@ MA.scienceIntro = "MyAstro vuole essere onesto: qui trovi tradizioni millenarie,
 
 MA.superstitions = [
  ["🐈‍⬛","Gatto nero","In Italia porta sfortuna se attraversa la strada; nel Regno Unito e in Giappone porta fortuna!","Nel Medioevo era associato alle streghe. Ogni anno il 17 novembre si celebra la Giornata del gatto nero."],
- ["1️⃣7️⃣","Il numero 17","In Italia è il numero sfortunato: in romano XVII è l'anagramma di VIXI, 'ho vissuto' (cioè sono morto).","Alcune compagnie aeree italiane non hanno la fila 17."],
- ["1️⃣3️⃣","Il numero 13","Nei paesi anglosassoni è sfortunato (venerdì 13); in Italia è spesso fortunato ('fare 13' al Totocalcio).","Ma 13 a tavola è sfortunato, per l'Ultima Cena."],
+ ["","Il numero 17","In Italia è il numero sfortunato: in romano XVII è l'anagramma di VIXI, 'ho vissuto' (cioè sono morto).","Alcune compagnie aeree italiane non hanno la fila 17."],
+ ["","Il numero 13","Nei paesi anglosassoni è sfortunato (venerdì 13); in Italia è spesso fortunato ('fare 13' al Totocalcio).","Ma 13 a tavola è sfortunato, per l'Ultima Cena."],
  ["🧂","Sale versato","Porta sfortuna: si rimedia gettandone un pizzico dietro la spalla sinistra.","Il sale era prezioso: da qui 'salario'."],
  ["🪞","Specchio rotto","Sette anni di guai.","I Romani credevano che la vita si rinnovasse ogni 7 anni."],
  ["🧲","Ferro di cavallo","Porta fortuna appeso con le punte in alto (trattiene la fortuna).","Il ferro scacciava gli spiriti nel folklore europeo."],
