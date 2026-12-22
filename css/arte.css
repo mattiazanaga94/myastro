@@ -1,0 +1,179 @@
+/* ===== MyAstro – Ottocento 2027 =====
+   Un atlante celeste dell'Ottocento che prende vita: fregi scritti a penna, cornici incise, rosoni a bulino,
+   oro su notte. Tutto nasce da geometria (js/v27/fregi.js), niente immagini da caricare.
+   Questo foglio vale solo con html.arte. Sorgenti: css/v27/arte-base.css + arte-over.css, generato da build.py. */
+@font-face{font-family:"Pinyon Script";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/pinyon-script.woff2") format("woff2")}
+html.arte{
+  --oro:#e6c486; --oro-ch:#f7e7c0; --oro-sc:#a9813f; --oro-filo:rgba(230,196,134,.34); --oro-velo:rgba(230,196,134,.14);
+  --script:"Pinyon Script","Snell Roundhand","Apple Chancery","URW Chancery L",cursive;
+  --r-s:6px; --r-m:5px; --r-l:5px; --r-x:8px;
+  --alba:#f3d9a4; --alba-2:#e2b873;
+}
+@keyframes ar-gira{to{rotate:360deg}}
+@keyframes ar-gira-r{to{rotate:-360deg}}
+@keyframes ar-lama{0%{translate:-120% 0}100%{translate:320% 0}}
+@keyframes ar-sale{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+
+/* ---------- fregi: scritti a penna quando arrivano sullo schermo ---------- */
+.fregio{display:block;max-width:100%;height:auto;overflow:visible;color:var(--oro)}
+.fregio .fg-ink{fill:url(#ar-oro)}
+.fregio .fg-cen{fill:var(--oro-ch);transform-box:fill-box;transform-origin:center}
+html.arte.lx-on .fregio .fg-pen path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.5s cubic-bezier(.55,.1,.3,1) calc(var(--k,0) * .14s + .1s)}
+html.arte.lx-on .fregio.fg-go .fg-pen path{stroke-dashoffset:0}
+html.arte.lx-on .fregio .fg-cen{opacity:0;scale:.3;transition:opacity .6s var(--out),scale .9s var(--molla)}
+html.arte.lx-on .fregio.fg-go .fg-cen{opacity:1;scale:1}
+/* se la pagina corre, il fregio compare già scritto */
+@keyframes ar-apre{from{opacity:0;scale:.72 1}to{opacity:1;scale:1}}
+html.arte.lx-on .fregio.fg-soft{animation:ar-apre .8s cubic-bezier(.2,.7,.2,1) both}
+html.arte.lx-on .fregio.fg-now .fg-pen path,html.arte.lx-on .fregio.fg-now .fg-cen{transition:none}
+.fg-box{display:flex;justify-content:center;pointer-events:none}
+.fg-box.sx{justify-content:flex-start}
+
+/* ---------- rosone: intreccio inciso che gira piano ---------- */
+.ar-ros{position:absolute;pointer-events:none;aspect-ratio:1;background:var(--ar-rosone) center/contain no-repeat;opacity:.55}
+html.arte.lx-on .ar-ros{animation:ar-gira 240s linear infinite;will-change:rotate}
+html.arte.lx-on .ar-ros.r2{animation:ar-gira-r 320s linear infinite}
+
+/* ---------- cornice aggiunta sopra le tessere con fotografia ---------- */
+.crn{position:absolute;inset:5px;z-index:3;pointer-events:none;border:1px solid transparent;border-image:var(--ar-cornice) 72 / 30px / 0 stretch;opacity:.95}
+.crn.g{border-image-width:40px}
+
+/* ---------- il cielo dietro: reticolo da planisfero, appena visibile ---------- */
+.ar-carta{position:absolute;left:50%;top:-18vmin;width:150vmin;aspect-ratio:1;translate:-50% 0;background:var(--ar-carta) center/contain no-repeat;opacity:.5;pointer-events:none}
+
+/* ---------- Home ---------- */
+html.arte .h27-hello{margin:4px 0 0;text-align:center;font:400 clamp(2.1rem,9.4vw,3rem)/1.05 var(--script);color:var(--oro-ch);text-shadow:0 0 26px rgba(230,196,134,.35)}
+html.arte .h27-hello b{font-weight:400;color:inherit}
+html.arte .h27-sky .ar-ros{left:50%;top:50%;width:118%;translate:-50% -50%;opacity:.5;z-index:0}
+html.arte .h27-sky .ar-ros.r2{width:64%;opacity:.42}
+html.arte .h27-sky svg{position:relative;z-index:1}
+html.arte .h27-sky .ring{stroke:rgba(230,196,134,.5)}
+html.arte .h27-sky .ring2{stroke:rgba(230,196,134,.2);stroke-dasharray:1 3}
+html.arte .h27-sky .tick{stroke:rgba(230,196,134,.5)}
+html.arte .h27-sky .zg{fill:rgba(243,217,164,.72)}
+html.arte .h27-sky .zg.me{fill:var(--oro-ch)}
+html.arte .h27-sky .mine{stroke:var(--oro-ch)}
+html.arte .h27-core{z-index:2}
+html.arte .h27-date b{font:italic 500 1.24rem/1.2 var(--serif)}
+html.arte .h27-hint{font:italic 400 .92rem/1.3 var(--serif);color:var(--oro);opacity:.8}
+html.arte .h27-say{margin:10px auto 0;text-align:center;max-width:22ch}
+html.arte .h27-sign{justify-content:center}
+html.arte .h27-h{flex-direction:column;align-items:center;text-align:center;gap:2px;margin:56px 0 18px}
+html.arte .h27-h h2{font-size:clamp(1.9rem,8vw,2.6rem)}
+html.arte .h27-h a{order:3;margin-top:8px;font:400 1.36rem/1 var(--script);color:var(--oro);padding:6px 12px}
+html.arte .h27-t,html.arte .h27-w{border-color:transparent;box-shadow:0 18px 44px -22px #000}
+html.arte .h27-t .k,html.arte .h27-w>span{font:400 1.42rem/1.05 var(--script);font-stretch:100%;color:var(--oro-ch);letter-spacing:0}
+html.arte .h27-t{padding:22px 22px 24px}
+html.arte .h27-t h3{font-size:1.72rem}
+html.arte .h27-w{padding:84px 24px 24px}
+html.arte .h27-pill{border-radius:3px;border-color:var(--oro-filo);background:rgba(230,196,134,.06);box-shadow:inset 0 0 0 3px rgba(8,10,26,.6),inset 0 0 0 4px rgba(230,196,134,.16)}
+html.arte .h27-pill.x-share-day{background:linear-gradient(180deg,var(--oro-ch),var(--alba-2));box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),inset 0 0 0 3px rgba(80,52,10,.4)}
+html.arte .h27-seg{border-radius:4px;border-color:var(--oro-filo)}
+html.arte .h27-seg button{border-radius:2px}
+html.arte .h27-foot{text-align:center}
+
+/* ---------- barra, menu, dock ---------- */
+html.arte .x-wm{font-style:italic;letter-spacing:0}
+html.arte .x-dock{border-radius:10px;box-shadow:0 0 0 1px var(--oro-filo),inset 0 0 0 3px rgba(8,10,26,.5),inset 0 0 0 4px rgba(230,196,134,.14),0 18px 50px -12px #000}
+html.arte .x-dock a,html.arte .x-dock-light{border-radius:6px}
+html.arte .x-set{border:1px solid transparent;border-image:var(--ar-cornice) 72 / 34px / 0 stretch;border-radius:0;padding:28px 22px 20px}
+html.arte .x-set h2{text-align:center;font-style:italic}
+html.arte .x-seg,html.arte .x-seg button,html.arte .x-set-links a,html.arte .x-set-links button{border-radius:3px}
+html.arte .x-world-h h2,html.arte .x-world-h h3{font-style:italic}
+
+/* ---------- il libro ---------- */
+html.arte .lb-body h2{text-align:center;font-style:italic}
+html.arte .lb-body h2::after,html.arte .lb-body h2::before{display:none}
+html.arte .lb-body h2{margin-bottom:.2em}
+html.arte .lb-body .fg-box{margin:0 0 1.2em}
+html.arte .lb-body .fg-box.ar-fine{margin:2.4em 0 0}
+html.arte .lb-prev,html.arte .lb-promo{position:relative}
+html.arte .lb-body p.lb-lead+p::first-letter{color:var(--oro-ch);padding:.16em .2em .1em;margin:.06em .14em 0 0;background:var(--ar-capo) center/contain no-repeat;text-shadow:0 0 18px rgba(230,196,134,.5)}
+html.arte .lb-me{border:1px solid transparent;border-image:var(--ar-cornice) 72 / 26px / 0 stretch;border-radius:0;padding:24px 24px}
+html.arte .lb-rom{font-style:italic;color:var(--oro)}
+html.arte .lb-meta,html.arte .lb-ch small,html.arte .lb-try>b{font-family:var(--script)}
+html.arte .lb-meta{font-size:1.4rem;line-height:1.1}
+.fg-box.ar-sotto{margin:-2px 0 18px}
+html.arte .h27-h .fg-box.ar-sotto{margin:0}
+.fg-box.ar-testa{margin:0 0 6px}
+html.arte .h27 .fg-box.ar-testa{margin:26px 0 4px}
+.fg-box.ar-fine{margin:0 0 14px}
+html.arte .x-tabs button{border-radius:3px}
+html.arte .x-tabs button.on{background:linear-gradient(180deg,var(--oro-ch),var(--alba-2))}
+html.arte .x-world-h{position:relative}
+
+/* ---------- frontespizio: ingresso e benvenuto ---------- */
+html.arte .x-intro .crn{inset:calc(var(--sat) + 12px) 12px calc(var(--sab) + 12px);border-image-width:56px}
+html.arte .x-intro .ar-ros{left:50%;top:50%;width:min(132vw,720px);translate:-50% -50%;opacity:.3}
+html.arte .x-intro-in{position:relative;z-index:1}
+html.arte .x-intro-star{display:none}
+html.arte .x-intro h1{margin-top:10px}
+html.arte .x-intro p{font:400 1.7rem/1.2 var(--script);color:var(--oro-ch);max-width:18ch}
+html.arte .x-intro p b{font-weight:400;color:#fff}
+html.arte .x-intro button{border-radius:4px;background:linear-gradient(180deg,#fbf0d2,#e9c784 55%,#d2a55b);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4),inset 0 0 0 3px rgba(96,64,14,.45),0 14px 40px -12px rgba(230,196,134,.8)}
+html.arte .onb{position:relative}
+html.arte .onb .fg-box.ar-testa{margin:0 0 10px}
+
+/* ---------- tavole d'epoca: carte celesti incise nel 1824 ---------- */
+.tav{position:relative;margin:6px 0 34px;padding:22px 22px 18px;border:1px solid transparent;border-image:var(--ar-cornice-2) 72 / 40px / 0 stretch;background:repeating-linear-gradient(135deg,rgba(255,255,255,.016) 0 1px,transparent 1px 5px),#0b0d20;box-shadow:0 26px 60px -30px #000}
+.tav-in{position:relative;overflow:hidden;border-radius:2px;box-shadow:0 0 0 1px rgba(230,196,134,.5),0 0 0 4px #0b0d20,0 0 0 5px rgba(230,196,134,.25)}
+.tav img{display:block;width:100%;height:auto;aspect-ratio:960/671;object-fit:cover}
+html.arte.lx-on .tav-in::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);translate:-120% 0;animation:ar-lama 9s cubic-bezier(.5,0,.3,1) 1.5s infinite;pointer-events:none}
+.tav figcaption{margin-top:16px;text-align:center;font:italic 500 1.3rem/1.2 var(--serif);color:var(--perla)}
+.tav figcaption small{display:block;margin-top:2px;font:400 1.34rem/1.15 var(--script);color:var(--oro)}
+html.arte .h27-t.tav-t{justify-content:flex-end;background:#0b0d20}
+html.arte .h27-t.tav-t::before{inset:14px 14px auto 14px;height:54%;z-index:0;background:var(--img) center/cover;border-radius:2px;box-shadow:0 0 0 1px rgba(230,196,134,.5)}
+html.arte .h27-t.tav-t::after{display:none}
+html.arte .h27-t.tav-t>*:not(.crn){position:relative;z-index:1}
+
+@layer over27{
+html.arte .section>h2{text-align:center!important;font-size:clamp(1.9rem,8vw,2.7rem)!important;text-wrap:balance!important}
+html.arte .section>h2::after{display:none!important}
+html.arte .eyebrow{font:400 1.5rem/1.05 var(--script)!important;font-stretch:100%!important;letter-spacing:0!important;color:var(--oro-ch)!important;margin:0 0 4px!important}
+html.arte .hero{justify-content:flex-end!important;align-items:center!important;text-align:center!important}
+html.arte .hero .eyebrow{font-size:1.72rem!important;color:var(--oro-ch)!important;text-shadow:0 1px 14px rgba(4,5,13,.95)!important}
+html.arte .hero h1{max-width:13ch!important;margin:.06em auto .16em!important;text-wrap:balance!important}
+html.arte .hero p{margin:0 auto!important;max-width:34ch!important;text-wrap:pretty!important}
+html.arte .hero .stat,html.arte .hero .chips{justify-content:center!important}
+html.arte .hero .ar-ros{position:absolute!important;z-index:0!important;left:50%!important;bottom:-6%!important;width:min(118vw,620px)!important;translate:-50% 0!important;opacity:.34!important;z-index:0!important}
+html.arte .card{border:1px solid transparent!important;border-image:var(--ar-cornice) 72 / 26px / 0 stretch!important;border-radius:0!important;background:repeating-linear-gradient(135deg,rgba(255,255,255,.016) 0 1px,transparent 1px 5px),linear-gradient(180deg,rgba(230,196,134,.05),rgba(255,255,255,.012)),oklch(.16 .035 272/.7)!important;box-shadow:0 18px 40px -26px #000!important}
+html.arte .card.img-card{border-image:none!important;border-color:transparent!important}
+html.arte .panel{border:1px solid transparent!important;border-image:var(--ar-cornice) 72 / 34px / 0 stretch!important;border-radius:0!important;background:repeating-linear-gradient(135deg,rgba(255,255,255,.014) 0 1px,transparent 1px 5px),linear-gradient(180deg,rgba(230,196,134,.045),rgba(255,255,255,.01)),oklch(.14 .035 272/.78)!important;box-shadow:0 22px 50px -30px #000!important;padding:clamp(24px,6vw,36px) clamp(20px,5vw,34px)!important}
+html.arte .result,html.arte .reveal{border:1px solid transparent!important;border-image:var(--ar-cornice-2) 72 / 44px / 0 stretch!important;border-radius:0!important;background:radial-gradient(90% 60% at 50% 0%,rgba(230,196,134,.14),transparent 70%),repeating-linear-gradient(135deg,rgba(255,255,255,.016) 0 1px,transparent 1px 5px),oklch(.15 .04 272/.86)!important;box-shadow:0 30px 70px -34px rgba(230,196,134,.5)!important;padding-top:34px!important}
+html.arte .note{border-radius:0!important;border-left:0!important;background:linear-gradient(90deg,rgba(230,196,134,.1),rgba(230,196,134,.03))!important;box-shadow:inset 2px 0 0 var(--oro),inset 5px 0 0 rgba(8,10,26,.6),inset 6px 0 0 var(--oro-filo)!important;padding:16px 18px 16px 22px!important}
+html.arte .quote{border-left:0!important;padding:8px 0!important;text-align:center!important;font-size:1.4rem!important}
+html.arte .btn{border-radius:4px!important;border-color:var(--oro-filo)!important;background:rgba(230,196,134,.06)!important;box-shadow:inset 0 0 0 3px rgba(8,10,26,.55),inset 0 0 0 4px rgba(230,196,134,.2)!important;font:500 1rem/1.15 var(--sans)!important}
+html.arte .btn.gold{background:linear-gradient(180deg,#fbf0d2,#e9c784 55%,#d2a55b)!important;color:#231704!important;border-color:rgba(120,84,24,.5)!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.4),inset 0 0 0 3px rgba(96,64,14,.45),0 12px 30px -12px rgba(230,196,134,.7)!important}
+html.arte .btn.gold:hover,html.arte .btn.gold:active,html.arte .btn.gold:focus-visible{background:linear-gradient(180deg,#fff7e2,#efd193 55%,#d9ad63)!important;color:#231704!important;border-color:rgba(120,84,24,.5)!important}
+html.arte .chip,html.arte .chips button,html.arte .tapsel button{border-radius:3px!important}
+html.arte hr{border:0!important;height:30px!important;background:var(--ar-fregio) center/contain no-repeat!important;opacity:.9!important;margin:26px auto!important}
+html.arte .footer{border-top:0!important;text-align:center!important;margin-left:auto!important;margin-right:auto!important;padding-top:6px!important}
+html.arte .big-num{font-style:italic!important}
+html.arte .tag,html.arte .badge-pill{border-radius:3px!important}
+html.arte input[type="text"],html.arte input[type="date"],html.arte input[type="time"],html.arte input[type="search"],html.arte textarea,html.arte select{border-radius:4px!important}
+html.arte .hero>.fg-box{margin:0 auto 2px!important}
+html.arte .tcard .back-f{background:var(--ar-rosone-2) center/74% no-repeat,var(--ar-rosone) center/150% no-repeat,radial-gradient(70% 55% at 50% 50%,rgba(230,196,134,.16),transparent 70%),linear-gradient(160deg,#141737,#090b1f)!important;border:1px solid transparent!important;border-image:var(--ar-cornice) 72 / 24px / 0 stretch!important;border-radius:5px!important;box-shadow:inset 0 0 0 4px #0a0c20,inset 0 0 0 5px rgba(230,196,134,.35),0 14px 30px -14px #000!important}
+html.arte .tcard .back-f::after{color:var(--oro-ch)!important;font-size:2rem!important;text-shadow:0 0 16px rgba(230,196,134,.8)!important}
+html.arte .tcard .face{border-radius:5px!important}
+html.arte .onb .mode{border-radius:4px!important}
+
+
+html.arte .onb{padding:46px 26px 40px!important;margin-top:22px!important;background:linear-gradient(180deg,oklch(.2 .04 285/.82),oklch(.12 .03 285/.92))!important}
+html.arte .onb::before{opacity:.28!important;filter:brightness(.7) saturate(.6)!important;animation:none!important;transform:none!important}
+html.arte .onb::after{display:none!important}
+html.arte .onb .big-glyph{font-size:2.4rem!important;color:var(--oro)!important;min-height:0!important;margin-bottom:6px!important}
+html.arte .onb input,html.arte input:not([type]),html.arte .mp-code input,html.arte .mp-chat input{border-radius:4px!important}
+html.arte .onb input{border:1px solid var(--oro-filo)!important;background:oklch(1 0 0/.04)!important;box-shadow:inset 0 0 0 3px oklch(0 0 0/.25)!important}
+html.arte .onb .fg-box.ar-testa{margin:2px 0 12px!important}
+
+html.arte .mp-head,html.arte .mp-chat,html.arte .mp-stage,html.arte .mp-big,html.arte .mp-analysis{border-radius:5px!important;border:1px solid var(--oro-filo)!important;box-shadow:inset 0 0 0 4px oklch(0 0 0/.22),inset 0 0 0 5px oklch(.85 .08 85/.14)!important}
+html.arte .mp-act,html.arte .mp-card,html.arte .mp-die,html.arte .mp-o,html.arte .mp-tc .fr{border-radius:4px!important}
+html.arte .mp-fx button,html.arte .mp-st{border-radius:4px!important}
+html.arte .onb .eyebrow{font-size:1.32rem!important;white-space:normal!important;line-height:1.15!important}
+
+html.arte .sugg button,html.arte .chips-tabs button,html.arte .wk-rl a,html.arte .x-more,html.arte .x-feats a,html.arte .lb-promo em{border-radius:4px!important}
+html.arte .x-q{border-radius:5px!important;border-color:var(--oro-filo)!important}
+html.arte .x-q input{border-radius:0!important;border:0!important;background:none!important;box-shadow:none!important}
+html.arte .tthumb,html.arte .x-row img{border-radius:3px!important}
+html.arte .x-row{border-radius:5px!important}
+}
