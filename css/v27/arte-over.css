@@ -1,7 +1,7 @@
 /* componenti storici: ogni dichiarazione riceve !important dal generatore */
 html.arte .section>h2{text-align:center;font-size:clamp(1.9rem,8vw,2.7rem);text-wrap:balance}
 html.arte .section>h2::after{display:none}
-html.arte .eyebrow{font:400 1.5rem/1.05 var(--script);font-stretch:100%;letter-spacing:0;color:var(--oro-ch);margin:0 0 4px}
+html.arte .eyebrow{font:italic 400 1.2rem/1.12 var(--script);font-stretch:100%;letter-spacing:0;color:var(--oro-ch);margin:0 0 4px}
 html.arte .hero{justify-content:flex-end;align-items:center;text-align:center}
 html.arte .hero .eyebrow{font-size:1.72rem;color:var(--oro-ch);text-shadow:0 1px 14px rgba(4,5,13,.95)}
 html.arte .hero h1{max-width:13ch;margin:.06em auto .16em;text-wrap:balance}
@@ -50,4 +50,4 @@ html.arte .tthumb,html.arte .x-row img{border-radius:3px}
 html.arte .x-row{border-radius:5px}
 /* "Per capire": schede incise come le altre */
 html.arte .wk-c{border-radius:5px;border-color:var(--oro-filo);box-shadow:inset 0 0 0 4px oklch(0 0 0/.22),inset 0 0 0 5px oklch(.85 .08 85/.12)}
-html.arte .wk-e{font:400 1.3rem/1.1 var(--script);font-stretch:100%;color:var(--oro)}
+html.arte .wk-e{font:italic 400 1.1rem/1.15 var(--script);font-stretch:100%;color:var(--oro)}

@@ -1,7 +1,7 @@
 /* ================= MyAstro · Vivo =================
    La guida, le stagioni del segno, la domanda a due, il tuo anno.
    Prefisso vv-: nessuna regola tocca i componenti delle altre sezioni.
-   Usa i valori del design 2027 (css/v27/base.css): notte indaco, luce d'alba, Bodoni Moda e Instrument Sans. */
+   Usa i valori del design 2027 (css/v27/base.css): notte indaco, luce d'alba, Instrument Sans e Instrument Serif. */
 
 /* ---------- comuni ---------- */
 .vv-bar{display:block;height:6px;border-radius:6px;background:oklch(1 0 0/.1);overflow:hidden}

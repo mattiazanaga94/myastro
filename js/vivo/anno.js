@@ -94,9 +94,9 @@ function story(D){ if(closeStory) closeStory(); const L=slides(D); let i=0, dead
 function download(f){ try{ const a=document.createElement("a"); a.href=URL.createObjectURL(f); a.download=f.name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },900); U.toast("Immagine salvata"); }catch(e){ U.toast("Salvataggio non riuscito"); } }
 
 /* ---------- l'immagine da condividere (1080 × 1920) ---------- */
-async function image(D){ try{ if(document.fonts&&document.fonts.load) await Promise.all([document.fonts.load('italic 500 60px "Bodoni Moda"'),document.fonts.load('500 60px "Bodoni Moda"'),document.fonts.load('700 60px "Cifre"','0123'),document.fonts.load('500 30px "Instrument Sans"')]); }catch(e){}
+async function image(D){ try{ if(document.fonts&&document.fonts.load) await Promise.all([document.fonts.load('italic 500 60px "MyAstro Titoli"','Aa 09'),document.fonts.load('500 60px "MyAstro Titoli"','Aa 09'),document.fonts.load('500 30px "Instrument Sans"')]); }catch(e){}
   try{ const W=1080,H=1920,c=document.createElement("canvas"); c.width=W; c.height=H; const x=c.getContext("2d"), hue=D.guida?D.guida.sp.h:266;
-  const SER='"Cifre","Bodoni Moda",Didot,Georgia,serif', SAN='"Instrument Sans",Helvetica,Arial,sans-serif';
+  const SER='"MyAstro Titoli","Instrument Sans",Helvetica,Arial,sans-serif', SAN='"Instrument Sans",Helvetica,Arial,sans-serif';
   const g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,"#04050d"); g.addColorStop(.42,`hsl(${hue} 44% 13%)`); g.addColorStop(1,"#04050d"); x.fillStyle=g; x.fillRect(0,0,W,H);
   const r1=x.createRadialGradient(W/2,720,30,W/2,720,640); r1.addColorStop(0,"rgba(255,214,170,.30)"); r1.addColorStop(1,"rgba(255,214,170,0)"); x.fillStyle=r1; x.fillRect(0,0,W,H);
   const rnd=V.rng("anno"+D.yr+D.name); for(let k=0;k<260;k++){ x.globalAlpha=.2+rnd()*.75; x.fillStyle="#fff"; x.beginPath(); x.arc(rnd()*W,rnd()*H,rnd()*1.8+.3,0,7); x.fill(); } x.globalAlpha=1;
