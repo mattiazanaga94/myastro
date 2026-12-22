@@ -15,15 +15,27 @@ const SYN={mano:"mano mani palmo polso rascette braccialetti chiromanzia linee l
  fengshui:"feng shui casa colori bagua",olistica:"ayurveda dosha biorritmi salute",archetipi:"archetipi enneagramma animale guida",mandala:"mandala sigillo disegno",
  intimita:"sesso intimita desiderio coppia 18",fiducia:"fiducia gelosia gottman",futuro:"futuro previsioni prossimi anni",vitepassate:"vite passate reincarnazione karma",
  sefossi:"se fossi animale divinita colore",giochi:"giochi dadi moneta ruota",fortuna:"fortuna biscotto numeri fortunati superstizioni"};
-let IDX=null;
-function build(){ const out=[], P=U.P, NAV=U.NAV||[]; const label={}; NAV.forEach(([g,it])=>it.forEach(([id,,l])=>label[id]=[String(l).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,"").trim(),g]));
-  Object.keys(label).forEach(id=>{ let txt=""; try{ if(P[id]&&id!=="live"&&id!=="benvenuto") txt=strip(P[id]()); }catch(e){} if(MA.wikiText) txt+=" "+MA.wikiText(id); out.push({k:"sez",id,h:"#/"+id,t:label[id][0],g:label[id][1],key:norm(label[id][0]+" "+id+" "+(SYN[id]||"")),txt,ntxt:norm(txt)}); });
+/* L'indice si prepara a piccoli passi nei momenti liberi dopo l'avvio: prima si costruiva tutto insieme alla prima
+   pagina aperta e la bloccava per mezzo secondo. Se una ricerca arriva prima, i passi rimasti si fanno subito. */
+let IDX=null, PEND=null;
+function plan(){ const out=[], jobs=[], P=U.P, NAV=U.NAV||[]; const label={}; NAV.forEach(([g,it])=>it.forEach(([id,,l])=>label[id]=[String(l).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,"").trim(),g]));
+  Object.keys(label).forEach(id=>jobs.push(()=>{ let txt=""; try{ if(P[id]&&id!=="live"&&id!=="benvenuto") txt=strip(P[id]()); }catch(e){} if(MA.wikiText) txt+=" "+MA.wikiText(id); out.push({k:"sez",id,h:"#/"+id,t:label[id][0],g:label[id][1],key:norm(label[id][0]+" "+id+" "+(SYN[id]||"")),txt,ntxt:norm(txt)}); }));
+  jobs.push(()=>{
   [["mano","Leggi la mano dalla foto","mano palmo linee foto fotocamera scatta lettura della mano","Leggi la mano dalla foto"],["mano","Leggi il polso dalla foto (rascette)","polso rascette braccialetti foto fotocamera","Leggi il polso dalla foto"],["fondi","Leggi i fondi di caffè dalla foto","caffe te tazza fondi foto","Leggi la tua tazza"],["mano","Lettura guidata della mano","mano guidata forma linee tavole","Guarda la tua mano"],["mano","I monti della mano","monti venere giove saturno apollo mercurio luna marte","I monti"]].forEach(([id,t,k,j])=>out.push({k:"sez",id,h:"#/"+id,t,g:"Funzione",key:norm(t+" "+k),txt:"",ntxt:"",j}));
-  const SP=MA.SAPERE; if(SP&&SP.arts) SP.arts.forEach(a=>{ const txt=[a.k,a.x,a.f,(a.st||[]).map(s=>s[0]).join(" "),(a.sel||[]).map(s=>Array.isArray(s)?s.join(" "):s).join(" ")].filter(Boolean).join(" "); out.push({k:"sap",h:"#/sapere/"+a.id,t:a.t,g:"Sapere",key:norm(a.t+" "+(a.k||"")),txt,ntxt:norm(txt)}); });
+  });
+  const SP=MA.SAPERE; if(SP&&SP.arts) for(let i=0;i<SP.arts.length;i+=25) jobs.push(()=>SP.arts.slice(i,i+25).forEach(a=>{ const txt=[a.k,a.x,a.f,(a.st||[]).map(s=>s[0]).join(" "),(a.sel||[]).map(s=>Array.isArray(s)?s.join(" "):s).join(" ")].filter(Boolean).join(" "); out.push({k:"sap",h:"#/sapere/"+a.id,t:a.t,g:"Sapere",key:norm(a.t+" "+(a.k||"")),txt,ntxt:norm(txt)}); }));
+  jobs.push(()=>{
   try{ (U.deck||[]).forEach(c=>out.push({k:"obj",h:"#/tarocchi",t:c.name,g:"Carta dei tarocchi",key:norm(c.name+" "+(c.up||"")),txt:c.up||"",ntxt:norm(c.up||"")})); }catch(e){}
   try{ (MA.zodiac||[]).forEach(z=>out.push({k:"obj",h:"#/zodiaco",t:z.name,g:"Segno zodiacale",key:norm(z.name+" "+z.element+" "+z.ruler),txt:z.traits||"",ntxt:norm(z.traits||""),j:z.name})); }catch(e){}
   try{ (MA.crystals||[]).forEach(c=>out.push({k:"obj",h:"#/cristalli",t:c[0],g:"Cristallo",key:norm(c[0]),txt:c[2]||"",ntxt:norm(c[2]||""),j:c[0]})); }catch(e){}
-  return out; }
+  });
+  return {out,jobs}; }
+function build(){ if(!PEND) PEND=plan(); while(PEND.jobs.length) PEND.jobs.shift()(); const o=PEND.out; PEND=null; return o; }
+const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:4000}):setTimeout(f,300);
+function warm(dl){ if(IDX) return; if(!PEND) PEND=plan(); const t0=performance.now();
+  while(PEND.jobs.length&&(dl&&dl.timeRemaining&&!dl.didTimeout?dl.timeRemaining()>3:performance.now()-t0<6)) PEND.jobs.shift()();
+  if(PEND.jobs.length) idle(warm); else { IDX=PEND.out; PEND=null; } }
+setTimeout(()=>idle(warm),3500);
 function snip(txt,ntxt,q){ const m=new RegExp("(^|[^a-z0-9])"+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).exec(ntxt); const i=m?m.index+m[1].length:-1; if(i<0) return ""; const a=Math.max(0,i-60), b=Math.min(txt.length,i+q.length+90);
   return (a?"…":"")+esc(txt.slice(a,i))+"<mark>"+esc(txt.slice(i,i+q.length))+"</mark>"+esc(txt.slice(i+q.length,b))+(b<txt.length?"…":""); }
 function search(qr){ if(!IDX) IDX=build(); const q=norm(qr).trim(); if(q.length<2) return []; const words=q.split(/\s+/).filter(w=>w.length>1);

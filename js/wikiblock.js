@@ -3,7 +3,8 @@
 const U=MA.ui, esc=U.esc, W=MA.WIKI||{};
 const label=id=>{ let l=id; (U.NAV||[]).forEach(([g,it])=>it.forEach(([i,,t])=>{ if(i===id) l=String(t).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,"").trim(); })); return l; };
 const PARTS=[["o","Origine e storia"],["m","Miti e cultura"],["s","Cosa dice la scienza"],["f","Lo sapevi?"]];
-function related(id){ if(!MA.search) return []; const seen=new Set(), out=[]; [label(id),id].forEach(q=>{ try{ MA.search(q).forEach(r=>{ if(r.e.k==="sap"&&!seen.has(r.e.h)&&out.length<6){ seen.add(r.e.h); out.push(r.e); } }); }catch(e){} }); return out; }
+const REL={};
+function related(id){ if(!MA.search) return []; if(REL[id]) return REL[id]; const seen=new Set(), out=[]; REL[id]=out; [label(id),id].forEach(q=>{ try{ MA.search(q).forEach(r=>{ if(r.e.k==="sap"&&!seen.has(r.e.h)&&out.length<6){ seen.add(r.e.h); out.push(r.e); } }); }catch(e){} }); return out; }
 function block(id){ const w=W[id]; if(!w||!w.o) return "";
   const rel=related(id);
   return `<section class="wk" aria-label="Per capire">

@@ -196,7 +196,8 @@ html[data-pg="tarocchi"] .form-row>.btn{align-self:flex-start;min-width:240px}
 .onb .mode.on{background:linear-gradient(180deg,var(--alba),var(--alba-2));border-color:transparent;color:#1c1420;box-shadow:0 10px 30px -12px oklch(.8 .12 70/.7)}
 
 /* ================= Luce: movimento e luce (solo con html.lx-on, mai con "riduci movimento") ================= */
-html.lx-on .hero::before{animation:lx-kb 30s ease-in-out infinite alternate;transform-origin:50% 30%;will-change:scale}
+html.lx-on /* la foto si avvicina piano una volta sola e poi resta ferma: un movimento senza fine tiene sveglio il telefono */
+.hero::before{animation:lx-kb 16s cubic-bezier(.2,.6,.3,1) both;transform-origin:50% 30%}
 html.lx-on .hero h1 .lw{display:inline-block;animation:lx-word .95s var(--out) both;animation-delay:calc(var(--i) * 60ms + 60ms)}
 html.lx-on .hero .eyebrow{animation:lx-menu .8s var(--out) both}
 html.lx-on .hero>p{animation:lx-menu .9s var(--out) .35s both}
