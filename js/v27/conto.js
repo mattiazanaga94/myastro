@@ -3,7 +3,7 @@
    e la cifratura. Il server riceve solo testo cifrato (AES-GCM) e non può leggere nulla.
    Qui: chiave, salvataggio online, ripristino su un altro telefono, copia di riserva, documenti condivisi, inviti. */
 (function(){
-const U=MA.ui, esc=U.esc, toast=U.toast;
+const U=MA.ui, esc=U.esc, toast=s=>U.toast(MA.lingua&&MA.lingua.t?MA.lingua.t(s):s);
 const $=(s,r=document)=>r.querySelector(s);
 const CFG=MA.CONTO_CFG||{};
 const LK="myastro.conto";                              // dati del conto su questo telefono: non viaggiano nel salvataggio
@@ -196,7 +196,7 @@ MA.foglio=function(html,o){ o=o||{}; const prima=document.activeElement;
   addEventListener("keydown",tasto,true);
   const x=$(".ma-foglio-x",el); if(x) x.onclick=chiudi; if(!o.fisso) el.addEventListener("click",e=>{ if(e.target===el) chiudi(); });
   requestAnimationFrame(()=>{ el.classList.add("on"); $(".ma-foglio-in",el).focus({preventScroll:true}); });
-  if(MA.lingua&&MA.lingua.apply) try{ MA.lingua.apply(el); }catch(e){}
+  if(MA.lingua&&MA.lingua.walk) try{ MA.lingua.walk(el); }catch(e){}
   return {el,chiudi,q:s=>$(s,el)}; };
 /* conferma in due tocchi, come nel resto dell'app */
 MA.dueTocchi=function(b,fn,testo){ if(!b) return; b.addEventListener("click",()=>{ if(!b.dataset.ok){ b.dataset.ok="1"; b.dataset.t=b.textContent; b.textContent=testo||"Sicuro? Tocca ancora"; setTimeout(()=>{ if(b.dataset.ok){ delete b.dataset.ok; b.textContent=b.dataset.t; } },4000); return; } delete b.dataset.ok; b.textContent=b.dataset.t; fn(b); }); };
@@ -204,12 +204,13 @@ MA.dueTocchi=function(b,fn,testo){ if(!b) return; b.addEventListener("click",()=
 
 /* ===== la pagina "Conto e salvataggio" ===== */
 (function(){
-const U=MA.ui, esc=U.esc, toast=U.toast, K=MA.conto, P=U.P, A=U.A;
+const U=MA.ui, esc=U.esc, T=s=>MA.lingua&&MA.lingua.t?MA.lingua.t(s):s, toast=s=>U.toast(T(s)), K=MA.conto, P=U.P, A=U.A;
+const LOC=()=>{ const l=MA.lingua&&MA.lingua.lang; return l==="en"?"en-GB":l==="de"?"de-DE":"it-IT"; };
 const $=(s,r=document)=>r.querySelector(s);
 const sfx=n=>{ try{ MA.audio.sfx&&MA.audio.sfx(n); }catch(e){} };
 const errore=e=>K.ERR[(e&&e.codice)||(e&&e.message)]||K.ERR.rete;
-const quando=t=>{ if(!t) return ""; const d=new Date(t), oggi=new Date(); const ora=d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
-  return d.toDateString()===oggi.toDateString()?"oggi alle "+ora:d.toLocaleDateString("it-IT",{day:"numeric",month:"long"})+" alle "+ora; };
+const quando=t=>{ if(!t) return ""; const d=new Date(t), oggi=new Date(); const ora=d.toLocaleTimeString(LOC(),{hour:"2-digit",minute:"2-digit"});
+  return d.toDateString()===oggi.toDateString()?T("oggi alle")+" "+ora:d.toLocaleDateString(LOC(),{day:"numeric",month:"long"})+" "+T("alle")+" "+ora; };
 const collegamento=()=>location.origin+location.pathname+"#/c/"+K.chiave();
 
 /* voce nel menu, foto, atmosfera */
@@ -228,12 +229,12 @@ function entraLega(r,valore){ const inp=$("#ct-in",r), box=$("#ct-ante",r), cerc
   inp.addEventListener("input",()=>{ const p=K.pulisci(inp.value).slice(0,20); inp.value=K.bella(p); });
   const inc=$("#ct-incolla",r); if(!(navigator.clipboard&&navigator.clipboard.readText)) inc.hidden=true;
   inc.onclick=async()=>{ try{ const t=await navigator.clipboard.readText(); const m=/#\/c\/([A-Za-z0-9-]+)/.exec(t); inp.value=K.bella(K.pulisci(m?m[1]:t).slice(0,20)); cerca.click(); }catch(e){ toast("Tieni premuto sul campo e scegli Incolla"); } };
-  cerca.onclick=async()=>{ const k=K.pulisci(inp.value); if(!K.valida(k)){ box.innerHTML=`<p class="ct-err">${esc(K.ERR.chiave)}</p>`; inp.focus(); return; }
-    cerca.disabled=true; box.innerHTML=`<p class="muted">Cerco il tuo cielo…</p>`;
+  cerca.onclick=async()=>{ const k=K.pulisci(inp.value); if(!K.valida(k)){ box.innerHTML=`<p class="ct-err">${esc(T(K.ERR.chiave))}</p>`; inp.focus(); return; }
+    cerca.disabled=true; box.innerHTML=`<p class="muted">${T("Cerco il tuo cielo…")}</p>`;
     try{ const a=await K.anteprima(k); const d=new Date(a.quando);
-      box.innerHTML=`<div class="ct-trovato"><div class="eyebrow">Trovato</div><h3>${a.nome?"Il cielo di "+esc(a.nome):"Il tuo salvataggio"}</h3><p class="muted">Salvato il ${d.toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"})}.${U.S().profile?" Prende il posto dei dati che ora sono su questo telefono.":""}</p><button class="btn gold" id="ct-ok" type="button">${U.S().profile?"Sostituisci e entra":"Entra"}</button></div>`;
+      box.innerHTML=`<div class="ct-trovato"><div class="eyebrow">${T("Trovato")}</div><h3>${a.nome?T("Il cielo di")+" "+esc(a.nome):T("Il tuo salvataggio")}</h3><p class="muted">${T("Salvato il")} ${d.toLocaleDateString(LOC(),{day:"numeric",month:"long",year:"numeric"})}.${U.S().profile?" "+T("Prende il posto dei dati che ora sono su questo telefono."):""}</p><button class="btn gold" id="ct-ok" type="button">${U.S().profile?T("Sostituisci e entra"):T("Entra")}</button></div>`;
       $("#ct-ok",box).onclick=async()=>{ await K.ripristina(a); sfx("win"); location.hash="#/home"; location.reload(); }; sfx("magic");
-    }catch(e){ box.innerHTML=`<p class="ct-err">${esc(errore(e))}</p>`; }
+    }catch(e){ box.innerHTML=`<p class="ct-err">${esc(T(errore(e)))}</p>`; }
     cerca.disabled=false; };
   inp.addEventListener("keydown",e=>{ if(e.key==="Enter") cerca.click(); });
   if(valore){ inp.value=K.bella(K.pulisci(valore).slice(0,20)); cerca.click(); } }
@@ -247,11 +248,11 @@ if(mc){ try{ history.replaceState(null,"",location.pathname+location.search+"#/h
 function statoHTML(){ const s=K.stato();
   if(!s.disponibile) return `<h2>Salvataggio online</h2><p class="muted">Funziona quando apri MyAstro da internet. Su questo telefono puoi intanto usare la copia di riserva qui sotto.</p>`;
   if(!s.attivo) return `<h2>Salvataggio online</h2><div class="ct-luce"><i></i><b>Spento</b></div>
-    <p class="muted">${s.errore==="tolto"?esc(K.ERR.tolto)+". ":""}I tuoi dati vivono solo su questo telefono. Se lo perdi, lo cambi o il browser fa pulizia, non tornano più. Su iPhone, Safari può cancellare i dati dei siti che non apri da qualche settimana.</p>
+    <p class="muted">${s.errore==="tolto"?esc(T(K.ERR.tolto))+". ":""}${T("I tuoi dati vivono solo su questo telefono. Se lo perdi, lo cambi o il browser fa pulizia, non tornano più. Su iPhone, Safari può cancellare i dati dei siti che non apri da qualche settimana.")}</p>
     <button class="btn gold" id="ct-on" type="button">Attiva il salvataggio online</button>
-    <p class="muted ct-fine">Gratis. I dati vengono cifrati qui prima di partire: sul server arriva solo testo illeggibile. <a href="#/privacy">Come trattiamo i dati</a></p>`;
-  return `<h2>Salvataggio online</h2><div class="ct-luce on"><i></i><b>${s.lavora?"Sto salvando…":"Attivo"}</b></div>
-    <p class="muted">${s.errore?esc(K.ERR[s.errore]||K.ERR.rete):s.ultimo?"Ultimo salvataggio "+quando(s.ultimo)+". Ogni modifica parte da sola dopo pochi secondi.":"Primo salvataggio in corso."}</p>
+    <p class="muted ct-fine">${T("Gratis. I dati vengono cifrati qui prima di partire: sul server arriva solo testo illeggibile.")} <a href="#/privacy">Come trattiamo i dati</a></p>`;
+  return `<h2>Salvataggio online</h2><div class="ct-luce on"><i></i><b>${s.lavora?T("Sto salvando…"):T("Attivo")}</b></div>
+    <p class="muted">${s.errore?esc(T(K.ERR[s.errore]||K.ERR.rete)):s.ultimo?T("Ultimo salvataggio")+" "+quando(s.ultimo)+". "+T("Ogni modifica parte da sola dopo pochi secondi."):T("Primo salvataggio in corso.")}</p>
     <div class="ct-row"><button class="btn ghost" id="ct-ora" type="button">Salva adesso</button><button class="btn ghost" id="ct-off" type="button">Spegni</button></div>`; }
 P.conto=()=>`${U.hero("Il tuo conto","Il tuo cielo, al sicuro","Profilo, diario, risultati e collezione restano tuoi anche quando cambi telefono. Nessuna email, nessuna password: basta la tua chiave personale.")}
  <div class="panel ct-stato" id="ct-stato" aria-live="polite">${statoHTML()}</div>
@@ -272,34 +273,34 @@ A.conto=()=>{ const box=$("#ct-stato");
     if(on) on.onclick=async()=>{ on.disabled=true; on.textContent="Attivo il salvataggio…"; try{ await K.attiva(); sfx("win"); toast("Salvataggio online attivo"); }catch(e){ toast(errore(e)); } disegna(); };
     if(ora) ora.onclick=async()=>{ try{ await K.salva(); toast("Salvato"); }catch(e){ toast(errore(e)); } disegna(); };
     if(off) MA.dueTocchi(off,()=>{ K.spegni(); toast("Salvataggio online spento. La copia sul server resta finché non la elimini."); disegna(); },"Spegnere? Tocca ancora"); };
-  const disegna=()=>{ if(!box.isConnected) return; box.innerHTML=statoHTML(); lega(); if(MA.lingua&&MA.lingua.apply) try{ MA.lingua.apply(box); }catch(e){} };
+  const disegna=()=>{ if(!box.isConnected) return; box.innerHTML=statoHTML(); lega(); if(MA.lingua&&MA.lingua.walk) try{ MA.lingua.walk(box); }catch(e){} };
   lega(); const via=K.ascolta(()=>disegna()); MA.onLeave&&MA.onLeave(via);
   const ch=$("#ct-chiave"), vedi=$("#ct-vedi");
-  vedi.onclick=()=>{ const v=ch.dataset.vista!=="1"; ch.dataset.vista=v?"1":"0"; ch.textContent=v?K.bella(K.chiave()):"•••••-•••••-•••••-•••••"; ch.setAttribute("aria-label",v?"Chiave personale":"Chiave personale nascosta"); vedi.textContent=v?"Nascondi":"Mostra"; vedi.setAttribute("aria-pressed",v); };
-  $("#ct-copia").onclick=async()=>{ try{ await navigator.clipboard.writeText(K.bella(K.chiave())); toast("Chiave copiata"); }catch(e){ vedi.dataset.ok||vedi.click(); toast("Copiala a mano: ora è visibile"); } };
+  vedi.onclick=()=>{ const v=ch.dataset.vista!=="1"; ch.dataset.vista=v?"1":"0"; ch.textContent=v?K.bella(K.chiave()):"•••••-•••••-•••••-•••••"; ch.setAttribute("aria-label",T(v?"Chiave personale":"Chiave personale nascosta")); vedi.textContent=T(v?"Nascondi":"Mostra"); vedi.setAttribute("aria-pressed",v); };
+  $("#ct-copia").onclick=async()=>{ try{ await navigator.clipboard.writeText(K.bella(K.chiave())); toast("Chiave copiata"); }catch(e){ if(ch.dataset.vista!=="1") vedi.click(); toast("Copiala a mano: ora è visibile"); } };
   $("#ct-qr").onclick=async()=>{ const q=$("#ct-qrbox"); if(!q.hidden){ q.hidden=true; return; }
     try{ if(!window.qrcode) await new Promise((ok,ko)=>{ const s=document.createElement("script"); s.src="js/vendor/qrcode.js"; s.onload=ok; s.onerror=ko; document.head.appendChild(s); });
       const c=window.qrcode(0,"M"); c.addData(collegamento()); c.make(); q.innerHTML=c.createSvgTag({cellSize:4,margin:4,scalable:true})+`<p>Inquadralo con la fotocamera dell'altro telefono. Chi lo fotografa entra nel tuo conto.</p>`; q.hidden=false; q.scrollIntoView({block:"nearest",behavior:"smooth"}); }
     catch(e){ toast("Non riesco a disegnare il codice: usa Copia"); } };
-  $("#ct-manda").onclick=async()=>{ const testo="La mia chiave di MyAstro (da non condividere): "+K.bella(K.chiave());
-    try{ if(navigator.share){ await navigator.share({title:"La mia chiave MyAstro",text:testo,url:collegamento()}); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
+  $("#ct-manda").onclick=async()=>{ const testo=T("La mia chiave di MyAstro (da non condividere):")+" "+K.bella(K.chiave());
+    try{ if(navigator.share){ await navigator.share({title:T("La mia chiave MyAstro"),text:testo,url:collegamento()}); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
     try{ await navigator.clipboard.writeText(testo+"\n"+collegamento()); toast("Copiata: incollala in un messaggio a te stesso"); }catch(e){ toast("Usa Mostra e copiala a mano"); } };
   entraLega($("#view"));
   $("#ct-exp").onclick=()=>{ K.esporta(); toast("Copia scaricata"); };
   $("#ct-imp").onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ await K.importa(f); sfx("win"); toast("Copia caricata"); location.hash="#/home"; location.reload(); }catch(x){ toast(K.ERR.file); } e.target.value=""; };
-  MA.dueTocchi($("#ct-nuova"),async b=>{ b.disabled=true; try{ await K.cambiaChiave(); toast("Nuova chiave pronta: conservala"); U.route(); }catch(e){ toast(errore(e)); b.disabled=false; } },"Cambiare? Tocca ancora");
-  MA.dueTocchi($("#ct-via"),async b=>{ b.disabled=true; try{ await K.eliminaTutto(true); }catch(e){ toast(errore(e)); b.disabled=false; return; } location.hash="#/benvenuto"; location.reload(); },"Eliminare tutto? Tocca ancora"); };
+  MA.dueTocchi($("#ct-nuova"),async b=>{ b.disabled=true; try{ await K.cambiaChiave(); toast("Nuova chiave pronta: conservala"); U.route(); }catch(e){ toast(errore(e)); b.disabled=false; } },T("Cambiare? Tocca ancora"));
+  MA.dueTocchi($("#ct-via"),async b=>{ b.disabled=true; try{ await K.eliminaTutto(true); }catch(e){ toast(errore(e)); b.disabled=false; return; } location.hash="#/benvenuto"; location.reload(); },T("Eliminare tutto? Tocca ancora")); };
 
 /* ---------- nel benvenuto: "Ho già un conto" ---------- */
 const ab=A.benvenuto; A.benvenuto=function(a){ ab&&ab(a); const onb=$("#onb"); if(!onb||!K.stato().disponibile) return;
-  const metti=()=>{ const st=$(".step",onb); if(!st||$("#ct-gia",st)||!$("#o-v[autocomplete='given-name']",st)) return; const p=document.createElement("p"); p.className="ct-gia-r"; p.innerHTML=`<button type="button" class="ct-gia" id="ct-gia">Ho già un conto</button>`; st.appendChild(p); $("#ct-gia",st).onclick=()=>K.apriEntra(); };
+  const metti=()=>{ const st=$(".step",onb); if(!st||$("#ct-gia",st)||!$("#o-v[autocomplete='given-name']",st)) return; const p=document.createElement("p"); p.className="ct-gia-r"; p.innerHTML=`<button type="button" class="ct-gia" id="ct-gia">${T("Ho già un conto")}</button>`; st.appendChild(p); $("#ct-gia",st).onclick=()=>K.apriEntra(); };
   metti(); new MutationObserver(metti).observe(onb,{childList:true}); };
 
 /* ---------- pannello "I tuoi dati" del profilo e riga in fondo alle pagine ---------- */
 const ar=MA.afterRoute; MA.afterRoute=(p,a)=>{ ar&&ar(p,a); const v=$("#view"); if(!v) return;
-  if(p==="profilo"){ const h=[...v.querySelectorAll(".panel h2")].find(x=>/I tuoi dati/.test(x.textContent)); const pn=h&&h.parentNode; if(pn&&!$(".ct-prof",pn)){ const s=K.stato(); const m=$("p.muted",pn);
-      if(m) m.textContent=s.attivo?"Salvati su questo telefono e, cifrati, nel tuo conto online.":"Salvati solo su questo telefono. Attiva il salvataggio online per non perderli.";
-      const r=$(".form-row",pn); if(r){ const x=$("#x-exp",r), d=$("#x-del",r); if(x) x.remove(); if(d) d.remove(); r.insertAdjacentHTML("beforeend",`<a class="btn ${s.attivo?"ghost":"gold"} ct-prof" href="#/conto">Conto e salvataggio</a><a class="btn ghost" href="#/privacy">Privacy e dati</a>`); } } }
-  const f=$(".footer",v); if(f&&!f.dataset.ct){ f.dataset.ct="1"; const n=[...f.childNodes].find(x=>x.nodeType===3&&/I tuoi dati restano solo su questo dispositivo/.test(x.nodeValue)); if(n) n.nodeValue=n.nodeValue.replace(/\s*I tuoi dati restano solo su questo dispositivo\.?/," ");
-    f.insertAdjacentHTML("beforeend",`<span class="ct-piede"><a href="#/privacy">Privacy e dati</a> · <a href="#/conto">Conto e salvataggio</a></span>`); } };
+  if(p==="profilo"){ const h=$("#x-exp",v); const pn=h&&h.closest(".panel"); if(pn&&!$(".ct-prof",pn)){ const s=K.stato(); const m=$("p.muted",pn);
+      if(m) m.textContent=T(s.attivo?"Salvati su questo telefono e, cifrati, nel tuo conto online.":"Salvati solo su questo telefono. Attiva il salvataggio online per non perderli.");
+      const r=$(".form-row",pn); if(r){ const x=$("#x-exp",r), d=$("#x-del",r); if(x) x.remove(); if(d) d.remove(); r.insertAdjacentHTML("beforeend",`<a class="btn ${s.attivo?"ghost":"gold"} ct-prof" href="#/conto">${T("Conto e salvataggio")}</a><a class="btn ghost" href="#/privacy">${T("Privacy e dati")}</a>`); } } }
+  const f=$(".footer",v); if(f&&!f.dataset.ct){ f.dataset.ct="1"; [...f.childNodes].forEach(x=>{ if(x.nodeType!==3) return; ["I tuoi dati restano solo su questo dispositivo.",T("I tuoi dati restano solo su questo dispositivo.")].forEach(q=>{ if(x.nodeValue.includes(q)) x.nodeValue=x.nodeValue.replace(q," "); }); });
+    f.insertAdjacentHTML("beforeend",`<span class="ct-piede"><a href="#/privacy">${T("Privacy e dati")}</a> · <a href="#/conto">${T("Conto e salvataggio")}</a></span>`); } };
 })();

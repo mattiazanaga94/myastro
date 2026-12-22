@@ -88,6 +88,7 @@ html.ma-foglio-on{overflow:hidden}
 /* ---------- notifica del giorno ---------- */
 .av-ore{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
 .av-ore button{min-width:64px}
+@layer top27{.av-ore .btn[aria-pressed="true"]{background:linear-gradient(180deg,#fff4e4,var(--alba-2))!important;color:#1b1309!important;border-color:transparent!important}}
 .av-stato{display:flex;align-items:center;gap:10px;margin:2px 0 10px;font:600 1rem/1 var(--sans);color:var(--velo)}
 .av-ant{margin:14px 0 6px;padding:14px 16px;border-radius:20px;background:oklch(.24 .04 272/.9);border:1px solid var(--filo-2);display:grid;grid-template-columns:40px 1fr;gap:4px 12px;align-items:center}
 .av-ant img{grid-row:1/3;width:40px;height:40px;border-radius:10px}
@@ -102,3 +103,9 @@ html.ma-foglio-on{overflow:hidden}
   .btn.ct-rosso{color:oklch(.84 .12 25)!important;border-color:oklch(.7 .14 25/.5)!important}
   .btn.ct-rosso:hover,.btn.ct-rosso:focus-visible{background:oklch(.5 .15 25/.22)!important}
 }
+
+/* la spunta del consenso: sopra le regole generali dei campi */
+@layer top27{.lg-spunta input[type=checkbox]{appearance:none!important;-webkit-appearance:none!important;flex:0 0 28px!important;width:28px!important;min-width:28px!important;height:28px!important;min-height:0!important;margin:0!important;padding:0!important;border-radius:9px!important;border:1.5px solid var(--filo-2)!important;background:oklch(1 0 0/.06)!important;box-shadow:none!important;display:grid!important;place-items:center!important}
+.lg-spunta input[type=checkbox]:checked{background:linear-gradient(180deg,#fff4e4,var(--alba-2))!important;border-color:transparent!important}
+.lg-spunta input[type=checkbox]:focus-visible{outline:2px solid var(--alba)!important;outline-offset:3px!important}}
+@layer top27{.av-pan .ct-row .btn{white-space:nowrap!important}}
