@@ -3,13 +3,13 @@
    Usa i valori del design 2027 (css/v27/base.css): --abisso, --notte, --perla, --velo, --alba, --serif, --sans. */
 
 /* ---------- 1. La carta di un oggetto ---------- */
-.tz-card{--rc:#b9c0dc;--rg:185,192,220;position:relative;display:block;aspect-ratio:5/7;border-radius:7.5cqw;container-type:inline-size;isolation:isolate;overflow:hidden;background:#090a18;box-shadow:0 0 0 1px rgba(var(--rg),.5),0 10px 26px -12px #000;user-select:none;-webkit-user-select:none}
+.tz-card{--rc:#b9c0dc;--rg:185,192,220;position:relative;display:block;aspect-ratio:5/7;border-radius:7.5%/5.36%;container-type:inline-size;isolation:isolate;overflow:hidden;background:#090a18;box-shadow:0 0 0 1px rgba(var(--rg),.5),0 10px 26px -12px #000;user-select:none;-webkit-user-select:none}
 .tz-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;box-shadow:inset 0 0 0 1px rgba(var(--rg),.55),inset 0 0 0 3cqw rgba(8,9,22,.55),inset 0 0 0 calc(3cqw + 1px) rgba(var(--rg),.28)}
 .tz-card-art{position:absolute;inset:0 0 20% 0;background:radial-gradient(90% 80% at 50% 40%,#221a44,#07081a 78%);overflow:hidden}
 .tz-card-art>svg,.tz-card-art>img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
 .tz-card-art>img.is-tall{inset:7% 0 3%;height:90%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.7))}
 .tz-card-plate{position:absolute;left:0;right:0;bottom:0;height:27%;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:1.4cqw;padding:0 6cqw 7cqw;text-align:center;background:linear-gradient(180deg,transparent,rgba(7,8,20,.9) 30%,#070814 62%)}
-.tz-card-plate b{font:500 9.6cqw/1.02 var(--serif);letter-spacing:-.01em;color:var(--perla);text-wrap:balance;max-width:100%;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.tz-card-plate b{font:500 9cqw/1.04 var(--serif);letter-spacing:-.01em;color:var(--perla);text-wrap:balance;max-width:100%;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 .tz-card-plate span{display:inline-flex;align-items:center;gap:2cqw;font:600 6cqw/1 var(--sans);font-stretch:88%;color:var(--rc)}
 .tz-lv{display:inline-flex;gap:.6cqw}
 .tz-lv svg{width:5.4cqw;height:5.4cqw;fill:var(--rc)}
