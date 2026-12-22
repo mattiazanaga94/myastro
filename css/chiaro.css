@@ -1,0 +1,100 @@
+/* ===== MyAstro · Chiaro: spiegazioni, dadi, moneta, biscotto, scelte a tocchi ===== */
+#view .ch-how{margin:6px 0 14px;color:var(--velo);font:400 1rem/1.5 var(--sans);text-wrap:pretty;max-width:60ch}
+.panel[style*="center"] .ch-how{margin-inline:auto}
+#view .ch-storia{margin:12px 0 0;text-align:left}
+#view .ch-storia>summary{min-height:44px;display:flex;align-items:center;gap:8px;color:var(--alba);font:500 .94rem/1.3 var(--sans);cursor:pointer;list-style:none}
+#view .ch-storia>summary::-webkit-details-marker{display:none}
+#view .ch-storia>summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-2px,-2px)}
+#view .ch-storia[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+
+/* dadi */
+.ch-dice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px auto 14px;max-width:380px}
+.ch-dw{display:grid;gap:8px;justify-items:center;min-width:0}
+.ch-dw small{color:var(--velo);font:400 .88rem/1.2 var(--sans)}
+.ch-die{width:100%;aspect-ratio:1;display:grid;place-items:center;padding:6px;border-radius:14px;border:1px solid #fff3da;background:linear-gradient(150deg,#fffaf0,#f1dfbd 62%,#d9ba85);box-shadow:0 12px 22px -12px #000,inset 0 -5px 0 rgba(120,80,30,.16);will-change:transform}
+.ch-die b{color:#23170a;font:600 clamp(.8rem,3.9vw,1.02rem)/1.15 var(--sans);text-align:center;overflow-wrap:break-word;hyphens:auto;max-width:100%}
+.ch-die.ok{border-color:var(--oro)}
+.ch-say{min-height:5.5em;text-align:center}
+#view .ch-say .ch-fr{margin:4px auto 6px;font:400 1.22rem/1.4 var(--sans);color:var(--perla);max-width:32ch;text-wrap:balance}
+#view .ch-say .ch-fr b{color:var(--alba)}
+
+/* moneta */
+.ch-coin{width:104px;height:104px;margin:14px auto 18px;perspective:600px}
+.ch-cn{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.25,.6,.3,1)}
+.ch-cn i{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;font:600 1.05rem/1 var(--sans);color:#3a2508;border:3px double #7d5820;background:radial-gradient(circle at 34% 28%,#fff0c4,#e0b765 52%,#a5742c)}
+.ch-cn i+i{transform:rotateX(180deg)}
+
+/* biscotto */
+#view .ch-cookie{display:block;width:min(200px,62vw);margin:8px auto 4px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ch-cookie svg{display:block;width:100%;overflow:visible}
+.ch-cookie g{transition:transform .5s cubic-bezier(.2,.9,.3,1.2);transform-box:fill-box}
+.ch-cookie .ck-l{transform-origin:20% 90%}.ch-cookie .ck-r{transform-origin:80% 90%}
+.ch-cookie.rotto .ck-l{transform:translateX(-20px) rotate(-16deg)}
+.ch-cookie.rotto .ck-r{transform:translateX(20px) rotate(16deg)}
+.ch-cookie:active{transform:scale(.97)}
+#view .ch-strip p{margin:12px auto 8px;padding:14px 16px;max-width:30ch;background:#fbf4e2;color:#2a1c0b;border-radius:3px;font:500 1.04rem/1.4 var(--sans);animation:x-pg .5s both}
+#view .ch-strip small{color:var(--velo);font-size:.9rem}
+
+.ch-ball{width:120px;height:120px;margin:16px auto;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff,#c9b4ff 16%,#7b52d6 48%,#1b0f45 100%);box-shadow:0 16px 30px -14px #000}
+#y-out small{display:block;color:var(--velo);font:400 .95rem/1.4 var(--sans);margin-bottom:4px}
+
+/* tre carte da leggere in fila */
+.ch-ln{display:grid;gap:10px;margin-top:12px}
+.ch-ln>div{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:center;padding:14px;border:1px solid var(--filo-2);border-radius:var(--r-s)}
+.ch-ln i{grid-row:1/4;font:500 1.5rem/1 var(--sans);color:var(--oro);text-align:center}
+.ch-ln small{grid-column:2;color:var(--velo);font-size:.88rem}
+.ch-ln b{grid-column:2;font:500 1.12rem/1.3 var(--sans);color:var(--perla)}
+#view .ch-ln p{grid-column:2;margin:2px 0 0;color:var(--velo)}
+#view .ch-sim{margin:8px 0 0;padding:0;list-style:none}
+#view .ch-sim li{margin:6px 0;color:var(--velo)}
+#view .ch-sim b{color:var(--alba)}
+#pc .mia{outline:2px solid var(--alba);outline-offset:2px}
+#pc .giusta{overflow:hidden;padding:0}
+#pc .giusta img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* suoni */
+.ch-on{display:none;color:var(--alba);font:500 .9rem/1.4 var(--sans)}
+.suona .ch-on{display:block}
+#view .suona{outline:2px solid var(--alba);outline-offset:2px}
+
+#cn-out{margin-top:14px}
+
+/* chi gioca */
+#view .ch-plus{border-style:dashed;font-family:var(--sans)}
+.ch-guest{margin-top:12px;padding-top:12px;border-top:1px solid var(--filo)}
+.ch-guest[hidden]{display:none}
+.sugg.wrap,.ch-guest .sugg{flex-wrap:wrap;overflow:visible}
+.sugg.wrap{margin-inline:0;padding:0}
+#view .sugg.wrap button{max-width:100%;white-space:normal;text-align:left}
+.sugg .sg-w{border-style:dashed!important}
+.sugg .sg-w[hidden]{display:none}
+#view .sg-off{display:none!important}
+.panel[style*="center"] .sugg{justify-content:center}
+.ch-frasi{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ch-frasi button{min-height:40px;padding:8px 14px;border:1px solid var(--filo-2);border-radius:4px;background:none;color:var(--perla);font:500 .94rem/1.1 var(--sans)}
+
+/* scelta a tocchi */
+.ch-pick{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-width:190px;min-height:50px;padding:10px 16px;border:1px solid var(--filo-2);border-radius:4px;background:rgba(8,10,26,.7);color:var(--perla);font:500 1.02rem/1.25 var(--sans);text-align:left;cursor:pointer}
+.ch-pick::after{content:"";flex:none;width:8px;height:8px;margin-right:3px;border:solid var(--alba);border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translateY(-3px)}
+.ch-pick.vuoto{color:var(--velo)}
+.onb .ch-pick{max-width:360px;margin:10px auto}
+.ch-sheet{position:fixed;inset:0;z-index:100000;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,4,12,.72);opacity:0;transition:opacity .22s}
+.ch-sheet.on{opacity:1}
+.ch-sh{width:min(560px,100%);max-height:84dvh;display:flex;flex-direction:column;background:#0c0f24;border:1px solid var(--filo-2);border-bottom:0;border-radius:10px 10px 0 0;transform:translateY(40px);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.ch-sheet.on .ch-sh{transform:none}
+.ch-shh{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;padding:10px 10px 4px;text-align:center}
+.ch-shh b{font:500 1.2rem/1.2 var(--sans);color:var(--perla)}
+.ch-shh button{width:48px;height:48px;display:grid;place-items:center;border:0;background:none;color:var(--perla)}
+.ch-shh svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ch-shb{overflow-y:auto;overscroll-behavior:contain;padding:8px 14px}
+.ch-grid{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:8px}
+.ch-grid button,.ch-az button{min-height:48px;padding:6px 3px;border:1px solid var(--filo);border-radius:4px;background:rgba(255,255,255,.05);color:var(--perla);font:500 1rem/1.15 var(--sans);overflow-wrap:anywhere}
+.ch-grid .wide{grid-column:1/-1}
+.ch-grid button.on,.ch-az button.on{background:var(--alba);color:#1b1309;border-color:transparent}
+.ch-az{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.ch-az button{min-width:44px;min-height:44px}
+.ch-free{padding:14px 0 6px;text-align:center}
+.ch-free p{color:var(--velo);margin:0 0 8px}
+.ch-free input{width:100%;min-height:50px;margin-bottom:10px;padding:10px 14px;border:1px solid var(--filo-2);border-radius:4px;background:#080a1a;color:var(--perla);font:400 1.05rem var(--sans)}
+.ch-link{min-height:44px;border:0;background:none;color:var(--alba);font:500 1rem var(--sans);text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){.ch-cn,.ch-cookie g,.ch-sheet,.ch-sh{transition:none}}
