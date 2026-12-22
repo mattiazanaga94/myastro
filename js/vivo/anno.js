@@ -94,9 +94,9 @@ function story(D){ if(closeStory) closeStory(); const L=slides(D); let i=0, dead
 function download(f){ try{ const a=document.createElement("a"); a.href=URL.createObjectURL(f); a.download=f.name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },900); U.toast("Immagine salvata"); }catch(e){ U.toast("Salvataggio non riuscito"); } }
 
 /* ---------- l'immagine da condividere (1080 × 1920) ---------- */
-async function image(D){ try{ if(document.fonts&&document.fonts.load) await Promise.all([document.fonts.load('italic 500 60px "Bodoni Moda"'),document.fonts.load('500 60px "Bodoni Moda"'),document.fonts.load('700 60px "Bodoni Moda"'),document.fonts.load('500 30px "Instrument Sans"')]); }catch(e){}
+async function image(D){ try{ if(document.fonts&&document.fonts.load) await Promise.all([document.fonts.load('italic 500 60px "Bodoni Moda"'),document.fonts.load('500 60px "Bodoni Moda"'),document.fonts.load('700 60px "Cifre"','0123'),document.fonts.load('500 30px "Instrument Sans"')]); }catch(e){}
   try{ const W=1080,H=1920,c=document.createElement("canvas"); c.width=W; c.height=H; const x=c.getContext("2d"), hue=D.guida?D.guida.sp.h:266;
-  const SER='"Bodoni Moda",Didot,Georgia,serif', SAN='"Instrument Sans",Helvetica,Arial,sans-serif';
+  const SER='"Cifre","Bodoni Moda",Didot,Georgia,serif', SAN='"Instrument Sans",Helvetica,Arial,sans-serif';
   const g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,"#04050d"); g.addColorStop(.42,`hsl(${hue} 44% 13%)`); g.addColorStop(1,"#04050d"); x.fillStyle=g; x.fillRect(0,0,W,H);
   const r1=x.createRadialGradient(W/2,720,30,W/2,720,640); r1.addColorStop(0,"rgba(255,214,170,.30)"); r1.addColorStop(1,"rgba(255,214,170,0)"); x.fillStyle=r1; x.fillRect(0,0,W,H);
   const rnd=V.rng("anno"+D.yr+D.name); for(let k=0;k<260;k++){ x.globalAlpha=.2+rnd()*.75; x.fillStyle="#fff"; x.beginPath(); x.arc(rnd()*W,rnd()*H,rnd()*1.8+.3,0,7); x.fill(); } x.globalAlpha=1;
@@ -116,7 +116,7 @@ async function image(D){ try{ if(document.fonts&&document.fonts.load) await Prom
   /* i numeri */
   const st=[[D.days,pl(D.days,"giorno sotto il cielo","giorni sotto il cielo")],[D.best>1?D.best:0,"giorni di fila"],[D.carte,pl(D.carte,"carta girata","carte girate")],[D.leggi,"minuti di lettura"],[D.medita,"minuti di silenzio"],[D.duo.n,pl(D.duo.n,"domanda a due","domande a due")],[D.sogni,pl(D.sogni,"sogno custodito","sogni custoditi")],[D.lune,"pagine di Luna"],[D.sigilli.length,pl(D.sigilli.length,"sigillo","sigilli")]].filter(a=>a[0]>0).slice(0,6);
   const cols=st.length>3?3:Math.max(1,st.length), rows=Math.ceil(st.length/cols), top=1290, cw=(W-120)/cols;
-  st.forEach((a,k)=>{ const cx=60+cw*(k%cols)+cw/2, y=top+Math.floor(k/cols)*210; x.fillStyle="#f3eff9"; x.font=`700 104px ${SER}`; x.strokeStyle="#f3eff9"; x.lineWidth=2.4; x.lineJoin="round"; x.strokeText(String(a[0]),cx,y); x.fillText(String(a[0]),cx,y); x.fillStyle="#c2bed6"; x.font=`400 30px ${SAN}`; x.fillText(a[1],cx,y+50); });
+  st.forEach((a,k)=>{ const cx=60+cw*(k%cols)+cw/2, y=top+Math.floor(k/cols)*210; x.fillStyle="#f3eff9"; x.font=`700 104px ${SER}`; x.fillText(String(a[0]),cx,y); x.fillStyle="#c2bed6"; x.font=`400 30px ${SAN}`; x.fillText(a[1],cx,y+50); });
   let y=top+rows*210-40; if(!st.length){ x.fillStyle="#c2bed6"; x.font=`italic 500 54px ${SER}`; x.fillText("Il mio racconto comincia adesso",W/2,top+40); y=top+140; }
   if(D.carta&&D.carta.n>1&&y<1660){ x.fillStyle="#ffd9ae"; x.font=`italic 500 44px ${SER}`; x.fillText(("La carta che mi ha cercato: "+D.carta.c.name).slice(0,48),W/2,y+30); }
   else if(D.py&&y<1660){ x.fillStyle="#ffd9ae"; x.font=`italic 500 44px ${SER}`; x.fillText(`Il mio ${D.py.yr}: ${D.py.t[0].toLowerCase()}`,W/2,y+30); }

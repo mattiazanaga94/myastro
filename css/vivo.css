@@ -277,7 +277,7 @@
 .vv-an-open .vv-chips{justify-content:flex-start}
 .vv-an-rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:16px}
 .vv-an-rows div{padding:18px 16px 16px;border-radius:var(--r-m);border:1px solid var(--filo);background:var(--vetro)}
-.vv-an-rows b{display:block;font:600 2.6rem/1 var(--serif);color:var(--alba)}
+.vv-an-rows b{display:block;font:500 2.6rem/1 var(--serif);color:var(--alba)}
 .vv-an-rows span{display:block;margin-top:6px;color:var(--velo);font-size:.92rem;line-height:1.3}
 .vv-an-da{margin-top:16px;font-size:.9rem}
 .vv-an-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
@@ -317,7 +317,7 @@
 .vv-st-s p.dim{font-size:.95rem;color:var(--ombra)}
 .vv-st-s em{display:block;margin-top:34px;font-style:normal;font-size:.9rem;color:var(--ombra);animation:vv-breathe 2.6s ease-in-out infinite}
 .vv-st-n{margin:0 0 18px}
-.vv-st-n b{display:block;font:600 clamp(5.4rem,27vw,9rem)/.95 var(--serif);background:linear-gradient(180deg,#fff 20%,var(--alba) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px oklch(.86 .11 70/.35))}
+.vv-st-n b{display:block;font:500 clamp(5.4rem,27vw,9rem)/.95 var(--serif);background:linear-gradient(180deg,#fff 20%,var(--alba) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px oklch(.86 .11 70/.35))}
 .vv-st-n span{display:block;margin-top:8px;font:500 1.15rem/1.25 var(--sans);color:var(--perla)}
 .vv-st-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start;margin-bottom:8px}
 .vv-st-two>.vv-st-n:only-child{grid-column:1/3}
@@ -357,8 +357,6 @@
 .vv-rito{padding:28px 30px}
 #view .vv-mis a,#view .vv-an-list a,#view .vv-wheel a,#view .vv-bridge,#view .vv-home a{text-decoration:none}
 @media (prefers-reduced-motion:reduce){ .vv-fregio path{animation:none;stroke-dashoffset:0} .vv-fregio .f{animation:none;opacity:1} .vv-q::before,.vv-rito::before,.vv-story::after,.vv-over::before,.vv-ch[open]::before{animation:none} }
-.vv-st-n b{-webkit-text-stroke:.022em #ffe9d2;paint-order:stroke fill}
-.vv-an-rows b,.vv-run-n b{-webkit-text-stroke:.02em currentColor}
 .vv-st-x{top:calc(var(--sat) + 46px);right:24px}
 .vv-st-stage{padding-top:calc(var(--sat) + 100px);padding-bottom:calc(var(--sab) + 70px)}
 
