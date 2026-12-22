@@ -5,7 +5,7 @@
 @font-face{font-family:"Pinyon Script";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/pinyon-script.woff2") format("woff2")}
 html.arte{
   --oro:#e6c486; --oro-ch:#f7e7c0; --oro-sc:#a9813f; --oro-filo:rgba(230,196,134,.34); --oro-velo:rgba(230,196,134,.14);
-  --script:"Pinyon Script","Snell Roundhand","Apple Chancery","URW Chancery L",cursive;
+  --script:"Cifre Fini","Pinyon Script","Snell Roundhand","Apple Chancery","URW Chancery L",cursive;
   --r-s:6px; --r-m:5px; --r-l:5px; --r-x:8px;
   --alba:#f3d9a4; --alba-2:#e2b873;
 }
@@ -91,7 +91,8 @@ html.arte .lb-prev,html.arte .lb-promo{position:relative}
 html.arte .lb-body p.lb-lead+p::first-letter{color:var(--oro-ch);padding:.16em .2em .1em;margin:.06em .14em 0 0;background:var(--ar-capo) center/contain no-repeat;text-shadow:0 0 18px rgba(230,196,134,.5)}
 html.arte .lb-me{border:1px solid transparent;border-image:var(--ar-cornice) 72 / 26px / 0 stretch;border-radius:0;padding:24px 24px}
 html.arte .lb-rom{font-style:italic;color:var(--oro)}
-html.arte .lb-meta,html.arte .lb-ch small,html.arte .lb-try>b{font-family:var(--script)}
+html.arte .lb-meta,html.arte .lb-try>b{font-family:var(--script)}
+html.arte .lb-ch small{font:italic 400 .86rem/1.3 var(--serif);color:var(--velo)}
 html.arte .lb-meta{font-size:1.4rem;line-height:1.1}
 .fg-box.ar-sotto{margin:-2px 0 18px}
 html.arte .h27-h .fg-box.ar-sotto{margin:0}
@@ -125,3 +126,6 @@ html.arte .h27-t.tav-t{justify-content:flex-end;background:#0b0d20}
 html.arte .h27-t.tav-t::before{inset:14px 14px auto 14px;height:54%;z-index:0;background:var(--img) center/cover;border-radius:2px;box-shadow:0 0 0 1px rgba(230,196,134,.5)}
 html.arte .h27-t.tav-t::after{display:none}
 html.arte .h27-t.tav-t>*:not(.crn){position:relative;z-index:1}
+.tav.alta{max-width:320px;margin-inline:auto}
+.tav.alta img{aspect-ratio:960/1373}
+html.arte .lb-rom{font-style:normal;font-weight:600;letter-spacing:.05em;color:var(--oro)}

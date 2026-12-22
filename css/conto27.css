@@ -109,3 +109,9 @@ html.ma-foglio-on{overflow:hidden}
 .lg-spunta input[type=checkbox]:checked{background:linear-gradient(180deg,#fff4e4,var(--alba-2))!important;border-color:transparent!important}
 .lg-spunta input[type=checkbox]:focus-visible{outline:2px solid var(--alba)!important;outline-offset:3px!important}}
 @layer top27{.av-pan .ct-row .btn{white-space:nowrap!important}}
+
+/* ---------- veste Ottocento: angoli piccoli come nel resto dell'app ---------- */
+html.arte .av-ant,html.arte .ct-trovato,html.arte .ct-chiave,html.arte .lg-breve div,html.arte .ct-qr svg{border-radius:5px}
+html.arte .av-ant img{border-radius:4px}
+@layer top27{html.arte .lg-spunta input[type=checkbox]{border-radius:4px!important}
+html.arte .lg-spunta input[type=checkbox]:checked,html.arte .av-ore .btn[aria-pressed="true"]{background:linear-gradient(180deg,var(--oro-ch,#f7e7c0),var(--oro,#e6c486))!important}}
