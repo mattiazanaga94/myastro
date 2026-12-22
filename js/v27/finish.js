@@ -96,13 +96,15 @@ let tm=0; if(view) new MutationObserver(()=>{ clearTimeout(tm); tm=setTimeout(()
 /* ---------- ingresso: una volta per sessione, un tocco e si entra ---------- */
 function intro(){ let S=null; try{ S=U.S(); }catch(e){} if(!S||!S.profile) return; if(sessionStorage.getItem("ma27.in")) return; if(/^#\/(live|sfide)\/./.test(location.hash)) return;
   const p=U.person(S.profile), m=U.moon(), h=new Date().getHours(), g=h<5?"Buonanotte":h<13?"Buongiorno":h<18?"Buon pomeriggio":"Buonasera";
+  const tt=x=>MA.lingua?MA.lingua.t(x):x;
   const el=document.createElement("div"); el.className="x-intro"; el.setAttribute("role","dialog"); el.setAttribute("aria-modal","true"); el.setAttribute("aria-label","Benvenuto in MyAstro");
   el.innerHTML=`<div class="x-intro-in"><svg class="x-intro-star" viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M24 2c1.6 12 8 18.4 22 22-14 3.6-20.4 10-22 22-1.6-12-8-18.4-22-22C16 20.4 22.4 14 24 2z"/></svg>
-    <h1>My<em>Astro</em></h1><p>${g}, <b>${U.esc(p.name)}</b>.<br>Stasera il cielo ha la ${U.esc(m.name.toLowerCase())}.</p><button type="button">Entra</button><small>Con la musica: meglio in cuffia</small></div>`;
+    <h1>My<em>Astro</em></h1><p>${tt(g+",")} <b>${U.esc(p.name)}</b>.<br>${tt("La Luna stasera")}: ${U.esc(tt(m.name).toLowerCase())}.</p><button type="button">${tt("Entra")}</button><small>${tt("Con la musica: meglio in cuffia")}</small></div>`;
   document.body.appendChild(el); const app=$(".app"); if(app) app.inert=true;
   function key(e){ if(e.key==="Enter"||e.key===" "||e.key==="Escape"){ e.preventDefault(); go(); } }
   function go(){ if(el.classList.contains("out")) return; el.classList.add("out"); sessionStorage.setItem("ma27.in","1"); if(app) app.inert=false; document.removeEventListener("keydown",key,true);
     try{ if(sessionStorage.getItem("myastro.music")!=="0"&&!MA.audio.on) MA.audio.start(); MA.audio.sfx&&MA.audio.sfx("magic"); V.drawSnd&&V.drawSnd(); }catch(e){}
+    try{ MA.voce&&MA.voce.welcome(); }catch(e){}
     if(navigator.vibrate) try{ navigator.vibrate(12); }catch(e){}
     setTimeout(()=>{ if(el.parentNode) el.parentNode.removeChild(el); },900); }
   el.addEventListener("click",go); document.addEventListener("keydown",key,true); setTimeout(()=>{ const b=$("button",el); if(b) b.focus({preventScroll:true}); },50); }

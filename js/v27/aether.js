@@ -31,7 +31,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform vec2 uR;uniform float uT,uM,uN,uS,uK;uniform vec3 uA,uB,uA2,uB2;
+uniform vec2 uR,uC;uniform float uT,uM,uN,uS,uK,uV,uP;uniform vec3 uA,uB,uA2,uB2;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
@@ -58,17 +58,19 @@ void main(){
   col+=mix(A,vec3(1.,.92,.82),.35)*f*.34;
   col*=1.-.42*dot(uv,uv);
   col*=1.-uS*.62;
+  col+=(B*pow(c2,3.)*.22+mix(A,vec3(1.,.92,.82),.5)*f*.2)*uV;
+  vec2 pc=uv-uC;col+=vec3(1.,.88,.74)*exp(-dot(pc,pc)*5.)*.3*uP;
   col+=(h(gl_FragCoord.xy+fract(uT))-.5)*.012;
   gl_FragColor=vec4(max(col,0.),1.);
 }`;
 let gl=null, U={}, raf=0, last=0, t0=performance.now();
-const S={A:[.3,.25,.7],B:[.7,.4,.5],A2:[.3,.25,.7],B2:[.7,.4,.5],M:1,N:1,K:1,scroll:0};
+const S={A:[.3,.25,.7],B:[.7,.4,.5],A2:[.3,.25,.7],B2:[.7,.4,.5],M:1,N:1,K:1,scroll:0,vel:0,pulse:0,cx:0,cy:0,lastY:0};
 function init(){ try{ gl=cv.getContext("webgl",{antialias:false,alpha:false,depth:false,stencil:false,powerPreference:"low-power",preserveDrawingBuffer:false}); }catch(e){ gl=null; }
   if(!gl){ wrap.classList.add("no-gl"); return false; }
   const sh=(t,s)=>{ const o=gl.createShader(t); gl.shaderSource(o,s); gl.compileShader(o); if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
   try{ const p=gl.createProgram(); gl.attachShader(p,sh(gl.VERTEX_SHADER,VS)); gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(p); if(!gl.getProgramParameter(p,gl.LINK_STATUS)) throw new Error("link"); gl.useProgram(p);
     const b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW); const l=gl.getAttribLocation(p,"p"); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
-    ["uR","uT","uM","uN","uS","uK","uA","uB","uA2","uB2"].forEach(k=>U[k]=gl.getUniformLocation(p,k)); }
+    ["uR","uC","uT","uM","uN","uS","uK","uV","uP","uA","uB","uA2","uB2"].forEach(k=>U[k]=gl.getUniformLocation(p,k)); }
   catch(e){ console.warn("Etere: sfondo statico",e); gl=null; wrap.classList.add("no-gl"); return false; }
   cv.addEventListener("webglcontextlost",e=>{ e.preventDefault(); cancelAnimationFrame(raf); raf=0; });
   cv.addEventListener("webglcontextrestored",()=>{ U={}; if(init()){ size(true); kick(); } });
@@ -80,10 +82,12 @@ function size(force){ if(!gl) return; const w=innerWidth, h=innerHeight; if(!for
 function draw(now){ if(!gl) return; const t=(now-t0)/1000;
   if(S.K<1) S.K=Math.min(1,S.K+.035);
   const e=S.K*S.K*(3-2*S.K);
-  gl.uniform2f(U.uR,cv.width,cv.height); gl.uniform1f(U.uT,t); gl.uniform1f(U.uM,S.M); gl.uniform1f(U.uN,S.N); gl.uniform1f(U.uK,e); gl.uniform1f(U.uS,S.scroll);
+  gl.uniform2f(U.uR,cv.width,cv.height); gl.uniform1f(U.uT,t); gl.uniform1f(U.uM,S.M); gl.uniform1f(U.uN,S.N); gl.uniform1f(U.uK,e); gl.uniform1f(U.uS,S.scroll); gl.uniform1f(U.uV,S.vel); gl.uniform1f(U.uP,S.pulse); gl.uniform2f(U.uC,S.cx,S.cy);
   gl.uniform3fv(U.uA,S.A); gl.uniform3fv(U.uB,S.B); gl.uniform3fv(U.uA2,S.A2); gl.uniform3fv(U.uB2,S.B2);
   gl.drawArrays(gl.TRIANGLES,0,3); }
-function loop(now){ raf=requestAnimationFrame(loop); if(now-last<33) return; last=now; const y=Math.min(1,Math.max(0,scrollY/(innerHeight*1.2))); S.scroll+=(y-S.scroll)*.2; draw(now); }
+function loop(now){ raf=requestAnimationFrame(loop); if(now-last<33) return; last=now; const y=Math.min(1,Math.max(0,scrollY/(innerHeight*1.2))); S.scroll+=(y-S.scroll)*.2;
+  /* lo scorrimento veloce accende il cielo; ogni tocco lascia un bagliore che si spegne */
+  const dy=Math.abs(scrollY-S.lastY); S.lastY=scrollY; S.vel+=(Math.min(1,dy/90)-S.vel)*.18; if(S.pulse>.002) S.pulse*=.9; else S.pulse=0; draw(now); }
 function kick(){ if(!gl) return; if(REDUCE){ S.K=1; draw(performance.now()); return; } if(!raf) raf=requestAnimationFrame(loop); }
 function stop(){ cancelAnimationFrame(raf); raf=0; }
 document.addEventListener("visibilitychange",()=>{ document.hidden?stop():kick(); });
@@ -96,6 +100,8 @@ MA.aether={
   go(W){ const A=oklch(.62,.2,W.hue), B=oklch(.7,.16,(W.hue+70)%360);
     if(gl){ const e=S.K*S.K*(3-2*S.K); S.A=S.A.map((v,i)=>v+(S.A2[i]-v)*e); S.B=S.B.map((v,i)=>v+(S.B2[i]-v)*e); S.M=e>.5?S.N:S.M; }
     S.A2=A; S.B2=B; S.N=W.mode; S.K=REDUCE?1:0; wrap.style.setProperty("--hue",W.hue); kick(); },
+  /* un bagliore nel punto toccato (coordinate dello schermo) */
+  pulse(x,y,k){ if(!gl||REDUCE) return; const mn=Math.min(innerWidth,innerHeight); S.cx=(x-innerWidth/2)/mn; S.cy=(innerHeight/2-y)/mn-.16+S.scroll*.22; S.pulse=Math.min(1,k||1); },
   pause:stop, resume:kick };
 if(init()){ size(true); kick(); }
 })();
