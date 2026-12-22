@@ -4,7 +4,7 @@
 (function(){
 "use strict";
 const MA=window.MA, U=MA.ui, V=MA.v27, $=U.$;
-if(V.REDUCE||!("IntersectionObserver" in window)){ V.luce={arm(){}} ; return; }
+if(V.REDUCE||localStorage.getItem("ma27.motion")==="0"||!("IntersectionObserver" in window)){ V.luce={arm(){}} ; return; }
 document.documentElement.classList.add("lx-on");
 const view=$("#view");
 
