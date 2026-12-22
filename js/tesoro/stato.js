@@ -319,7 +319,9 @@
     return out;
   };
   /* notifica del giorno */
-  (MA.AVVISO_RIGHE = MA.AVVISO_RIGHE || []).push(function () { try { const n = S.inbox.length + (T.daily().ready ? 1 : 0); return n > 1 ? n + " bauli ti aspettano" : n === 1 ? "Il tuo scrigno di oggi ti aspetta" : ""; } catch (e) { return ""; } });
+  /* i testi sono preparati per i giorni futuri: la frase vale per ogni giorno, perché lo scrigno c'è sempre */
+  (MA.AVVISO_RIGHE = MA.AVVISO_RIGHE || []).push(function () { return "Il tuo scrigno di oggi ti aspetta."; });
   /* se un altro telefono o il ripristino cambiano i dati, si ricarica */
   addEventListener("storage", (e) => { if (e.key === KEY) T.reload(); });
+  addEventListener("ma:dati", () => { if (T.playing && T.playing()) return; T.reload(); if (T.redraw) T.redraw(); });
 })();
