@@ -44,7 +44,7 @@ U.P.home=()=>{ const p=U.me(); if(!p) return ""; try{ legacyHome(); }catch(e){} 
    S.partner?`<a class="h27-t" href="#/sfide" style="--img:url('${img("sfide")}')"><span class="k">Con ${esc(S.partner.name||"il partner")}</span><h3>La sfida di coppia di oggi</h3><p>Nasce dalla Luna di stasera. Due minuti, in due.</p></a>`
             :`<a class="h27-t" href="#/coppia" style="--img:url('${img("coppia")}')"><span class="k">In due</span><h3>Aggiungi il partner</h3><p>Sinastria, test d'intesa e giochi pensati per la coppia.</p></a>`,
    `<a class="h27-t" href="#/live" style="--img:url('${img("live")}')"><span class="k">Da telefoni diversi</span><h3>Gioca a distanza</h3><p>Crea una stanza, invita con un link: fino a 6 in diretta.</p></a>`,
-   `<a class="h27-t" href="#/notte" style="--img:url('${img("notte")}')"><span class="k">Prima di dormire</span><h3>Una costellazione per la buonanotte</h3><p>Storia, musica e voce, a luci basse.</p></a>`
+   `<a class="h27-t" href="#/notte" style="--img:url('${img("notte")}')"><span class="k">Prima di dormire</span><h3>Una costellazione per la buonanotte</h3><p>Storia e musica, a luci basse.</p></a>`
   ].join("");
   const TARGET=["oroscopo","live","coppia","test","tarocchi","sapere","tradizioni"];
   const worlds=U.NAV.map(([g,it],i)=>{ const w=V.WORLDS[Math.min(i,6)]; return `<a class="h27-w" href="#/${TARGET[i]||it[0][0]}" data-world="${i}" style="--hue:${w.hue};--img:url('${img(w.img)}')"><span>${it.length} ${it.length===1?"sezione":"sezioni"}</span><h3>${esc(V.clean(g))}</h3><p>${esc(w.say)}</p></a>`; }).join("");

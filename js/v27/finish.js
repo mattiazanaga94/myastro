@@ -104,7 +104,6 @@ function intro(){ let S=null; try{ S=U.S(); }catch(e){} if(!S||!S.profile) retur
   function key(e){ if(e.key==="Enter"||e.key===" "||e.key==="Escape"){ e.preventDefault(); go(); } }
   function go(){ if(el.classList.contains("out")) return; el.classList.add("out"); sessionStorage.setItem("ma27.in","1"); if(app) app.inert=false; document.removeEventListener("keydown",key,true);
     try{ if(sessionStorage.getItem("myastro.music")!=="0"&&!MA.audio.on) MA.audio.start(); MA.audio.sfx&&MA.audio.sfx("magic"); V.drawSnd&&V.drawSnd(); }catch(e){}
-    try{ MA.voce&&MA.voce.welcome(); }catch(e){}
     if(navigator.vibrate) try{ navigator.vibrate(12); }catch(e){}
     setTimeout(()=>{ if(el.parentNode) el.parentNode.removeChild(el); },900); }
   el.addEventListener("click",go); document.addEventListener("keydown",key,true); setTimeout(()=>{ const b=$("button",el); if(b) b.focus({preventScroll:true}); },50); }

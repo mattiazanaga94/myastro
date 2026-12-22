@@ -90,7 +90,7 @@ const D={
 "Nasce dalla Luna di stasera. Due minuti, in due.":["Born from tonight's Moon. Two minutes, for two.","Entsteht aus dem Mond von heute Abend. Zwei Minuten, zu zweit."],"In due":["For two","Zu zweit"],"Aggiungi il partner":["Add your partner","Partner hinzufügen"],
 "Sinastria, test d'intesa e giochi pensati per la coppia.":["Synastry, harmony tests and games made for couples.","Synastrie, Harmonietests und Spiele für Paare."],"Da telefoni diversi":["From different phones","Von verschiedenen Handys"],
 "Crea una stanza, invita con un link: fino a 6 in diretta.":["Create a room, invite with a link: up to 6, live.","Erstelle einen Raum, lade per Link ein: bis zu 6, live."],"Prima di dormire":["Before sleep","Vor dem Schlafen"],
-"Una costellazione per la buonanotte":["A constellation for good night","Ein Sternbild zur guten Nacht"],"Storia, musica e voce, a luci basse.":["Story, music and voice, lights low.","Geschichte, Musik und Stimme, bei gedämpftem Licht."],
+"Una costellazione per la buonanotte":["A constellation for good night","Ein Sternbild zur guten Nacht"],"Storia e musica, a luci basse.":["Story and music, lights low.","Geschichte und Musik, bei gedämpftem Licht."],
 "Con chi viaggi":["Who you travel with","Mit wem du reist"],"Da solo":["On my own","Allein","Per conto mio"],"In coppia":["As a couple","Als Paar"],"In gruppo":["In a group","In der Gruppe"],
 "La Luna stasera":["The Moon tonight","Der Mond heute Abend"],
 /* --- benvenuto --- */
