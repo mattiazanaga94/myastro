@@ -17,15 +17,15 @@ create table if not exists privato.limiti (chi bytea not null, giorno date not n
 
 create or replace function privato.passa(p_tipo text, p_max int) returns boolean
 language plpgsql security definer set search_path = '' as $$
-declare h json; ip text; chi bytea; v int;
+declare h json; ip text; v_chi bytea; v int;
 begin
   begin h := nullif(current_setting('request.headers', true), '')::json; exception when others then h := null; end;
   if h is null then return true; end if;
   ip := coalesce(nullif(h->>'cf-connecting-ip',''), nullif(h->>'x-real-ip',''), nullif(trim(split_part(coalesce(h->>'x-forwarded-for',''), ',', 1)),''));
   if ip is null then return true; end if;
-  chi := sha256(convert_to(ip || (select valore from privato.segreti where nome = 'sale'), 'utf8'));
-  insert into privato.limiti as l (chi, giorno, tipo, n) values (chi, current_date, p_tipo, 1)
-    on conflict (chi, giorno, tipo) do update set n = l.n + 1 returning n into v;
+  v_chi := sha256(convert_to(ip || (select valore from privato.segreti where nome = 'sale'), 'utf8'));
+  insert into privato.limiti as l (chi, giorno, tipo, n) values (v_chi, current_date, p_tipo, 1)
+    on conflict on constraint limiti_pkey do update set n = l.n + 1 returning l.n into v;
   return v <= p_max;
 end $$;
 
