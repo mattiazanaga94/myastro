@@ -152,6 +152,7 @@ function dice(g){ const r=g.roll||{n:0,v:[1,1],c:0}; const pip=v=>`<div class="m
 function deep(g){ return `<div class="mp-stage"><div class="mp-top"><span class="eyebrow">Domande profonde</span><span class="mp-n">${(g.q%MA.deepQ.length)+1} / ${MA.deepQ.length}</span></div><div class="mp-q big" data-a="dq-${g.q}">${esc(MA.deepQ[g.q%MA.deepQ.length])}</div><p class="muted">Rispondete a voce o in chat. Le reazioni arrivano a tutti.</p><div class="mp-cta"><button class="btn gold" id="mp-nq" data-tk="nq">Nuova domanda</button></div></div>`; }
 function chat(){ const st=L.st; return `<div class="mp-chat"><div class="mp-fx">${["♥","✦","☾","Ahah","Wow","Sì!"].map(x=>`<button data-fx="${x}">${x}</button>`).join("")}</div>
   <div class="mp-msgs" id="lv-chat">${st.chat.slice(-30).map(m=>`<p><b style="color:${L.color(m.id)}">${esc(m.n)}</b> ${esc(m.txt)}</p>`).join("")||"<p class='muted'>Messaggi e reazioni compaiono qui.</p>"}</div>
+  <div class="ch-frasi">${["Ci siete?","Tocca a te","Ancora una","Che ridere","Lo sapevo","Mi manchi"].map(x=>`<button type="button" data-say="${x}">${x}</button>`).join("")}</div>
   <div class="mp-send"><input id="lv-txt" placeholder="Scrivi un messaggio"><button class="btn" id="lv-send">Invia</button></div></div>`; }
 function room(){ const g=L.st.game; let body="";
   if(!g) body=picker(); else if(["tarocchi"].includes(g.type)) body=tarot(g); else if(g.type==="ruota") body=wheel(g); else if(g.type==="dadi") body=dice(g); else if(g.type==="domande") body=deep(g); else body=qgame(g);
@@ -190,6 +191,7 @@ function bindRoom(){ const v=$("#mp"); if(!v) return;
   on("lv-inv",invite);
   v.querySelectorAll("[data-fx]").forEach(b=>b.onclick=()=>L.send({t:"fx",id:L.me.id,s:b.dataset.fx}));
   const send=()=>{ const t=$("#lv-txt").value.trim(); if(t){ L.send({t:"chat",id:L.me.id,n:L.me.name,txt:t}); $("#lv-txt").value=""; } };
+  document.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>L.send({t:"chat",id:L.me.id,n:L.me.name,txt:b.dataset.say}));
   on("lv-send",send); const tx=$("#lv-txt"); if(tx) tx.onkeydown=e=>{ if(e.key==="Enter") send(); };
   const ch=$("#lv-chat"); if(ch) ch.scrollTop=ch.scrollHeight; }
 async function invite(){ const url=location.href.split("#")[0]+"#/live/"+L.code; const t="Gioca con me su MyAstro: stanza "+L.code; try{ if(navigator.share) await navigator.share({title:"MyAstro",text:t,url}); else { await navigator.clipboard.writeText(t+" "+url); U.toast("Link copiato: incollalo in chat"); } }catch(e){} }

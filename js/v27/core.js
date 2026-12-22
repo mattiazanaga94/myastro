@@ -32,7 +32,9 @@ function scrub(el){ if(!el) return; if(el.nodeType===3){ fix(el); return; } if(e
 MA.scrub=scrub; MA.v27.clean=clean;
 /* anche nei disegni (carta personale, stemma di coppia) i segni restano simboli, non emoji */
 ["fillText","strokeText"].forEach(k=>{ const f=CanvasRenderingContext2D.prototype[k]; CanvasRenderingContext2D.prototype[k]=function(t,...r){ return f.call(this,typeof t==="string"?clean(t):t,...r); }; });
-new MutationObserver(ms=>ms.forEach(m=>{ if(m.type==="characterData") fix(m.target); else m.addedNodes.forEach(scrub); })).observe(document.body,{childList:true,subtree:true,characterData:true});
+/* un riquadro svuotato dalle emoji torna visibile appena riceve un contenuto vero */
+const wake=e=>{ if(e&&e.classList&&e.classList.contains("ma-empty")&&(e.textContent.trim()||e.querySelector("img,svg,canvas"))) e.classList.remove("ma-empty"); };
+new MutationObserver(ms=>ms.forEach(m=>{ if(m.type==="characterData"){ fix(m.target); wake(m.target.parentElement); } else { m.addedNodes.forEach(scrub); if(m.addedNodes.length) wake(m.target); } })).observe(document.body,{childList:true,subtree:true,characterData:true});
 
 /* ---------- i sette mondi: colore, atmosfera, foto ---------- */
 const WORLDS=[
