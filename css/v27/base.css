@@ -99,6 +99,67 @@ html.lx-on .x-uni.on .x-item:nth-child(n+7){animation-delay:240ms}
 @supports (animation-timeline:scroll()){
 html.lx-on .x-ae-stars{scale:1.08;animation:lx-stars linear both;animation-timeline:scroll(root)}
 }
+/* ================= Il libro ================= */
+:root{--lb-fs:1}
+.lb-start{margin-top:18px}
+.lb-prog{height:3px;border-radius:3px;background:var(--filo-2,var(--filo));margin-top:22px;max-width:420px;overflow:hidden}
+.lb-prog i{display:block;height:100%;width:calc(var(--v) * 100%);background:linear-gradient(90deg,var(--alba-2),var(--alba));border-radius:3px}
+.lb-prog-t{font-size:.84rem;color:var(--velo);margin:8px 0 0}
+.lb-part{margin:0 0 36px}
+.lb-part>header{display:flex;gap:16px;align-items:baseline;padding:20px 0 10px;border-top:1px solid var(--filo)}
+.lb-rom{font-family:var(--serif);font-size:1.5rem;color:var(--alba);min-width:2.4ch;font-style:italic}
+.lb-part h3{font-family:var(--serif);font-size:1.5rem;font-weight:500;margin:0;color:var(--perla);line-height:1.15}
+.lb-part>header p{margin:4px 0 0;color:var(--velo);font-size:.92rem}
+.lb-list{display:flex;flex-direction:column}
+.lb-ch{display:grid;grid-template-columns:2.4ch 1fr auto;gap:16px;align-items:center;padding:14px 2px;border-bottom:1px solid var(--filo);color:inherit;text-decoration:none;min-height:60px;transition:background .25s}
+.lb-ch:active{background:oklch(1 0 0/.05)}
+.lb-n{font-family:var(--serif);color:var(--ombra);font-size:1.1rem;text-align:right;font-style:italic}
+.lb-ct b{display:block;font-weight:500;color:var(--perla);font-size:1.02rem;line-height:1.3}
+.lb-ct small{display:block;color:var(--velo);font-size:.86rem;line-height:1.4;margin-top:3px}
+.lb-m{font-size:.8rem;color:var(--velo);white-space:nowrap}
+.lb-ch.done .lb-m{color:var(--alba)}
+.lb-ch.done .lb-ct b{color:var(--velo)}
+.lb-more{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:16px 0 0}
+.lb-more>span{font-size:.84rem;color:var(--velo);width:100%}
+.lb-meta{font-size:.86rem;color:var(--alba);margin-top:16px}
+.lb-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;width:min(100% - 40px,34em);margin:18px auto 6px}
+.lb-fs{margin-left:auto;display:flex;gap:6px;align-items:center}
+.lb-fs .btn{min-width:44px;justify-content:center}
+.lb-fs .btn:first-child{font-size:.78rem}
+.lb-fs .btn:last-child{font-size:1.12rem}
+.lb-body{width:min(100% - 44px,34em);margin:0 auto;padding:14px 0 6px;font-size:calc(1.08rem * var(--lb-fs));line-height:1.78}
+.lb-body p{margin:0 0 1.15em;color:oklch(.91 .014 290);text-wrap:pretty}
+.lb-body p.lb-lead{font-family:var(--serif);font-size:1.34em;line-height:1.42;color:var(--perla);font-style:italic;margin-bottom:1em}
+.lb-body p.lb-lead+p::first-letter{font-family:var(--serif);float:left;font-size:3.6em;line-height:.8;padding:.08em .1em 0 0;color:var(--alba);font-style:normal}
+.lb-body h2{font-family:var(--serif);font-weight:500;font-size:1.5em;line-height:1.2;margin:1.9em 0 .6em;color:var(--perla);text-wrap:balance}
+.lb-body h2::before{content:"";display:block;width:36px;height:2px;border-radius:2px;margin-bottom:16px;background:linear-gradient(90deg,var(--alba),transparent)}
+.lb-try,.lb-src{width:min(100% - 44px,34em);margin:26px auto 0}
+.lb-try{padding:22px;border:1px solid var(--filo);border-radius:var(--r-l);background:oklch(1 0 0/.035)}
+.lb-try .row{margin-top:12px;gap:10px;flex-wrap:wrap}
+.lb-src{border-top:1px solid var(--filo);padding-top:6px}
+.lb-src summary{cursor:pointer;padding:12px 0;color:var(--velo);font-size:.92rem;min-height:44px}
+.lb-src ul{margin:0 0 8px;padding-left:1.1em;color:var(--velo);font-size:.88rem;line-height:1.55}
+.lb-src li{margin-bottom:6px}
+.lb-nav{width:min(100% - 44px,34em);margin:34px auto 10px;display:flex;flex-direction:column;gap:14px}
+.lb-next,.lb-promo{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:210px;padding:24px;border-radius:var(--r-l);overflow:hidden;color:var(--perla);text-decoration:none;border:1px solid var(--filo);isolation:isolate;background:var(--notte);transition:scale .3s var(--out)}
+.lb-next::before,.lb-promo::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--img) center/cover no-repeat;transition:scale 1.2s var(--out)}
+.lb-next::after,.lb-promo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,6,15,.25),rgba(5,6,15,.72) 55%,rgba(5,6,15,.94))}
+.lb-next:active,.lb-promo:active{scale:.98}
+.lb-next:hover::before,.lb-promo:hover::before{scale:1.06}
+.lb-next>span,.lb-promo>span{font-size:.84rem;color:var(--alba)}
+.lb-next b,.lb-promo b{font-family:var(--serif);font-weight:500;font-size:1.7rem;line-height:1.12;text-wrap:balance}
+.lb-next small,.lb-promo small{font-size:.93rem;color:var(--velo);line-height:1.45}
+.lb-promo em{font-style:normal;font-size:.9rem;font-weight:600;color:var(--abisso);background:linear-gradient(180deg,var(--alba),var(--alba-2));align-self:flex-start;padding:9px 16px;border-radius:999px;margin-top:10px}
+.lb-prev{color:var(--velo);font-size:.9rem;text-decoration:none;padding:12px 0;min-height:44px}
+.lb-promo-w{margin-top:28px}
+@media (min-width:900px){.lb-body{font-size:calc(1.14rem * var(--lb-fs))}.lb-next b,.lb-promo b{font-size:2rem}}
+/* ================= La voce: sottotitolo ================= */
+.vx-cap{position:fixed;left:0;right:0;bottom:calc(var(--sab) + var(--bar) + 40px);z-index:900;display:flex;justify-content:center;padding:0 18px;pointer-events:none;opacity:0;translate:0 12px;transition:opacity .7s var(--out),translate .7s var(--out)}
+.vx-cap.on{opacity:1;translate:0 0}
+.vx-cap p{pointer-events:auto;max-width:28em;margin:0;text-align:center;font-family:var(--serif);font-style:italic;font-size:1.16rem;line-height:1.38;color:var(--perla);text-wrap:balance;padding:16px 22px;border-radius:26px;background:rgba(5,6,15,.78);border:1px solid var(--filo);box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 60px rgba(255,205,150,.08)}
+.lb-me{margin:1.5em 0 1.7em;padding:18px 20px;border-radius:var(--r-m);border:1px solid var(--acc-line,var(--filo));background:linear-gradient(135deg,oklch(.9 .07 70/.09),oklch(1 0 0/.02))}
+.lb-me span{display:block;font-size:.84rem;color:var(--alba);margin-bottom:6px}
+.lb-me p{margin:0;font-size:.98em;line-height:1.6;color:var(--perla)}
 @layer top27{[hidden]{display:none!important}}
 
 /* ---------- 3. Etere: lo sfondo ---------- */
