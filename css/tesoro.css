@@ -396,10 +396,11 @@ html.tz-open .x-top,html.tz-open .x-dock{visibility:hidden}
 @media (min-width:760px){.tz-it{flex-direction:row;gap:30px;align-items:flex-start}.tz-it-card{flex:none;position:sticky;top:0}.tz-tilt{width:290px}.tz-it-txt{flex:1;min-width:0}}
 .tz-odds{width:100%;border-collapse:collapse;margin:14px 0 4px;font-variant-numeric:tabular-nums}
 .tz-odds caption{text-align:left;padding-bottom:6px;color:var(--alba);font:600 .9rem/1.2 var(--sans)}
-.tz-odds th,.tz-odds td{padding:10px 6px;border-bottom:1px solid var(--filo);text-align:right;font-weight:400;color:var(--perla)}
+.tz-odds th,.tz-odds td{padding:10px 6px;border:0;border-bottom:1px solid var(--filo);background:none;text-align:right;font-weight:400;color:var(--perla)}
 .tz-odds thead th{color:var(--ombra);font-size:.8rem}
 .tz-odds th:first-child{text-align:left}
-.tz-odds tbody th{display:flex;align-items:center;gap:8px;color:var(--rc);font-weight:600}
+.tz-odds tbody th{color:var(--rc);font-weight:600;white-space:nowrap}
+.tz-odds tbody th>*:first-child{display:inline-block;vertical-align:middle;margin-right:8px}
 .tz-odds-say{color:var(--velo)}
 .tz-odds-notes{margin:14px 0 0;padding-left:1.1em;color:var(--velo);font-size:.92rem;line-height:1.5}
 .tz-odds-notes li{margin:0 0 6px}
@@ -435,3 +436,14 @@ html.tz-has-top .x-title{right:calc(152px + var(--sar))}
 }
 @media (prefers-reduced-motion:reduce){.tz-mini *,.tz-sheet-box,.tz-sheet-bg{animation:none!important;transition:none!important}}
 #view .tz-mis li a{text-decoration:none}
+
+/* ---------- 9. Veste Ottocento (attiva solo con html.arte) ---------- */
+html.arte .tz-hero{text-align:center}
+html.arte .tz-hero h1,html.arte .tz-hero>p{margin-inline:auto}
+html.arte .tz-hero .tz-prog{margin-inline:auto}
+html.arte .tz-sec>h2{text-align:center}
+html.arte .tz-sec>.tz-sub{text-align:center;margin-inline:auto}
+html.arte .tz-sec>.fg-box.ar-sotto{margin:-6px 0 6px}
+html.arte .tz-today,html.arte .tz-ev,html.arte .tz-case{position:relative}
+html.arte .tz-today,html.arte .tz-ev{padding:clamp(22px,6vw,34px)}
+html.arte .tz-case{padding:clamp(26px,7vw,40px)}

@@ -32,7 +32,7 @@
     opt = opt || {}; if (openSheet) openSheet.close(true);
     const last = document.activeElement, el = document.createElement("div");
     el.className = "tz-sheet " + (opt.cls || ""); el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", opt.label || "Dettagli");
-    el.innerHTML = '<div class="tz-sheet-bg" data-x></div><div class="tz-sheet-box" tabindex="-1"><button type="button" class="tz-sheet-x" data-x aria-label="Chiudi">' + IC.x + '</button><div class="tz-sheet-body">' + html + "</div></div>";
+    el.innerHTML = '<div class="tz-sheet-bg" data-x></div><div class="tz-sheet-box" tabindex="-1"><button type="button" class="tz-sheet-x" data-x aria-label="Chiudi">' + IC.x + '</button><div class="tz-sheet-body">' + html + "</div></div>"; veste(el);
     document.body.appendChild(el); try { if (MA.lingua && MA.lingua.walk) MA.lingua.walk(el); } catch (e) {} root.classList.add("x-lock"); void el.offsetWidth; el.classList.add("on");
     const box = el.querySelector(".tz-sheet-box"); setTimeout(() => { try { box.focus({ preventScroll: true }); } catch (e) {} }, 40);
     function key(e) {
@@ -270,7 +270,7 @@
       backdrop(x, W, H, rar.glow, it.no * 97 + 13);
       x.textAlign = "center"; x.fillStyle = "#ffd9ae"; x.font = "500 38px " + SANS; x.fillText(tr("Ho trovato"), W / 2, 190);
       drawCard(x, it, img, (W - 620) / 2, 260, 620);
-      x.fillStyle = "#c2bed6"; x.font = "italic 400 44px " + SERIF; let y = 1260; wrap(x, it.d, W - 220).slice(0, 5).forEach((l, i, a) => { x.fillText(i === 4 && a.length === 5 ? l.replace(/[,;:.]?\s*\S*$/, "…") : l, W / 2, y); y += 60; });
+      x.fillStyle = "#c2bed6"; x.font = "500 42px " + SERIF; let y = 1260; wrap(x, it.d, W - 220).slice(0, 5).forEach((l, i, a) => { x.fillText(i === 4 && a.length === 5 ? l.replace(/[,;:.]?\s*\S*$/, "…") : l, W / 2, y); y += 60; });
       const aff = T.affinity(it); if (aff === 2 && me) { x.fillStyle = "#ffd9ae"; x.font = "500 34px " + SANS; x.fillText(tr("Mi appartiene per nascita"), W / 2, y + 30); }
       footer(x, W, H); return toFile(c, "myastro-" + it.id + ".jpg");
     });
@@ -339,7 +339,18 @@
 
   /* ---------- dopo ogni pagina ---------- */
   let tick = 0;
+  /* veste Ottocento: testata, fregi e cornici incise, solo se la veste è attiva */
+  function veste(root) {
+    const F = MA.fregi; if (!F || !root || !document.documentElement.classList.contains("arte")) return;
+    const fg = (html, cls) => { const d = document.createElement("div"); d.className = "fg-box " + cls; d.setAttribute("aria-hidden", "true"); d.innerHTML = html; requestAnimationFrame(() => requestAnimationFrame(() => d.querySelectorAll("svg.fregio").forEach((v) => v.classList.add("fg-go")))); return d; };
+    try {
+      root.querySelectorAll(".tz-hero").forEach((h) => { if (h.dataset.fg) return; h.dataset.fg = 1; const e = h.querySelector(".eyebrow") || h.querySelector("h1"); if (e) e.insertAdjacentElement("beforebegin", fg(F.testata({ w: 230 }), "ar-testa")); });
+      root.querySelectorAll(".tz-sec>h2").forEach((h) => { if (h.dataset.fg) return; h.dataset.fg = 1; h.insertAdjacentElement("afterend", fg(F.fregio({ w: 200 }), "ar-sotto")); });
+      root.querySelectorAll(".tz-today,.tz-ev,.tz-case").forEach((c) => { if (c.dataset.crn) return; c.dataset.crn = 1; const i = document.createElement("i"); i.className = "crn"; i.setAttribute("aria-hidden", "true"); c.appendChild(i); });
+    } catch (e) {}
+  }
   function after(pg) {
+    veste($("#view .page"));
     clearInterval(tick);
     if (pg === "tesoro") { tick = setInterval(() => { const e = document.getElementById("tz-left"); if (!e) return clearInterval(tick); const d = T.daily(); if (d.ready) { clearInterval(tick); redraw(); topDot(); } else e.textContent = left(d.msLeft); }, 30000); if (MA.onLeave) MA.onLeave(() => clearInterval(tick)); }
   }
