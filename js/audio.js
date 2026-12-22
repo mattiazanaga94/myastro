@@ -16,10 +16,12 @@ const SCALES = { // modi musicali per atmosfere diverse
   gioco:{root:146.8,scale:[0,2,4,7,9,12],chords:[[0,4,7],[5,9,12],[7,11,14],[0,4,9]],tempo:1800,bright:2600}
 };
 const hz=(root,semi)=>root*Math.pow(2,semi/12);
-function impulse(sec=4){ const r=C.sampleRate,l=r*sec,b=C.createBuffer(2,l,r); for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<l;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/l,2.5);} return b; }
+/* il riverbero si prepara a piccoli passi dopo il primo tocco: calcolarlo tutto insieme bloccava lo schermo per un attimo */
+function impulse(sec,done){ const r=C.sampleRate,l=Math.round(r*sec),b=C.createBuffer(2,l,r),d0=b.getChannelData(0),d1=b.getChannelData(1); let i=0;
+  (function step(){ const e=Math.min(l,i+4000); for(;i<e;i++){ const k=1-i/l, a=k*k*Math.sqrt(k); d0[i]=(Math.random()*2-1)*a; d1[i]=(Math.random()*2-1)*a; } if(i<l) setTimeout(step,30); else done(b); })(); }
 function init(){ if(C) return; C=Au.ctx=new (window.AudioContext||window.webkitAudioContext)();
   master=C.createGain(); master.gain.value=0; master.connect(C.destination);
-  verb=C.createConvolver(); verb.buffer=impulse(MOB?2.8:5); const vg=C.createGain(); vg.gain.value=.55; verb.connect(vg).connect(master);
+  verb=C.createConvolver(); impulse(MOB?2.8:5,b=>{ try{ verb.buffer=b; }catch(e){} }); const vg=C.createGain(); vg.gain.value=.55; verb.connect(vg).connect(master);
   dry=C.createGain(); dry.gain.value=.45; dry.connect(master); }
 function out(node){ node.connect(dry); node.connect(verb); }
 function pad(freqs,dur,bright){ const t=C.currentTime, g=C.createGain(), f=C.createBiquadFilter(); f.type="lowpass"; f.frequency.value=bright*.5; f.Q.value=.7;
@@ -39,7 +41,9 @@ function schedule(){ stopLoops(); const m=SCALES[Au.mood]||SCALES.cosmo; drone(m
   timers.push(setTimeout(mel,800));
   timers.push(setInterval(()=>{ if(Math.random()<.5) shimmer(); },7000)); }
 function stopLoops(){ timers.forEach(t=>{clearInterval(t);clearTimeout(t);}); timers=[]; pads.forEach(p=>p.stop()); pads=[]; }
-Au.start=()=>{ init(); C.resume(); Au.on=true; tok++; master.gain.cancelScheduledValues(C.currentTime); master.gain.setTargetAtTime(Au.vol,C.currentTime,.25); schedule(); try{ const m=SCALES[Au.mood]||SCALES.cosmo; bell(hz(m.root*2,m.scale[0]+12),.11); setTimeout(()=>bell(hz(m.root*2,m.scale[2%m.scale.length]+12),.08),260); }catch(e){} sessionStorage.removeItem("myastro.music"); };
+Au.start=()=>{ init(); C.resume(); Au.on=true; tok++; master.gain.cancelScheduledValues(C.currentTime); master.gain.setTargetAtTime(Au.vol,C.currentTime,.25); const k0=tok;
+  /* le note partono un attimo dopo il tocco: il gesto (spesso l'inizio di uno scorrimento) resta libero */
+  setTimeout(()=>{ if(k0!==tok||!Au.on) return; schedule(); try{ const m=SCALES[Au.mood]||SCALES.cosmo; bell(hz(m.root*2,m.scale[0]+12),.11); setTimeout(()=>bell(hz(m.root*2,m.scale[2%m.scale.length]+12),.08),260); }catch(e){} },90); sessionStorage.removeItem("myastro.music"); };
 let tok=0;
 Au.stop=()=>{ if(!C) return; Au.on=false; const k=++tok; master.gain.setTargetAtTime(0,C.currentTime,.6); setTimeout(()=>{ if(k===tok&&!Au.on) stopLoops(); },1500); sessionStorage.setItem("myastro.music","0"); };
 Au.setMood=(m)=>{ if(m===Au.mood) return; Au.mood=m; if(Au.on&&C){ const k=++tok; master.gain.setTargetAtTime(Au.vol*.25,C.currentTime,.5); setTimeout(()=>{ if(k!==tok||!Au.on||document.hidden) return; schedule(); master.gain.setTargetAtTime(Au.vol,C.currentTime,2);},900);} };

@@ -1,4 +1,4 @@
-const C="myastro-v34", AC="myastro-assets";
+const C="myastro-v35", AC="myastro-assets";
 /* L'app parte dalla memoria del telefono, non dalla rete.
    All'installazione di ogni versione si scaricano in blocco index.html e tutti i file che nomina (script, stili, caratteri):
    l'elenco si legge da index.html, quindi un file nuovo aggiunto lì entra da solo. Se anche un solo file manca, la

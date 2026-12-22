@@ -48,8 +48,19 @@ function dress(r){ if(!r||!r.querySelectorAll) return;
   const say=r.querySelector(".h27-say"); if(say&&once(say,"fg")){ say.insertAdjacentElement("beforebegin",box(F.testata({w:230}),"ar-testa")); }
 }
 
+const t=x=>MA.lingua?MA.lingua.t(x):x;
+/* ---------- impaginazione: le card stanno in colonna o in griglia, mai in strisce che scorrono di lato ---------- */
+if(MA.lingua) MA.lingua.add({"Mostra tutte":["Show all","Alle zeigen"]});
+function impagina(r){ if(!r||!r.querySelectorAll) return; r.querySelectorAll(".grid").forEach(g=>{ const k=[]; for(const c of g.children) if(c.classList.contains("card")) k.push(c); if(!k.length) return;
+  if(g.dataset.gi){ /* la lista è stata riscritta (ricerca, schede): si mostra tutta */ if(+g.dataset.gi!==k.length){ g.dataset.gi=k.length; g.classList.remove("g-chiusa"); if(g._tutte){ g._tutte.remove(); g._tutte=null; } } return; }
+  g.dataset.gi=k.length; let n=0; k.forEach(c=>{ n+=c.textContent.trim().length; }); const ris=g.classList.contains("result")||!!g.closest(".result,.reveal,.runner"), L=n/k.length, cols=ris?(L<60?2:1):L<28?3:L<110?2:1; g.classList.add("g"+cols);
+  if(ris) return;
+  const sap=k[0].classList.contains("sap-c"), show=cols===1?(sap?3:4):cols===2?8:12, min=cols===1?(sap?5:7):cols===2?13:19; if(k.length<min) return;
+  g.classList.add("g-chiusa","k"+show); const b=document.createElement("button"); b.type="button"; b.className="btn g-tutte"; b.textContent=t("Mostra tutte")+" · "+k.length;
+  b.onclick=()=>{ g.classList.remove("g-chiusa"); b.remove(); g._tutte=null; }; g._tutte=b; g.insertAdjacentElement("afterend",b); }); }
+
 /* ---------- tavole d'epoca: le carte celesti di Urania's Mirror (Londra, 1824), una per segno ---------- */
-const TAV=(MA.TAVOLE&&MA.TAVOLE.ids)||[]; const ALTE=(MA.TAVOLE&&MA.TAVOLE.alte)||{}; const tavSrc=id=>new URL("img/tavole/"+id+".jpg",location.href.split("#")[0]).href; const t=x=>MA.lingua?MA.lingua.t(x):x;
+const TAV=(MA.TAVOLE&&MA.TAVOLE.ids)||[]; const ALTE=(MA.TAVOLE&&MA.TAVOLE.alte)||{}; const tavSrc=id=>new URL("img/tavole/"+id+".jpg",location.href.split("#")[0]).href;
 if(MA.lingua) MA.lingua.add({"La tua tavola celeste":["Your celestial plate","Deine Himmelstafel"],"Incisa a Londra nel 1824 per le carte celesti di Urania's Mirror.":["Engraved in London in 1824 for the star cards of Urania's Mirror.","1824 in London für die Sternkarten von Urania's Mirror gestochen."],"Urania's Mirror, Londra 1824":["Urania's Mirror, London 1824","Urania's Mirror, London 1824"]});
 function tavole(p){ let me=null; try{ me=U.me(); }catch(e){} if(!me||!me.z||TAV.indexOf(me.z.id)<0) return; const z=me.z;
   if(p==="home"){ const strip=$("#view .h27-strip"); if(strip&&!strip.querySelector(".tav-t")){ strip.insertAdjacentHTML("afterbegin",`<a class="h27-t tav-t" href="#/oroscopo" style="--img:url('${tavSrc(z.id)}')"><span class="k">La tua tavola celeste</span><h3>${U.esc(z.name)}</h3><p>Incisa a Londra nel 1824 per le carte celesti di Urania's Mirror.</p></a>`); requestAnimationFrame(()=>{ if(strip.isConnected&&strip.scrollLeft) strip.scrollLeft=0; }); } }
@@ -65,8 +76,8 @@ new MutationObserver(ms=>{ ms.forEach(m=>m.addedNodes.forEach(n=>{ if(n.nodeType
 const sky=$(".x-aether"); if(sky){ const c=document.createElement("i"); c.className="ar-carta"; c.setAttribute("aria-hidden","true"); sky.appendChild(c); }
 
 const view=$("#view");
-const ar=MA.afterRoute; MA.afterRoute=(p,a)=>{ ar&&ar(p,a); try{ tavole(p); }catch(e){} dress(view); };
-let tm=0; if(view) new MutationObserver(()=>{ clearTimeout(tm); tm=setTimeout(()=>dress(view),140); }).observe(view,{childList:true,subtree:true});
+const ar=MA.afterRoute; MA.afterRoute=(p,a)=>{ ar&&ar(p,a); try{ tavole(p); }catch(e){} dress(view); impagina(view); };
+let tm=0; if(view) new MutationObserver(()=>{ clearTimeout(tm); tm=setTimeout(()=>{ dress(view); impagina(view); },140); }).observe(view,{childList:true,subtree:true});
 const uni=$("#x-uni"); if(uni) new MutationObserver(()=>{ if(!uni.hidden) setTimeout(()=>dress(uni),60); }).observe(uni,{attributes:true,attributeFilter:["hidden","class"]});
-MA.arte={dress};
+MA.arte={dress,impagina};
 })();

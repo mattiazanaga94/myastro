@@ -51,3 +51,55 @@ html.arte .x-row{border-radius:5px}
 /* "Per capire": schede incise come le altre */
 html.arte .wk-c{border-radius:5px;border-color:var(--oro-filo);box-shadow:inset 0 0 0 4px oklch(0 0 0/.22),inset 0 0 0 5px oklch(.85 .08 85/.12)}
 html.arte .wk-e{font:italic 400 1.1rem/1.15 var(--script);font-stretch:100%;color:var(--oro)}
+
+/* ===== Impaginazione: una colonna, niente strisce che scorrono di lato, la fotografia sopra e le parole sotto ===== */
+/* testata: la foto sta in alto e sfuma prima del testo, che si legge sempre sul fondo notte */
+html.arte .hero{min-height:0;justify-content:flex-start;padding-top:calc(var(--sat) + var(--bar) + 22px);margin-bottom:20px}
+html.arte .hero[style*="--img"]{padding-top:calc(var(--sat) + var(--bar) + clamp(96px,17svh,170px))}
+html.arte[data-pg="luna"] .hero[style]{padding-top:calc(var(--sat) + var(--bar) + 22px)}
+html.arte .hero::before{inset:0 0 auto 0;height:calc(var(--sat) + var(--bar) + clamp(96px,17svh,170px) + 130px);opacity:1;filter:saturate(1.05) brightness(.92);-webkit-mask-image:linear-gradient(180deg,#000 0,#000 30%,transparent 90%);mask-image:linear-gradient(180deg,#000 0,#000 30%,transparent 90%)}
+html.arte .hero::after{inset:0 0 auto 0;height:calc(var(--sat) + var(--bar) + 70px);background:linear-gradient(180deg,oklch(.08 .03 270/.72),oklch(.08 .03 270/0))}
+html.arte .hero p{max-width:36ch;font-size:1rem;line-height:1.5}
+html.arte .hero .ar-ros{bottom:auto;top:calc(var(--sat) + var(--bar) + 30px);width:min(100vw,520px);opacity:.24}
+html.arte .hero .x-more{align-self:center}
+/* le card dentro una griglia: un filo solo, la cornice con i ghirigori resta ai riquadri grandi */
+html.arte .grid>.card{border:1px solid var(--oro-filo);border-image:none;border-radius:4px;box-shadow:none}
+/* card con la foto a tutta superficie: sotto le parole la foto si scurisce quasi del tutto */
+html.arte .card.img-card::after{background:linear-gradient(180deg,oklch(.1 .03 270/.3) 0,oklch(.1 .03 270/.82) 42%,oklch(.1 .03 270/.95) 100%)}
+html.arte #view .card.ci:not(.sap-c)::after{background:linear-gradient(180deg,rgba(7,7,9,.35) 0,rgba(7,7,9,.8) 110px,rgba(7,7,9,.92) 100%),var(--ci) center top/cover no-repeat}
+/* "Per capire": capitoli uno sotto l'altro, senza scatole */
+html.arte .wk-c{background:none;border:0;border-top:1px solid var(--oro-filo);border-radius:0;box-shadow:none;padding:16px 0 14px;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible}
+html.arte .wk-c::before{display:none}
+html.arte .wk-c h3{margin:0 0 6px;font-size:1.14rem}
+/* gli avvisi brevi compaiono in alto, sotto la barra: non coprono più i campi e i pulsanti */
+html.arte .toast{bottom:auto;top:calc(var(--sat) + var(--bar) + 10px);max-width:min(92vw,420px);text-align:center}
+/* le poche strisce rimaste (schede, passi) scorrono solo di lato: non trattengono più il dito che scorre la pagina */
+html.arte .h27-strip,html.arte .tz-steps,html.arte .sap-worlds,html.arte .mp-pl,html.arte .mp-fx,html.arte .tv-az,html.arte .x-tabs{overflow-y:hidden}
+html.arte .g-tutte{display:none}
+html.arte .grid:has(>.card)>.fg-box,html.arte .grid:has(>.card)>:not(.card){grid-column:1/-1}
+@media (max-width:760px){
+html.arte .grid:has(>.card),html.arte .grid:has(>a.card){display:grid;grid-template-columns:minmax(0,1fr);overflow:visible;scroll-snap-type:none;gap:10px;margin:0;padding:0}
+html.arte .grid.g2:has(>.card){grid-template-columns:repeat(2,minmax(0,1fr))}
+html.arte .grid.g3:has(>.card){grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html.arte .grid:has(>.card)>*{max-width:none;min-width:0}
+html.arte .grid.g2>.card{padding:14px}
+html.arte .grid.g3>.card{padding:10px 8px}
+html.arte .grid.g2>.card.x-ph{padding-top:112px}
+html.arte .grid.g2>.card.x-ph::after{height:112px}
+html.arte .grid.g3>.card.x-ph{padding-top:72px}
+html.arte .grid.g3>.card.x-ph::after{height:72px}
+html.arte .grid.g2>.card h3,html.arte .grid.g3>.card h3{font-size:1.04rem;overflow-wrap:anywhere}
+html.arte .grid:has(>.img-card)>*{min-height:200px}
+html.arte .grid.g1:has(>.img-card)>*{min-height:230px}
+html.arte .grid.g-chiusa.k3>*:nth-child(n+4),html.arte .grid.g-chiusa.k4>*:nth-child(n+5),html.arte .grid.g-chiusa.k8>*:nth-child(n+9),html.arte .grid.g-chiusa.k12>*:nth-child(n+13){display:none}
+html.arte .g-tutte{display:flex;width:100%;justify-content:center;margin:10px 0 0}
+html.arte #view .grid.g1>.sap-c{min-height:0;padding:14px 14px 14px 124px;justify-content:center}
+html.arte #view .grid.g1>.sap-c::after{inset:0 auto 0 0;width:110px;height:auto;background:var(--ci) center/cover no-repeat;opacity:1;transform:none;-webkit-mask-image:none;mask-image:none}
+html.arte .grid.g1>.sap-c h3{font-size:1.1rem;margin:2px 0 4px}
+html.arte .grid.g1>.sap-c .eyebrow{font-size:1rem}
+html.arte .grid.g1>.sap-c .sap-tease{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;margin:0}
+html.arte .grid.g1>.sap-c .sap-go{display:none}
+html.arte .wk-g{display:block;overflow:visible;margin:0;padding:0}
+html.arte .wk-rl,html.arte .sugg,html.arte .chips-tabs{flex-wrap:wrap;overflow:visible;margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+html.arte .wk-rl a{white-space:normal}
+}
