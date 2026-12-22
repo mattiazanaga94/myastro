@@ -169,7 +169,7 @@ MA.afterRoute=function(page,arg){ ar&&ar(page,arg);
     if(page==="oroscopo"&&!V.today("oroscopo")) V.log("oroscopo",1);
     if(page==="home"){ if(!V.today("cartag")){ const p=U.me(), r=MA.rng(p.name+U.today()), c=U.deck[Math.floor(r()*78)]; V.log("cartag",1,{card:c.id}); } home(); }
     if(page==="sfide"||page==="coppia") bridge(page);
-    if(page==="guida"||page==="stagione"||page==="duo"||page==="anno"){ const h=$("#view .page .hero"); if(h&&!$("#view .page>.vv-fregio")) h.insertAdjacentHTML("afterend",V.fregio()); }
+    if(page==="guida"||page==="stagione"||page==="duo"||page==="anno"){ const h=$("#view .page .hero"); if(h&&!arte()&&!$("#view .page>.vv-fregio")) h.insertAdjacentHTML("afterend",V.fregio()); V.vesti($("#view")); }
     if(page==="crediti"){ const v=$("#view"); if(v&&!$(".vv-cred",v)){ const d=document.createElement("div"); d.className="section panel vv-cred"; d.innerHTML=`<h2>Guide, stagioni e ornamenti</h2><p>Le sagome degli spiriti guida vengono da <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> (Lorc, Delapouite e altri autori), con licenza Creative Commons BY 3.0, e sono state ridisegnate come costellazioni. Le date delle stagioni sono calcolate dalla posizione reale del Sole. Fregi e cantonali sono disegnati per MyAstro.</p>`; const f=$(".footer",v); f?f.before(d):v.appendChild(d); } }
     V.tzInit();
     emit("pagina",{page,arg});
@@ -200,7 +200,14 @@ function bridge(page){ const pg=$("#view .page"); if(!pg||$(".vv-bridge",pg)) re
 /* ---------- ornamenti: fregi a penna e cantonali incisi, come nei frontespizi dell'Ottocento ---------- */
 const FR=[["M170 22c14 0 20-12 34-12 10 0 16 6 16 12 0 6-5 10-10 9-5-1-6-7-2-9", 1.1], ["M176 24c12 8 30 10 46 6 16-4 30-8 44-8 10 0 20 2 30 0", 0.8], ["M232 20c6-8 16-10 24-6", 0.8], ["M262 30c6 4 14 4 20 0", 0.8]], CA=[["M2 78V26C2 12 12 2 26 2h52", 1.1], ["M8 78V30C8 17 17 8 30 8h48", 0.6], ["M14 46c0-18 14-32 32-32", 0.8], ["M20 20c8-3 15 3 13 10-2 6-10 7-13 2-2-4 1-8 5-7", 1.1], ["M14 46c4 2 8 0 9-4M46 14c2 4 0 8-4 9", 0.8]];
 V.ORN={fregio:FR,canto:CA};
-V.fregio=function(cls){ const half=FR.map(([d,w],i)=>`<path pathLength="1" d="${d}" stroke-width="${w}" style="--i:${i}"/>`).join("")+`<circle class="f" cx="300" cy="22" r="1.6"/><circle class="f" cx="312" cy="22" r=".9"/>`;
+const arte=()=>!!(MA.fregi&&MA.fregi.fregio&&document.documentElement.classList.contains("arte"));
+V.arte=arte;
+const fgGo=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".vv-fg svg.fregio:not(.fg-go)").forEach(s=>s.classList.add("fg-go"))));
+V.cornice=function(el,big){ if(!el||!arte()||el.querySelector(":scope>.crn")) return; const i=document.createElement("i"); i.className="crn"+(big?" g":""); i.setAttribute("aria-hidden","true"); el.appendChild(i); };
+V.vesti=function(root){ if(!arte()||!root) return; root.querySelectorAll(".vv-sec>h2").forEach(h=>{ if(h.dataset.vvfg) return; h.dataset.vvfg=1; h.insertAdjacentHTML("afterend",V.fregio("sx")); });
+  root.querySelectorAll(".vv-q,.vv-rito").forEach(c=>V.cornice(c)); fgGo(); };
+V.fregio=function(cls){ if(arte()){ try{ const h=`<div class="fg-box vv-fg ${cls||""}" aria-hidden="true">${MA.fregi.fregio({w:cls==="pic"?180:230})}</div>`; fgGo(); return h; }catch(e){} }
+  const half=FR.map(([d,w],i)=>`<path pathLength="1" d="${d}" stroke-width="${w}" style="--i:${i}"/>`).join("")+`<circle class="f" cx="300" cy="22" r="1.6"/><circle class="f" cx="312" cy="22" r=".9"/>`;
   return `<svg class="vv-fregio ${cls||""}" viewBox="0 0 320 44" aria-hidden="true"><g>${half}</g><g transform="translate(320 0) scale(-1 1)">${half}</g><path pathLength="1" d="M160 10l7 12-7 12-7-12z" stroke-width="1"/><path class="f" d="M160 16l3.5 6-3.5 6-3.5-6z"/></svg>`; };
 
 /* ---------- account: come si uniscono i progressi di due telefoni dello stesso conto ---------- */

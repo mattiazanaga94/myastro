@@ -361,3 +361,13 @@
 .vv-an-rows b,.vv-run-n b{-webkit-text-stroke:.02em currentColor}
 .vv-st-x{top:calc(var(--sat) + 46px);right:24px}
 .vv-st-stage{padding-top:calc(var(--sat) + 100px);padding-bottom:calc(var(--sab) + 70px)}
+
+/* ---------- con la veste Ottocento attiva: fregi e cornici comuni al posto dei miei ---------- */
+html.arte .vv-sec>h2::after{display:none}
+html.arte .vv-q::before,html.arte .vv-rito::before,html.arte .vv-story::after,html.arte .vv-over::before,html.arte .vv-ch[open]::before{display:none}
+html.arte .vv-story>.crn{inset:calc(var(--sat) + 34px) 8px calc(var(--sab) + 8px);z-index:1}
+html.arte .vv-over>.crn{position:fixed;inset:calc(var(--sat) + 8px) 8px calc(var(--sab) + 8px)}
+html.arte .vv-fg{margin:6px 0 14px}
+html.arte .vv-fg.pic{margin:10px 0 16px}
+html.arte .vv-chips button,html.arte .vv-h-pill,html.arte .vv-ab button,html.arte .vv-note,html.arte .vv-st-card{border-radius:var(--r-s)}
+html.arte .vv-st-s small,html.arte .vv-q-h small{color:var(--oro)}

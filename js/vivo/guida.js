@@ -226,7 +226,7 @@ function grown(g,L){ const sp=byId(g.sp), stg=stageOf(L), newStage=STAGES[stg-1]
   const lines=[newStage?`È diventata <b>${STAGES[stg-1][1].toLowerCase()}</b>. ${STAGES[stg-1][2]}`:"", ins>=0?`Ti apre un insegnamento: <b>${sp.ins[ins][0]}</b>.`:"", ve?`Ha una veste nuova: <b>${ve.n}</b>.`:""].filter(Boolean);
   const ov=document.createElement("div"); ov.className="vv-over vv-grown"; ov.style.setProperty("--h",hueOf(g));
   ov.innerHTML=`<div class="vv-over-in"><div class="vv-stage-box">${creature({sp:g.sp,level:L,eq:g.eq,veste:g.ve})}</div><small>Livello ${L}</small><h2>${esc(g.name)} è cresciuta</h2>${lines.map(l=>`<p>${l}</p>`).join("")||"<p>La sua luce è un po' più forte, grazie a te.</p>"}<button class="btn gold">Continua</button></div>`;
-  document.body.appendChild(ov); V.mountCreatures(ov); V.sfx("win"); V.buzz(24); requestAnimationFrame(()=>ov.classList.add("on"));
+  document.body.appendChild(ov); V.cornice(ov,true); V.mountCreatures(ov); V.sfx("win"); V.buzz(24); requestAnimationFrame(()=>ov.classList.add("on"));
   const close=()=>{ ov.classList.remove("on"); setTimeout(()=>ov.remove(),400); }; ov.querySelector("button").onclick=close; MA.onLeave&&MA.onLeave(close); }
 V.on("livello",e=>{ const v=V.st(); if(!v.g) return; const stg=stageOf(e.level), isStage=STAGES[stg-1][0]===e.level;
   V.reward(10+e.level*4,null,"La tua guida è cresciuta"); if(isStage) V.emit("eta",{level:e.level,stage:stg});
@@ -236,7 +236,7 @@ V.on("livello",e=>{ const v=V.st(); if(!v.g) return; const stg=stageOf(e.level),
 /* --- un minuto di respiro insieme --- */
 function breathe(g){ const ov=document.createElement("div"); ov.className="vv-over vv-breath"; ov.style.setProperty("--h",hueOf(g)); const li=V.levelInfo();
   ov.innerHTML=`<div class="vv-over-in"><div class="vv-stage-box" id="vv-br">${creature({sp:g.sp,level:li.L,eq:g.eq,veste:g.ve})}</div><h2 id="vv-br-t">Preparati</h2><p id="vv-br-s">Cinque respiri insieme a ${esc(g.name)}. Segui la sua luce.</p><button class="btn ghost" id="vv-br-x">Chiudi</button></div>`;
-  document.body.appendChild(ov); document.documentElement.classList.add("prat-open"); V.mountCreatures(ov); requestAnimationFrame(()=>ov.classList.add("on"));
+  document.body.appendChild(ov); V.cornice(ov,true); document.documentElement.classList.add("prat-open"); V.mountCreatures(ov); requestAnimationFrame(()=>ov.classList.add("on"));
   const box=$("#vv-br",ov), T=$("#vv-br-t",ov), Ss=$("#vv-br-s",ov); let dead=false, timers=[], cyc=0; const later=(f,ms)=>timers.push(setTimeout(f,ms));
   const close=()=>{ if(dead) return; dead=true; timers.forEach(clearTimeout); ov.classList.remove("on"); document.documentElement.classList.remove("prat-open"); setTimeout(()=>ov.remove(),400); };
   const cycle=()=>{ if(dead) return; if(cyc>=5){ T.textContent="Grazie"; Ss.textContent=`${g.name} ha respirato con te. Portati dietro questa calma.`; box.dataset.ph=""; V.log("meditazione",1); V.sfx("gong"); $("#vv-br-x",ov).textContent="Torna da lei"; $("#vv-br-x",ov).className="btn gold"; return; }

@@ -75,7 +75,7 @@ let closeStory=null;
 function story(D){ if(closeStory) closeStory(); const L=slides(D); let i=0, dead=false;
   const ov=document.createElement("div"); ov.className="vv-story"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-label","Il tuo "+D.yr);
   ov.innerHTML=`<div class="vv-st-bars">${L.map(()=>"<i></i>").join("")}</div><button class="vv-st-x" aria-label="Chiudi">Chiudi</button><div class="vv-st-stage"></div><button class="vv-st-prev" aria-label="Indietro"></button><button class="vv-st-next" aria-label="Avanti"></button>`;
-  document.body.appendChild(ov); document.documentElement.classList.add("prat-open");
+  document.body.appendChild(ov); document.documentElement.classList.add("prat-open"); V.cornice(ov,true);
   const stage=$(".vv-st-stage",ov), bars=$$(".vv-st-bars i",ov);
   const show=(n,dir)=>{ i=Math.max(0,Math.min(L.length-1,n)); const s=L[i]; ov.style.setProperty("--h",s.h); bars.forEach((b,k)=>b.className=k<i?"done":k===i?"now":"");
     stage.innerHTML=`<div class="vv-st-s ${dir<0?"back":""}">${s.html}</div>`; V.mountCreatures&&V.mountCreatures(stage);
