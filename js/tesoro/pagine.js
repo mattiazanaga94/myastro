@@ -33,7 +33,7 @@
     const last = document.activeElement, el = document.createElement("div");
     el.className = "tz-sheet " + (opt.cls || ""); el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", opt.label || "Dettagli");
     el.innerHTML = '<div class="tz-sheet-bg" data-x></div><div class="tz-sheet-box" tabindex="-1"><button type="button" class="tz-sheet-x" data-x aria-label="Chiudi">' + IC.x + '</button><div class="tz-sheet-body">' + html + "</div></div>";
-    document.body.appendChild(el); root.classList.add("x-lock"); void el.offsetWidth; el.classList.add("on");
+    document.body.appendChild(el); try { if (MA.lingua && MA.lingua.walk) MA.lingua.walk(el); } catch (e) {} root.classList.add("x-lock"); void el.offsetWidth; el.classList.add("on");
     const box = el.querySelector(".tz-sheet-box"); setTimeout(() => { try { box.focus({ preventScroll: true }); } catch (e) {} }, 40);
     function key(e) {
       if (openSheet !== api || T.playing()) return;
@@ -370,14 +370,22 @@
     if (n) strip.insertBefore(a, strip.children[1] || null); else strip.appendChild(a);
   }
 
+  /* ---------- crediti ---------- */
+  function credits() {
+    const v = $("#view"); if (!v || v.querySelector(".tz-cred")) return; const f = v.querySelector(".footer");
+    const d = document.createElement("div"); d.className = "section panel tz-cred";
+    d.innerHTML = "<h2>Tesoro e collezione</h2><p>Le fotografie di Sole e pianeti nella collezione sono della NASA e del Jet Propulsion Laboratory, di pubblico dominio. Le carte degli arcani sono quelle Rider-Waite-Smith del 1909, di pubblico dominio. Costellazioni, talismani, rune, cristalli e amuleti sono disegnati dall'app: le costellazioni seguono le posizioni reali delle stelle.</p>";
+    f ? f.before(d) : v.appendChild(d);
+  }
+
   const ar = MA.afterRoute;
   MA.afterRoute = (p, a) => {
     ar && ar(p, a);
-    try { if (T.me()) { T.ensureWelcome(); T.markPage(p, a); if (p === "home") homeTile(); } topDot(); } catch (e) {}
+    try { if (T.me()) { T.ensureWelcome(); T.markPage(p, a); if (p === "home") homeTile(); if (p === "crediti") credits(); } topDot(); } catch (e) {}
   };
   T.on("mission", (o) => toast("Fatto: " + o.m.t.charAt(0).toLowerCase() + o.m.t.slice(1) + ". +" + o.n + " polvere di stelle"));
   T.on("missions-all", (o) => toast("Tre su tre. +" + o.n + " polvere di stelle"));
   T.on("inbox", topDot);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", topDot); else setTimeout(topDot, 0);
-  T.redraw = redraw;
+  T.redraw = redraw; T.itemImage = itemImage; T.showImage = showImage; T.showOdds = showOdds;
 })();

@@ -16,7 +16,7 @@
 .tz-card-tag{position:absolute;z-index:4;top:5cqw;left:5cqw;padding:1.8cqw 3.4cqw;border-radius:99px;background:linear-gradient(180deg,#fff4e4,var(--alba-2));color:#1b1309;font:700 5.6cqw/1 var(--sans);font-stretch:88%}
 .tz-card.r3{box-shadow:0 0 0 1px rgba(var(--rg),.8),0 0 26px -4px rgba(var(--rg),.55),0 12px 28px -12px #000}
 .tz-card.r2{box-shadow:0 0 0 1px rgba(var(--rg),.7),0 0 20px -6px rgba(var(--rg),.5),0 12px 28px -12px #000}
-.tz-card.is-locked .tz-card-art>*{filter:grayscale(1) brightness(.2) contrast(1.3)}
+.tz-card.is-locked .tz-card-art>*{filter:grayscale(1) brightness(.55);opacity:.38}
 .tz-card.is-locked .tz-card-art::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 45%,rgba(var(--rg),.16),transparent 70%)}
 .tz-card.is-locked .tz-card-plate b{color:var(--ombra)}
 .tz-card.is-locked .tz-holo{display:none}
@@ -351,7 +351,7 @@ html.tz-open .x-top,html.tz-open .x-dock{visibility:hidden}
 .tz-slot{display:grid;place-items:center;aspect-ratio:5/7;padding:0;border:0;border-radius:7.5%/5.36%;background:none;color:var(--ombra);cursor:pointer;transition:scale .25s var(--out)}
 .tz-slot:active{scale:.96}
 .tz-slot.is-empty{border:1px dashed oklch(1 0 0/.28);background:oklch(1 0 0/.04)}
-.tz-slot svg{width:26px}
+.tz-slot>svg{width:26px}
 .tz-slot .tz-card{width:100%}
 .tz-case-s{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;list-style:none;margin:0;padding:0}
 .tz-case-s li{display:flex;flex-direction:column;align-items:center;gap:2px}

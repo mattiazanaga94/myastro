@@ -1,0 +1,12 @@
+{
+ "pianeti/sole.jpg": {"src": "NASA PIA03149", "license": "Public domain (NASA/JPL)"},
+ "pianeti/mercurio.jpg": {"src": "NASA PIA15160", "license": "Public domain (NASA/JPL)"},
+ "pianeti/venere.jpg": {"src": "NASA PIA00104", "license": "Public domain (NASA/JPL)"},
+ "pianeti/marte.jpg": {"src": "NASA PIA00407", "license": "Public domain (NASA/JPL)"},
+ "pianeti/giove.jpg": {"src": "NASA PIA22946", "license": "Public domain (NASA/JPL)"},
+ "pianeti/saturno.jpg": {"src": "NASA PIA11141", "license": "Public domain (NASA/JPL)"},
+ "pianeti/urano.jpg": {"src": "NASA PIA18182", "license": "Public domain (NASA/JPL)"},
+ "pianeti/nettuno.jpg": {"src": "NASA PIA01492", "license": "Public domain (NASA/JPL)"},
+ "pianeti/plutone.jpg": {"src": "NASA PIA19952", "license": "Public domain (NASA/JPL)"},
+ "pianeti/luna.jpg": {"src": "NASA Scientific Visualization Studio, Lunar Reconnaissance Orbiter", "license": "Public domain (NASA)"}
+}

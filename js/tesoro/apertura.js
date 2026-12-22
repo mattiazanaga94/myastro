@@ -190,7 +190,8 @@
       const fx = Fx($(".tz-fx"));
       let phase = "in", step = 0, closed = false, idx = -1, flipped = false, busy = false;
       const center = () => { const r = o.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width]; };
-      const say = (t) => { hint.textContent = t || ""; };
+      const LG = MA.lingua, walk = (n) => { try { if (LG && LG.walk) LG.walk(n); } catch (e) {} };
+      const say = (t) => { hint.textContent = t ? (LG ? LG.t(t) : t) : ""; };
       const doFlash = (strong) => { flash.classList.remove("go", "big"); void flash.offsetWidth; flash.classList.add("go"); if (strong) flash.classList.add("big"); };
       const shake = (k) => { el.classList.remove("shake", "shake2"); void el.offsetWidth; el.classList.add(k || "shake"); };
       current = { el, close };
@@ -280,7 +281,7 @@
         el.classList.remove("rv-r0", "rv-r1", "rv-r2", "rv-r3", "is-flip", "is-legend"); el.classList.add("rv-r" + it.r);
         el.style.setProperty("--rc", rar.col); el.style.setProperty("--rg", rar.glow);
         rv.innerHTML = '<div class="tz-rv-count">' + (idx + 1) + " di " + res.items.length + '</div><div class="tz-flip"><div class="tz-flip-in"><div class="tz-flip-b">' + T.back(it.r) + '</div><div class="tz-flip-f">' + T.card(it, { locked: false, plain: true }) + '</div></div></div><div class="tz-rv-info" aria-hidden="true"></div>';
-        snd.deal(); say("");
+        walk(rv); snd.deal(); say("");
         setTimeout(() => { if (closed) return; el.classList.add("is-hinted"); snd.hint(it.r); if (it.r >= 2) vib(it.r === 3 ? [20, 60, 20, 60, 30] : 20); phase = "card"; busy = false; say("Tocca la carta"); }, 620);
       }
       async function tapCard() {
@@ -302,7 +303,7 @@
           if (r.nuovo) lines.push('<span class="tz-rv-new">Nuovo nella tua collezione</span>');
           else lines.push("<span>Lo avevi già: +" + r.refund + " polvere di stelle" + (r.lvlUp ? ", e sale al livello " + r.lvl : "") + "</span>");
           if (r.aff === 2) lines.push('<em>Ti appartiene per nascita</em>'); else if (r.aff === 1 && it.el) lines.push("<em>In sintonia con il tuo elemento: " + esc(it.el) + "</em>");
-          info.innerHTML = lines.join(""); info.classList.add("on");
+          info.innerHTML = lines.join(""); walk(info); info.classList.add("on");
           sr.textContent = rar.n + ": " + it.n + (r.nuovo ? ", nuovo" : ", lo avevi già");
           await wait(it.r >= 2 ? 520 : 260); busy = false; say(idx < res.items.length - 1 ? "Tocca per la prossima" : "Tocca per continuare");
         } else {
@@ -327,8 +328,8 @@
           (total ? '<p class="tz-sum-dust"><i class="tz-dust-i"></i><b>+<span data-n="' + total + '">0</span></b> polvere di stelle</p>' : "") +
           notes.map((n) => '<p class="tz-sum-note">' + esc(n) + "</p>").join("") +
           '<div class="tz-sum-act"><button type="button" class="btn gold" data-act="close">Continua</button><button type="button" class="btn ghost" data-act="coll">Vedi la collezione</button></div>';
-        sum.hidden = false; requestAnimationFrame(() => sum.classList.add("on")); snd.done();
-        const n = sum.querySelector("[data-n]"); if (n) { const to = +n.dataset.n, t0 = performance.now(); (function cnt(now) { const k = Math.min(1, (now - t0) / 900); n.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1 && !closed) requestAnimationFrame(cnt); })(t0); }
+        walk(sum); sum.hidden = false; requestAnimationFrame(() => sum.classList.add("on")); snd.done();
+        const n = sum.querySelector("[data-n]"); if (n && REDUCE) n.textContent = n.dataset.n; else if (n) { const to = +n.dataset.n, t0 = performance.now(); (function cnt(now) { const k = Math.min(1, (now - t0) / 900); n.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1 && !closed) requestAnimationFrame(cnt); })(t0); }
         setTimeout(() => { const b = sum.querySelector('[data-act="close"]'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }, 80);
         sum.onclick = (e) => { const a = e.target.closest("[data-act]"), c = e.target.closest(".tz-sum-c"); if (a) { const go = a.dataset.act === "coll"; close(); if (go) location.hash = "#/collezione"; } else if (c && T.show) { const id = c.dataset.id; close(); T.show(id); } };
       }
