@@ -23,7 +23,11 @@ function st(){ const S=U.S(); const v=S.vv||(S.vv={});
   if(typeof v.xp!=="number") v.xp=0; v.st=v.st||{}; v.duo=v.duo||{d:{}}; v.duo.d=v.duo.d||{}; v.y=v.y||{};
   if(!v.day||v.day.k!==day()) v.day={k:day(),n:{},xp:{}};
   return v; }
-V.st=st; V.save=()=>U.save();
+/* più scritture nello stesso istante diventano una sola; se la pagina si chiude, si scrive subito */
+let saveT=0; const flush=()=>{ if(!saveT) return; clearTimeout(saveT); saveT=0; try{ U.save(); }catch(e){} };
+const save=()=>{ if(!saveT) saveT=setTimeout(flush,60); };
+addEventListener("pagehide",flush); document.addEventListener("visibilitychange",()=>{ if(document.hidden) flush(); });
+V.st=st; V.save=save; V.flush=flush;
 
 /* ---------- chi ascolta ---------- */
 const subs={};
@@ -86,10 +90,10 @@ V.log=function(kind,n,data){ const k=K[kind]; if(!k) return 0; n=n==null?1:n; if
   const before=V.level(v.xp);
   if(gain){ v.day.xp[kind]=got+gain; v.xp+=gain; }
   const after=V.level(v.xp);
-  U.save();
+  save();
   emit("log",{kind,n,data,gain});
   if(gain) emit("xp",{kind,gain,total:v.xp,level:after});
-  if(after>before){ v.up=after; U.save(); emit("livello",{level:after,from:before}); }
+  if(after>before){ v.up=after; save(); emit("livello",{level:after,from:before}); }
   return gain; };
 V.today=k=>st().day.n[k]||0;
 V.todayXp=()=>Object.values(st().day.xp).reduce((a,b)=>a+b,0);
