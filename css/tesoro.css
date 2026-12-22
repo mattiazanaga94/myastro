@@ -1,0 +1,32 @@
+/* ================= MyAstro · Tesoro =================
+   Bauli, collezione, vetrina. Tutte le classi cominciano con tz- e non toccano il resto dell'app.
+   Usa i valori del design 2027 (css/v27/base.css): --abisso, --notte, --perla, --velo, --alba, --serif, --sans. */
+
+/* ---------- 1. La carta di un oggetto ---------- */
+.tz-card{--rc:#b9c0dc;--rg:185,192,220;position:relative;display:block;aspect-ratio:5/7;border-radius:7.5cqw;container-type:inline-size;isolation:isolate;overflow:hidden;background:#090a18;box-shadow:0 0 0 1px rgba(var(--rg),.5),0 10px 26px -12px #000;user-select:none;-webkit-user-select:none}
+.tz-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;box-shadow:inset 0 0 0 1px rgba(var(--rg),.55),inset 0 0 0 3cqw rgba(8,9,22,.55),inset 0 0 0 calc(3cqw + 1px) rgba(var(--rg),.28)}
+.tz-card-art{position:absolute;inset:0 0 20% 0;background:radial-gradient(90% 80% at 50% 40%,#221a44,#07081a 78%);overflow:hidden}
+.tz-card-art>svg,.tz-card-art>img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.tz-card-art>img.is-tall{inset:7% 0 3%;height:90%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.7))}
+.tz-card-plate{position:absolute;left:0;right:0;bottom:0;height:27%;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:1.4cqw;padding:0 6cqw 7cqw;text-align:center;background:linear-gradient(180deg,transparent,rgba(7,8,20,.9) 30%,#070814 62%)}
+.tz-card-plate b{font:500 9.6cqw/1.02 var(--serif);letter-spacing:-.01em;color:var(--perla);text-wrap:balance;max-width:100%;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.tz-card-plate span{display:inline-flex;align-items:center;gap:2cqw;font:600 6cqw/1 var(--sans);font-stretch:88%;color:var(--rc)}
+.tz-lv{display:inline-flex;gap:.6cqw}
+.tz-lv svg{width:5.4cqw;height:5.4cqw;fill:var(--rc)}
+.tz-card-tag{position:absolute;z-index:4;top:5cqw;left:5cqw;padding:1.8cqw 3.4cqw;border-radius:99px;background:linear-gradient(180deg,#fff4e4,var(--alba-2));color:#1b1309;font:700 5.6cqw/1 var(--sans);font-stretch:88%}
+.tz-card.r3{box-shadow:0 0 0 1px rgba(var(--rg),.8),0 0 26px -4px rgba(var(--rg),.55),0 12px 28px -12px #000}
+.tz-card.r2{box-shadow:0 0 0 1px rgba(var(--rg),.7),0 0 20px -6px rgba(var(--rg),.5),0 12px 28px -12px #000}
+.tz-card.is-locked .tz-card-art>*{filter:grayscale(1) brightness(.2) contrast(1.3)}
+.tz-card.is-locked .tz-card-art::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 45%,rgba(var(--rg),.16),transparent 70%)}
+.tz-card.is-locked .tz-card-plate b{color:var(--ombra)}
+.tz-card.is-locked .tz-holo{display:none}
+/* riflesso che scorre su epici e leggendari */
+.tz-holo{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.55;background:linear-gradient(115deg,transparent 30%,rgba(var(--rg),.5) 44%,rgba(255,255,255,.55) 50%,rgba(120,220,255,.35) 56%,transparent 70%);background-size:260% 260%;background-position:var(--hx,120%) var(--hy,50%)}
+@media (prefers-reduced-motion:no-preference){
+  .tz-holo{animation:tz-holo 5.5s var(--io) infinite}
+  .tz-card.is-live .tz-holo{animation:none}
+}
+@keyframes tz-holo{0%,55%{background-position:130% 50%}100%{background-position:-40% 50%}}
+/* il dorso, prima che la carta si giri */
+.tz-back{position:absolute;inset:0;border-radius:inherit;display:grid;place-items:center;color:var(--rc);background:radial-gradient(70% 55% at 50% 50%,rgba(var(--rg),.3),transparent 70%),repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.035) 0 6deg,transparent 6deg 12deg),linear-gradient(160deg,#1a1c40,#090a1c);box-shadow:inset 0 0 0 1px rgba(var(--rg),.6),inset 0 0 0 6px rgba(8,9,22,.6),inset 0 0 0 7px rgba(var(--rg),.3)}
+.tz-back svg{width:34%;filter:drop-shadow(0 0 12px rgba(var(--rg),.9))}
