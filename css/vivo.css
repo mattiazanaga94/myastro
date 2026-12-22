@@ -218,3 +218,55 @@
 .vv-wheel span{color:var(--ombra);font-size:.78rem}
 .vv-wheel a.now b{color:var(--alba)}
 .vv-sea .back{display:inline-block;margin:0 0 6px}
+
+/* ---------- la domanda a due ---------- */
+.vv-duo{--h:8;text-align:left}
+.vv-note{margin:0 0 18px;padding:14px 18px;border-radius:var(--r-m);border:1px solid oklch(.86 .1 70/.36);background:oklch(.86 .1 70/.08);color:var(--perla);line-height:1.5}
+.vv-note .btn{margin:10px 0 0;display:block}
+.vv-note.rotto,.vv-note.vecchia,.vv-note.futuro,.vv-note.altro{border-color:var(--filo-2);background:var(--vetro)}
+.vv-run{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin:6px 0 26px}
+.vv-run-n{display:grid;place-items:center;align-content:center;width:112px;aspect-ratio:1;border-radius:50%;border:1px solid var(--filo-2);background:radial-gradient(circle at 50% 35%,oklch(.3 .07 var(--h)/.5),transparent 72%);text-align:center}
+.vv-run-n b{font:400 3rem/1 var(--serif);color:var(--velo)}
+.vv-run-n span{font-size:.8rem;color:var(--ombra);max-width:8ch;line-height:1.15;margin-top:2px}
+.vv-run-n.on{border-color:oklch(.86 .1 70/.5);box-shadow:0 0 34px oklch(.8 .14 40/.22),inset 0 0 26px oklch(.8 .14 40/.16)}
+.vv-run-n.on b{color:var(--alba)}
+.vv-run-t p{margin:0 0 .3em;font:400 1.2rem/1.3 var(--serif)}
+.vv-run-t small{display:block;color:var(--ombra);font-size:.86rem;min-height:1em}
+.vv-week{display:flex;gap:7px;margin-top:12px}
+.vv-week i{width:22px;height:6px;border-radius:6px;background:oklch(1 0 0/.12)}
+.vv-week i.half{background:oklch(.86 .1 70/.4)}
+.vv-week i.ok{background:var(--alba)}
+.vv-week i.now{outline:1px solid oklch(1 0 0/.4);outline-offset:3px}
+.vv-q{position:relative;padding:26px 22px 24px;border-radius:var(--r-l);border:1px solid oklch(.8 .1 var(--h)/.26);background:linear-gradient(160deg,oklch(.3 .08 var(--h)/.55),oklch(.17 .04 280/.6));animation:vv-rise .5s var(--out)}
+.vv-q-h small{color:var(--alba);font-size:.9rem}
+.vv-q-h h2{margin:.3em 0 .7em;font-size:clamp(1.6rem,6.4vw,2.3rem);line-height:1.16;text-wrap:balance}
+.vv-q .vv-in.wide{max-width:none;margin:0 0 16px}
+.vv-q .vv-in textarea{min-height:132px;font-size:1.05rem}
+.vv-got{margin:0 0 16px;padding:10px 14px;border-radius:var(--r-s);background:oklch(.86 .1 70/.1);color:var(--alba)}
+.vv-ab{display:grid;gap:10px}
+.vv-ab button{min-height:68px;padding:14px 18px;border-radius:var(--r-m);border:1px solid var(--filo-2);background:oklch(1 0 0/.06);color:var(--perla);font:400 1.25rem/1.2 var(--serif);cursor:pointer;transition:background-color .2s,scale .2s var(--out)}
+.vv-ab button:active{scale:.97;background:oklch(1 0 0/.14)}
+.vv-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vv-two>div{padding:14px 16px;border-radius:var(--r-m);background:oklch(0 0 0/.24);border:1px solid var(--filo);min-width:0}
+.vv-two small{display:block;color:var(--alba);font-size:.84rem;margin-bottom:4px}
+.vv-two p{margin:0;font:400 1.06rem/1.45 var(--sans);color:var(--perla);overflow-wrap:anywhere;white-space:pre-wrap}
+.vv-two .att{border-style:dashed}
+.vv-two .att p{color:var(--ombra);font-style:italic}
+.vv-two.in{padding:0 16px 18px}
+.vv-same{margin:14px 0 0;color:var(--alba);font:italic 400 1.1rem/1.3 var(--serif)}
+.vv-send{margin-top:18px}
+.vv-send p{margin:0 0 10px;color:var(--velo)}
+.vv-send-b{display:flex;flex-wrap:wrap;gap:8px}
+.vv-send-b .btn{margin:0}
+.vv-sub2{margin:34px 0 12px;font-size:1.3rem}
+.vv-paste{margin-top:22px;border-radius:var(--r-m);border:1px solid var(--filo);background:var(--vetro);padding:0 18px}
+.vv-paste summary{padding:16px 0;cursor:pointer;color:var(--velo);min-height:24px}
+.vv-paste .vv-in{max-width:none;margin:10px 0 12px}
+.vv-paste .vv-in textarea{min-height:80px}
+.vv-paste .btn{margin:0 0 18px}
+.vv-diary{display:grid;gap:10px;margin-top:14px}
+.vv-diary .vv-ch small{font-size:1.4rem}
+.vv-diary .vv-ch b{font:500 1.02rem/1.3 var(--sans)}
+.vv-diary .vv-ch summary span{color:var(--ombra)}
+@media (max-width:420px){ .vv-two{grid-template-columns:1fr} .vv-run-n{width:96px} .vv-run-n b{font-size:2.5rem} }
+@media (min-width:900px){ .vv-duo{max-width:760px;margin-inline:auto} }

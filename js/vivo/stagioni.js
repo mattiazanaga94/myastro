@@ -166,7 +166,7 @@ U.P.stagione=arg=>{ const now=V.season(); let sea=now;
   if(!cur){ const old=sealOf(z.id);
     return `${U.hero(V.cap(range(sea)),"Stagione "+V.DI[z.id],t.i)}<div class="vv-sea" style="--h:${hue}"><a class="back" href="#/stagione">Stagione di adesso</a>
      <section class="vv-sec"><h2>${t.t}</h2><p class="vv-key">${t.k}</p>${old?`<p>Hai già conquistato questo sigillo. La storia resta tua: puoi rileggerla quando vuoi.</p><div class="vv-chs">${t.c.map(([a,b],i)=>`<details class="vv-ch"><summary><small>${i+1}</small><b>${a}</b></summary><p>${b}</p></details>`).join("")}</div>`:`<p>La storia, le missioni e il sigillo di questa stagione si aprono il ${V.fmt(sea.start,{day:"numeric",month:"long",year:"numeric"})}, quando il Sole entra in ${z.name}.</p><div class="vv-seal-big">${sigil(z,false,false)}</div>`}</section></div>`; }
-  check(); const M=V.missions(sea), days=Object.keys(ss.d).length, nextOpen=OPEN_AT.find((d,i)=>days<d);
+  ss.d[V.day()]=1; check(); const M=V.missions(sea), days=Object.keys(ss.d).length, nextOpen=OPEN_AT.find((d,i)=>days<d);
   return `${U.hero(`${V.cap(range(sea))} · giorno ${sea.n} di ${sea.total}`,"Stagione "+V.DI[z.id],t.i)}
   <div class="vv-sea" style="--h:${hue}">
    <div class="vv-sea-top"><div class="vv-seal-big">${sigil(z,!!ss.seal,true)}</div><div><h2>${t.t}</h2><p class="vv-key">${t.k}</p><p class="vv-dim">${ss.seal?`Sigillo conquistato il ${V.fmt(ss.seal)}. Fa parte della tua ruota dell'anno.`:sea.left>0?`${sea.left===1?"Manca un giorno":"Mancano "+sea.left+" giorni"} per conquistare il sigillo. ${M.season.filter(m=>m.ok).length} missioni su ${M.season.length}.`:`È l'ultimo giorno per conquistare il sigillo. ${M.season.filter(m=>m.ok).length} missioni su ${M.season.length}.`}</p></div></div>
