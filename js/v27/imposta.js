@@ -1,5 +1,5 @@
 /* ===== MyAstro 2027 – Impostazioni nel menu, condivisione, inviti, installazione =====
-   Impostazioni: lingua sempre in cima al menu, voce, musica, luci, testo grande.
+   Impostazioni: lingua sempre in cima al menu, musica, luci, testo grande.
    Condivisione: cartolina del cielo di oggi e dei risultati, invito agli amici, collegamenti che portano alla pagina giusta anche chi è nuovo. */
 (function(){
 "use strict";
@@ -7,12 +7,12 @@ const MA=window.MA, U=MA.ui, V=MA.v27, $=U.$, esc=U.esc;
 const LG=MA.lingua, t=s=>LG?LG.t(s):s;
 const root=document.documentElement;
 if(localStorage.getItem("ma27.big")==="1") root.classList.add("x-big");
+/* nessuna voce sintetica: le voci del telefono non sono all'altezza dell'app */
+try{ if(window.speechSynthesis){ speechSynthesis.cancel(); speechSynthesis.speak=function(){}; } }catch(e){}
 
 if(LG) LG.add({
-"Impostazioni":["Settings","Einstellungen"],"Lingua":["Language","Sprache"],"Voce guida":["Guiding voice","Begleitstimme"],
-"Ti accoglie e ti accompagna, lenta e profonda":["Welcomes and accompanies you, slow and deep","Begrüßt und begleitet dich, langsam und tief"],
-"Musica e suoni":["Music and sounds","Musik und Klänge"],"Luci e animazioni":["Lights and animations","Licht und Animationen"],"Spegnile se preferisci un'app più ferma":["Turn them off for a calmer app","Schalte sie aus für eine ruhigere App"],
-"Testo più grande":["Larger text","Größerer Text"],"Ascolta la voce":["Hear the voice","Stimme anhören"],"Il tuo profilo":["Your profile","Dein Profil"],"Invita chi ami":["Invite someone you love","Lade jemanden ein, den du liebst"],
+"Impostazioni":["Settings","Einstellungen"],"Lingua":["Language","Sprache"],"Musica e suoni":["Music and sounds","Musik und Klänge"],"Luci e animazioni":["Lights and animations","Licht und Animationen"],"Spegnile se preferisci un'app più ferma":["Turn them off for a calmer app","Schalte sie aus für eine ruhigere App"],
+"Testo più grande":["Larger text","Größerer Text"],"Il tuo profilo":["Your profile","Dein Profil"],"Invita chi ami":["Invite someone you love","Lade jemanden ein, den du liebst"],
 "Installa l'app":["Install the app","App installieren"],"Versione classica":["Classic version","Klassische Version"],"Account":["Account","Konto"],"Privacy":["Privacy","Datenschutz"],
 "Lingua e impostazioni":["Language and settings","Sprache und Einstellungen"],
 "Condividi":["Share","Teilen"],"Condividi il tuo cielo di oggi":["Share your sky today","Teile deinen Himmel von heute"],"Condividi il risultato":["Share the result","Ergebnis teilen"],"Condividi questo capitolo":["Share this chapter","Dieses Kapitel teilen"],
@@ -80,15 +80,14 @@ function install(){ if(deferred){ deferred.prompt(); deferred=null; return; } co
 /* ---------- impostazioni dentro il menu ---------- */
 const sw=(k,on)=>`<button type="button" class="x-sw" role="switch" aria-checked="${on}" data-k="${k}"><i></i></button>`;
 const langSeg=cls=>`<div class="x-seg ${cls||""}" role="radiogroup" aria-label="Lingua">${(LG?LG.langs:["it"]).map(l=>`<button type="button" role="radio" aria-checked="${LG&&LG.lang===l}" data-l="${l}" lang="${l}">${LG?LG.names[l]:"Italiano"}</button>`).join("")}</div>`;
-function state(k){ return k==="voce"?(MA.voce?MA.voce.enabled:false):k==="musica"?sessionStorage.getItem("myastro.music")!=="0":k==="luci"?localStorage.getItem("ma27.motion")!=="0":k==="big"?root.classList.contains("x-big"):false; }
+function state(k){ return k==="musica"?sessionStorage.getItem("myastro.music")!=="0":k==="luci"?localStorage.getItem("ma27.motion")!=="0":k==="big"?root.classList.contains("x-big"):false; }
 function build(){ const body=$("#x-uni-body"), head=$(".x-uni-head"), tabs=$("#x-tabs"); if(!body||$("#x-set")) return;
   body.insertAdjacentHTML("afterbegin",`<section class="x-set" id="x-set" aria-label="Impostazioni"><h2>Impostazioni</h2>
    <div class="x-set-row"><span><b>Lingua</b></span>${langSeg()}</div>
-   <div class="x-set-row"><span><b>Voce guida</b><small>Ti accoglie e ti accompagna, lenta e profonda</small></span>${sw("voce",state("voce"))}</div>
    <div class="x-set-row"><span><b>Musica e suoni</b></span>${sw("musica",state("musica"))}</div>
    <div class="x-set-row"><span><b>Luci e animazioni</b><small>Spegnile se preferisci un'app più ferma</small></span>${sw("luci",state("luci"))}</div>
    <div class="x-set-row"><span><b>Testo più grande</b></span>${sw("big",state("big"))}</div>
-   <div class="x-set-links"><button type="button" id="x-voice-test">Ascolta la voce</button><button type="button" id="x-invite">Invita chi ami</button><button type="button" id="x-install"${standalone()?" hidden":""}>Installa l'app</button>
+   <div class="x-set-links"><button type="button" id="x-invite">Invita chi ami</button><button type="button" id="x-install"${standalone()?" hidden":""}>Installa l'app</button>
     <a href="#/profilo">Il tuo profilo</a>${U.P.conto?`<a href="#/conto">Account</a>`:""}${U.P.privacy?`<a href="#/privacy">Privacy</a>`:""}<a href="classica.html" data-ext>Versione classica</a></div></section>`);
   if(tabs&&!tabs.querySelector("[data-set]")) tabs.insertAdjacentHTML("afterbegin",`<button type="button" role="tab" data-set="1">Impostazioni</button>`);
   if(head&&!$("#x-lang")){ const c=$("#x-close"); const b=document.createElement("button"); b.type="button"; b.className="x-btn x-lang"; b.id="x-lang"; b.setAttribute("aria-label","Lingua e impostazioni"); b.textContent=(LG?LG.lang:"it").toUpperCase(); head.insertBefore(b,c); }
@@ -96,12 +95,10 @@ function build(){ const body=$("#x-uni-body"), head=$(".x-uni-head"), tabs=$("#x
   const lb=$("#x-lang"); if(lb) lb.onclick=top; const tb=tabs&&tabs.querySelector("[data-set]"); if(tb) tb.addEventListener("click",top);
   set.addEventListener("click",e=>{ const l=e.target.closest("[data-l]"); if(l&&LG){ LG.set(l.dataset.l); return; }
     const s=e.target.closest(".x-sw"); if(s){ const k=s.dataset.k, on=s.getAttribute("aria-checked")!=="true"; s.setAttribute("aria-checked",on);
-      if(k==="voce"&&MA.voce){ MA.voce.enabled=on; if(on) MA.voce.test(); }
-      if(k==="musica"){ try{ if(on){ sessionStorage.removeItem("myastro.music"); MA.audio.start(); } else { MA.audio.stop(); sessionStorage.setItem("myastro.music","0"); MA.voce&&MA.voce.stop(); } V.drawSnd&&V.drawSnd(); }catch(x){} }
+      if(k==="musica"){ try{ if(on){ sessionStorage.removeItem("myastro.music"); MA.audio.start(); } else { MA.audio.stop(); sessionStorage.setItem("myastro.music","0"); } V.drawSnd&&V.drawSnd(); }catch(x){} }
       if(k==="luci"){ localStorage.setItem("ma27.motion",on?"1":"0"); setTimeout(()=>location.reload(),250); }
       if(k==="big"){ root.classList.toggle("x-big",on); localStorage.setItem("ma27.big",on?"1":"0"); }
       return; }
-    if(e.target.closest("#x-voice-test")){ if(MA.voce){ MA.voce.stop(); MA.voce.test(); } return; }
     if(e.target.closest("#x-invite")){ invite(); return; }
     if(e.target.closest("#x-install")){ install(); return; }
     const ext=e.target.closest("a[data-ext]"); if(ext){ e.stopPropagation(); location.href=ext.getAttribute("href"); } },true);

@@ -153,10 +153,6 @@ html.lx-on .x-ae-stars{scale:1.08;animation:lx-stars linear both;animation-timel
 .lb-prev{color:var(--velo);font-size:.9rem;text-decoration:none;padding:12px 0;min-height:44px}
 .lb-promo-w{margin-top:28px}
 @media (min-width:900px){.lb-body{font-size:calc(1.14rem * var(--lb-fs))}.lb-next b,.lb-promo b{font-size:2rem}}
-/* ================= La voce: sottotitolo ================= */
-.vx-cap{position:fixed;left:0;right:0;bottom:calc(var(--sab) + var(--bar) + 40px);z-index:900;display:flex;justify-content:center;padding:0 18px;pointer-events:none;opacity:0;translate:0 12px;transition:opacity .7s var(--out),translate .7s var(--out)}
-.vx-cap.on{opacity:1;translate:0 0}
-.vx-cap p{pointer-events:auto;max-width:28em;margin:0;text-align:center;font-family:var(--serif);font-style:italic;font-size:1.16rem;line-height:1.38;color:var(--perla);text-wrap:balance;padding:16px 22px;border-radius:26px;background:rgba(5,6,15,.78);border:1px solid var(--filo);box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 60px rgba(255,205,150,.08)}
 .lb-me{margin:1.5em 0 1.7em;padding:18px 20px;border-radius:var(--r-m);border:1px solid var(--acc-line,var(--filo));background:linear-gradient(135deg,oklch(.9 .07 70/.09),oklch(1 0 0/.02))}
 .lb-me span{display:block;font-size:.84rem;color:var(--alba);margin-bottom:6px}
 .lb-me p{margin:0;font-size:.98em;line-height:1.6;color:var(--perla)}
@@ -628,4 +624,6 @@ html.lx-on .x-moon,html.lx-on .h27-core .moon{animation:x-breathe 7s ease-in-out
 .card:not(.img-card)::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:0!important;width:auto!important;height:auto!important;border-radius:inherit!important;pointer-events:none!important;background:radial-gradient(280px circle at var(--mx,50%) var(--my,-40%),oklch(1 0 0/.1),transparent 70%)!important;opacity:0!important;transition:opacity .4s!important;-webkit-mask:none!important;mask:none!important;transform:none!important;animation:none!important}
 .card:not(.img-card):hover::before{opacity:1!important}
 }
+/* nessuna voce sintetica */
+#n2-v,#ns-v,label:has(#prat-voice){display:none!important}
 }
