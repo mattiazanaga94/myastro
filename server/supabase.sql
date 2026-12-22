@@ -212,3 +212,20 @@ revoke execute on function public.ma_salva(text,text,bigint,text,text), public.m
 grant execute on function public.ma_salva(text,text,bigint,text,text), public.ma_carica(text,text), public.ma_elimina(text,text),
   public.ma_invito(text,text,text), public.ma_inviti(text,text), public.ma_push_iscrivi(text,text,int,text), public.ma_push_togli(text) to anon, authenticated;
 grant execute on function public.ma_srv_segreti(), public.ma_srv_segreto(text,text), public.ma_srv_dovuti(int), public.ma_srv_via(text[]), public.ma_srv_ha(text) to service_role;
+
+-- ===== orari (migrazione "myastro_orari") =====
+-- ogni ora la funzione ma-avviso manda i richiami del giorno; di notte la pulizia
+create extension if not exists pg_cron with schema pg_catalog;
+create extension if not exists pg_net with schema extensions;
+
+create or replace function privato.suona() returns bigint
+language sql security definer set search_path = '' as $$
+  select net.http_post(
+    url := 'https://jqrczhdheyvuacgogjvo.supabase.co/functions/v1/ma-avviso',
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-ma-cron', (select valore from privato.segreti where nome = 'cron')),
+    body := '{}'::jsonb,
+    timeout_milliseconds := 120000) $$;
+revoke execute on function privato.suona() from public, anon, authenticated;
+
+select cron.schedule('ma-avviso-ogni-ora', '1 * * * *', 'select privato.suona()');
+select cron.schedule('ma-pulizia', '40 3 * * *', 'select privato.pulizia(); delete from cron.job_run_details where end_time < now() - interval ''7 days''');
