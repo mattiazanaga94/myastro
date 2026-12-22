@@ -151,7 +151,7 @@ const moonAt=t=>MA.signOf(MA.chart(new Date(t)).pos.luna).z;
 /* domani, nel cielo vero: se la Luna cambia segno, anche a che ora */
 function tomorrow(){ const a=new Date(); a.setHours(24,0,0,0); const b=new Date(a); b.setDate(b.getDate()+1); let lo=+a, hi=+b-6e4; const z0=moonAt(lo), z1=moonAt(hi);
   if(z0.id===z1.id) return {z:z0,at:null}; while(hi-lo>6e4){ const m=(lo+hi)/2; moonAt(m).id===z0.id?lo=m:hi=m; } return {z:z1,at:new Date(hi)}; }
-function home(){ const host=$("#view .h27"); if(!host||$(".fl-home",host)) return; const s=cm(), id=s.cur, w=id?where(id):null, p=id&&prog(id), at=$(".vv-home",host)||$(".h27-h",host); if(!at) return;
+function home(){ const host=$("#view .h27"); if(!host||$(".fl-home",host)) return; const s=cm(), id=s.cur, w=id?where(id):null, p=id&&prog(id), at=$(".vv-home",host)||$(".h27-dopo",host); if(!at) return;
   let k="Un cammino di sette giorni", b="Una lettura, una pratica, una domanda. Comincia da te.", h="#/cammino", d="";
   if(w&&!w.end){ h="#/cammino/"+id; d=dots(id,w); k=p.n; b=w.wait?"Per oggi è tutto. Domani: "+p.t:"Giorno "+(w.i+1)+": "+p.t; }
   else if(w&&w.end){ k="Hai compiuto un cammino"; b="Quando vuoi, ce n'è un altro che ti aspetta."; }

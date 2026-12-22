@@ -35,7 +35,7 @@ function wheel(z){ const zi=MA.zodiac.findIndex(x=>x.id===z.id), off=zi*30+15-27
 U.P.home=()=>{ const p=U.me(); if(!p) return ""; try{ legacyHome(); }catch(e){} /* tiene il conto dei giorni di fila */
   const S=U.S(), z=p.z, today=U.today(), h=MA.horoscope(z.id,today,"giorno"), m=U.moon();
   const r=MA.rng(p.name+today), card=U.deck[Math.floor(r()*78)], next=(MA.astroEvents||[]).find(e=>e[0]>=today);
-  const W=wheel(z); const img=k=>V.thumb(MA.IMG[k]||MA.IMG.default);
+  const W=wheel(z), T=MA.trova; const img=k=>V.thumb(MA.IMG[k]||MA.IMG.default);
   const tiles=[
    `<a class="h27-t card-day" href="#/tarocchi"><span class="k">La carta di oggi</span><img src="img/tarot/${card.id}.jpg" alt="${esc(card.name)}" width="300" height="520" decoding="async"><h3>${esc(card.name)}</h3><p>${esc(card.up)}</p></a>`,
    `<a class="h27-t moon-day" href="#/luna"><span class="k">La Luna stasera, illuminata al ${m.ill}%</span>${moon27(m.f)}<h3>${esc(m.name)}</h3><p>${esc(m.meaning)}</p></a>`,
@@ -46,8 +46,6 @@ U.P.home=()=>{ const p=U.me(); if(!p) return ""; try{ legacyHome(); }catch(e){} 
    `<a class="h27-t" href="#/live" style="--img:url('${img("live")}')"><span class="k">Da telefoni diversi</span><h3>Gioca a distanza</h3><p>Crea una stanza, invita con un link: fino a 6 in diretta.</p></a>`,
    `<a class="h27-t" href="#/notte" style="--img:url('${img("notte")}')"><span class="k">Prima di dormire</span><h3>Una costellazione per la buonanotte</h3><p>Storia e musica, a luci basse.</p></a>`
   ].join("");
-  const TARGET=["oroscopo","live","coppia","test","tarocchi","sapere","tradizioni"];
-  const worlds=U.NAV.map(([g,it],i)=>{ const w=V.WORLDS[Math.min(i,6)]; return `<a class="h27-w" href="#/${TARGET[i]||it[0][0]}" data-world="${i}" style="--hue:${w.hue};--img:url('${img(w.img)}')"><span>${it.length} ${it.length===1?"sezione":"sezioni"}</span><h3>${esc(V.clean(g))}</h3><p>${esc(w.say)}</p></a>`; }).join("");
   return `<div class="h27">
    <div class="h27-topgrid">
     <div>
@@ -57,14 +55,18 @@ U.P.home=()=>{ const p=U.me(); if(!p) return ""; try{ legacyHome(); }catch(e){} 
      <p class="h27-hint" id="h27-hint">Trascina la ruota per vedere il cielo degli altri giorni</p>
     </div>
     <div>
+     <div class="tv-qs">${T.rapidi().map(T.tasto).join("")}</div>
+     <p class="tv-cam"><a href="#/m/scelti">Cambia questi tasti</a></p>
      <p class="h27-say" id="h27-say"></p>
      <div class="h27-sign" id="h27-sign"></div>
     </div>
    </div>
-   <div class="h27-h"><h2>Oggi per te</h2><a href="#/mattino">Il mio mattino</a></div>
+   <div class="h27-h"><h2>Oggi per te</h2></div>
    <div class="h27-strip">${tiles}</div>
-   <div class="h27-h"><h2>Sette mondi</h2><a href="#" id="h27-all">Vedi tutto</a></div>
-   <div class="h27-worlds">${worlds}</div>
+   <div class="h27-h"><h2>Tutto MyAstro</h2></div>
+   ${T.porte()}
+   <div class="h27-h h27-vivo"><h2>Giorno dopo giorno</h2></div>
+   <div class="h27-dopo"></div>
    <div class="h27-h"><h2>Con chi viaggi</h2></div>
    <div class="h27-seg" role="group" aria-label="Modalità">${["singolo","coppia","gruppo"].map(x=>`<button data-mode="${x}" class="${S.mode===x?"on":""}" aria-pressed="${S.mode===x}">${x==="singolo"?"Da solo":x==="coppia"?"In coppia":"In gruppo"}</button>`).join("")}</div>
    <p class="h27-foot">${S.streak&&S.streak.count>1?`Sei qui da ${S.streak.count} giorni di fila. `:""}<a href="#/profilo">Profilo e badge</a></p>
@@ -102,9 +104,6 @@ U.A.home=()=>{ const p=U.me(), sky=$("#h27-sky"); if(!p||!sky) return; const z=p
   sky.addEventListener("pointermove",e=>{ if(!on) return; const dx=e.clientX-sx, dy=e.clientY-sy; if(!lock){ if(Math.abs(dx)<8&&Math.abs(dy)<8) return; lock=Math.abs(dx)>Math.abs(dy)?1:2; if(lock===1){ try{ sky.setPointerCapture(e.pointerId); }catch(x){} sky.classList.add("drag"); } }
     if(lock!==1) return; const v=Math.max(-365,Math.min(365,base+Math.round(dx/16))); if(v!==day){ day=v; paint(); } });
   const end=()=>{ on=false; sky.classList.remove("drag"); }; sky.addEventListener("pointerup",end); sky.addEventListener("pointercancel",end);
-  /* mondi: aprono il menu sul mondo scelto */
-  $$(".h27-w").forEach(a=>a.addEventListener("click",e=>{ e.preventDefault(); MA.menu.open(+a.dataset.world); }));
-  $("#h27-all").onclick=e=>{ e.preventDefault(); MA.menu.open(); };
   $$(".h27-seg [data-mode]").forEach(b=>b.onclick=()=>{ const S=U.S(); S.mode=b.dataset.mode; U.save(); if(S.mode==="singolo") U.route(); else location.hash="#/"+S.mode; });
 };
 })();

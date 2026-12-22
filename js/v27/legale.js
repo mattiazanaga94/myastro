@@ -88,7 +88,7 @@ function nascondiAdulti(){ if(!minore()) return; U.NAV.forEach(g=>{ const i=g[1]
 nascondiAdulti();
 
 /* ---------- pagina "Privacy e dati" ---------- */
-const NOMI={"myastro.v1":"Profilo, diario, test e progressi","myastro.palm":"Lettura della mano (solo misure, nessuna foto)","myastro.bauli":"Bauli e collezione","myastro.legale":"Consensi","myastro.conto":"Chiave del conto e stato del salvataggio","myastro.dev":"Impostazioni di questo telefono","ma27.lang":"Lingua","ma27.motion":"Luci e animazioni"};
+const NOMI={"myastro.v1":"Profilo, diario, test e progressi","myastro.palm":"Lettura della mano (solo misure, nessuna foto)","myastro.bauli":"Bauli e collezione","myastro.legale":"Consensi","myastro.conto":"Chiave del conto e stato del salvataggio","myastro.dev":"Impostazioni di questo telefono","ma27.lang":"Lingua","ma27.rapidi":"I tasti scelti per la Home","ma27.usi":"Le sezioni che apri di più","ma27.motion":"Luci e animazioni"};
 function tabella(){ const r=[]; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(/^(myastro|ma27)/.test(k)) r.push([k,(localStorage.getItem(k)||"").length]); }
   r.sort((a,b)=>b[1]-a[1]); const kb=n=>n<1024?n+" B":(n/1024).toFixed(1).replace(".",",")+" KB";
   return `<table class="lg-chiavi"><tbody>${r.map(([k,n])=>`<tr><td><b>${esc(T(NOMI[k]||k))}</b></td><td>${kb(n)}</td></tr>`).join("")}</tbody></table>`; }
