@@ -1,0 +1,61 @@
+/* ===== MyAstro · Il filo: cammini, "E adesso", domani ===== */
+.fl-dots{display:flex;gap:7px;align-items:center}
+.fl-dots i{width:9px;height:9px;border-radius:50%;border:1px solid var(--alba);opacity:.45}
+.fl-dots i.on{background:var(--alba);opacity:1}
+.fl-dots i.now{opacity:1;box-shadow:0 0 0 3px oklch(.9 .08 80/.18)}
+
+/* home */
+#view a.fl-home{display:grid;gap:6px;margin:10px 0 0;padding:16px 18px;border-radius:var(--r-m);border:1px solid var(--filo-2);background:linear-gradient(120deg,oklch(.32 .06 70/.42),oklch(.2 .04 272/.6));color:var(--perla);text-decoration:none}
+.fl-home small,.fl-dom small,.fl-k{color:var(--alba);font-size:.84rem}
+.fl-home b{font:italic 400 1.14rem/1.28 var(--serif);text-wrap:pretty}
+.fl-home .fl-dots{margin-top:6px}
+.fl-dom{margin:56px 0 0;padding:26px 0 4px;border-top:1px solid var(--filo);text-align:center}
+.fl-dom h2{margin:8px 0 6px;font-size:1.6rem;line-height:1.18;text-wrap:balance}
+.fl-dom p{margin:0 auto;max-width:44ch;color:var(--velo)}
+
+/* E adesso */
+#view a.fl-n{display:flex;align-items:center;gap:14px;min-height:68px;padding:14px 4px;border-bottom:1px solid var(--filo);color:var(--perla);text-decoration:none}
+.fl-n span{display:grid;gap:3px;flex:1;min-width:0}
+.fl-n b{font:500 1.08rem/1.25 var(--sans)}
+.fl-n small{color:var(--velo);font-size:.92rem;line-height:1.4}
+.fl-n i{flex:none;display:grid;place-items:center;color:var(--alba)}
+.fl-n i svg{width:20px;height:20px}
+#view a.fl-n.first{padding:18px;margin-bottom:6px;border:1px solid var(--filo-2);border-radius:var(--r-m);background:linear-gradient(120deg,oklch(.32 .06 70/.42),oklch(.2 .04 272/.6))}
+
+/* cammini */
+.fl-list{display:grid;gap:14px;margin-top:26px}
+#view a.fl-card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-height:230px;padding:24px;border:1px solid var(--filo);border-radius:var(--r-l);color:var(--perla);text-decoration:none;background:var(--notte)}
+.fl-card::before,.fl-card::after{content:"";position:absolute;inset:0;z-index:-2;background:var(--img) center/cover no-repeat}
+.fl-card::after{z-index:-1;background:linear-gradient(180deg,rgba(5,6,15,.2),rgba(5,6,15,.74) 50%,rgba(5,6,15,.95))}
+.fl-card>span:first-child{font-size:.86rem;color:var(--alba)}
+.fl-card b{font:500 1.6rem/1.14 var(--serif);text-wrap:balance}
+.fl-card small{color:var(--velo);font-size:.94rem;line-height:1.45}
+.fl-card .fl-dots{margin-top:8px}
+.fl-start,.fl-close{display:grid;justify-items:center;gap:12px;margin:26px 0 0;text-align:center}
+.fl-top{display:flex;justify-content:center;margin:22px 0 0}
+.fl-wait{text-align:center;color:var(--velo);margin:40px 0}
+.fl-idx{list-style:none;margin:14px 0 0;padding:0}
+.fl-idx li{display:flex;gap:16px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--filo)}
+.fl-idx i{font:400 1.05rem/1 var(--serif);color:var(--alba);min-width:1.2em}
+.fl-idx b{font-weight:500}
+#view .fl-day{max-width:680px;margin-inline:auto}
+.vv-sec>p.fl-text{font-size:1.1rem;line-height:1.65;color:var(--perla)}
+.fl-steps{display:grid;gap:10px;margin:22px 0}
+#view a.fl-step{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;border:1px solid var(--filo-2);border-radius:var(--r-m);color:var(--perla);text-decoration:none}
+.fl-step>i{flex:none;width:14px;height:14px;border-radius:50%;border:1px solid var(--alba)}
+.fl-step.ok>i{background:var(--alba)}
+.fl-step span{display:grid;gap:2px;flex:1;min-width:0}
+.fl-step small{color:var(--velo);font-size:.84rem}
+.fl-step b{font-weight:500;line-height:1.3}
+.fl-step em{font-style:normal;font-size:.9rem;color:var(--alba)}
+.vv-in.fl-q{max-width:none;margin:26px 0 0}
+.vv-in.fl-q>span{font:italic 400 1.24rem/1.35 var(--serif);color:var(--perla);margin-bottom:12px}
+.fl-past article{padding:20px 0;border-bottom:1px solid var(--filo)}
+.fl-past small{color:var(--alba);font-size:.84rem}
+.fl-past h3{margin:4px 0 6px}
+.fl-past p{margin:0 0 8px;max-width:62ch}
+.fl-pq{color:var(--velo)}
+.fl-pa{white-space:pre-wrap;padding-left:14px;border-left:1px solid var(--alba)}
+.fl-pl{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.92rem}
+.fl-pl a{display:inline-flex;align-items:center;min-height:40px}
+@media (min-width:760px){.fl-list{grid-template-columns:1fr 1fr}.fl-card:last-child:nth-child(odd){grid-column:1/-1}.fl-steps{grid-template-columns:1fr 1fr}}
