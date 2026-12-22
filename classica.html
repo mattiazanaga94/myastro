@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MyAstro – Il portale delle stelle</title>
+<meta name="theme-color" content="#050506">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/noir.css">
+<link rel="stylesheet" href="css/fx.css">
+<link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/runner.css">
+<link rel="stylesheet" href="css/multi.css">
+<link rel="stylesheet" href="css/intro.css">
+<link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/sapere.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+</head>
+<body>
+<canvas id="sky"></canvas>
+<button class="btn ghost menu-btn" id="menu" aria-label="Menu">☰</button>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="orb"></div><b>MyAstro</b></div>
+    <nav class="nav" id="nav"></nav>
+  </aside>
+  <main class="main" id="view"></main>
+</div>
+<script>if(/^#\/(live|sfide)\//.test(location.hash)) sessionStorage.setItem("myastro.after",location.hash);</script>
+<script src="js/data/zodiac.js"></script>
+<script src="js/data/planets.js"></script>
+<script src="js/data/tarot.js"></script>
+<script src="js/data/esoteric.js"></script>
+<script src="js/data/world.js"></script>
+<script src="js/data/generator.js"></script>
+<script src="js/data/events.js"></script>
+<script src="js/data/expand.js"></script>
+<script src="js/data/images.js"></script>
+<script src="js/data/tests.js"></script>
+<script src="js/data/more.js"></script>
+<script src="js/astro.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/live.js"></script>
+<script src="js/app.js"></script>
+<script src="js/tarotdeep.js"></script>
+<script src="js/pages2.js"></script>
+<script src="js/pages3.js"></script>
+<script src="js/pages4.js"></script>
+<script src="js/pages5.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/data/sapere1.js"></script>
+<script src="js/data/sapere2.js"></script>
+<script src="js/data/sapere3.js"></script>
+<script src="js/data/sapere4.js"></script>
+<script src="js/data/sapere5.js"></script>
+<script src="js/data/sapere6.js"></script>
+<script src="js/data/sapere7.js"></script>
+<script src="js/data/sapere8.js"></script>
+<script src="js/data/sapere9.js"></script>
+<script src="js/data/const.js"></script>
+<script src="js/data/wimg.js"></script>
+<script src="js/sapere.js"></script>
+<script src="js/notte.js"></script>
+<script src="js/data/testdeep.js"></script>
+<script src="js/multi.js"></script>
+<script src="js/space3d.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/scrollfx.js"></script>
+<script src="js/taps.js"></script>
+<script src="js/data/cimg.js"></script>
+<script src="js/cardimg.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/manopage.js"></script>
+<script src="js/palmcam.js"></script>
+<script src="js/search.js"></script>
+<script src="js/data/wiki.js"></script>
+<script src="js/wikiblock.js"></script>
+<script>/* le pagine ridefinite dopo l'avvio (es. multiplayer) vengono ridisegnate */(function(){var pg=(location.hash.slice(2).split("/")[0])||"home",U=MA.ui;if(U.P[pg]!==(MA._p0||{})[pg]||U.A[pg]!==(MA._a0||{})[pg])U.route();})();</script>
+<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js");</script>
+</body>
+</html>
