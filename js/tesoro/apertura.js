@@ -7,7 +7,7 @@
    Gli oggetti sono già stati assegnati e salvati prima che questa scena cominci (vedi stato.js). */
 (function () {
   const T = MA.tz, esc = MA.ui.esc;
-  const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches || localStorage.getItem("ma27.motion") === "0";
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const vib = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
 
@@ -167,6 +167,8 @@
     razzo: { html: rocketSvg, mode: "launch", need: 2, hint: ["Lancialo verso l'alto", "Tocca ancora: la miccia è accesa"], open: 2300 }
   };
 
+  T.chestArt = (type) => { const ch = T.CHESTS[type]; return ch ? (KINDS[ch.kind] || KINDS.scrigno).html(ch) : ""; };
+
   /* ---------- la scena ---------- */
   let current = null;
   T.playing = () => !!current;
@@ -324,7 +326,7 @@
         sum.innerHTML = '<h2 tabindex="-1">' + esc(head) + '</h2><div class="tz-sum-grid n' + res.items.length + '">' + res.items.map((r) => '<button type="button" class="tz-sum-c" data-id="' + esc(r.id) + '" aria-label="' + esc(r.item.n + ", " + T.RAR[r.item.r].n) + '">' + T.card(r.item, { locked: false, tag: r.nuovo ? "Nuovo" : "" }) + "</button>").join("") + "</div>" +
           (total ? '<p class="tz-sum-dust"><i class="tz-dust-i"></i><b>+<span data-n="' + total + '">0</span></b> polvere di stelle</p>' : "") +
           notes.map((n) => '<p class="tz-sum-note">' + esc(n) + "</p>").join("") +
-          '<div class="tz-sum-act"><button type="button" class="tz-btn" data-act="close">Continua</button><button type="button" class="tz-btn ghost" data-act="coll">Vedi la collezione</button></div>';
+          '<div class="tz-sum-act"><button type="button" class="btn gold" data-act="close">Continua</button><button type="button" class="btn ghost" data-act="coll">Vedi la collezione</button></div>';
         sum.hidden = false; requestAnimationFrame(() => sum.classList.add("on")); snd.done();
         const n = sum.querySelector("[data-n]"); if (n) { const to = +n.dataset.n, t0 = performance.now(); (function cnt(now) { const k = Math.min(1, (now - t0) / 900); n.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1 && !closed) requestAnimationFrame(cnt); })(t0); }
         setTimeout(() => { const b = sum.querySelector('[data-act="close"]'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }, 80);

@@ -138,11 +138,12 @@
     ["Vul", 0, "La Volpetta. Qui, nel 1967, fu scoperta la prima pulsar."]
   ];
   const CL = MA.CONSTL || {};
+  const CN = { Cae: "Bulino", Cas: "Cassiopea", Equ: "Cavallino", Eri: "Eridano", Hya: "Idra", Hyi: "Idra Maschio", Oph: "Ofiuco", Vol: "Pesce Volante", Dra: "Drago" };
   CO.forEach(([iau, r, d]) => {
     const c = CL[iau]; if (!c) return;
     const sign = ZC[iau], z = sign && (MA.zodiac || []).find((x) => x.id === sign);
     add({
-      id: "cos-" + iau, set: "costellazioni", r, n: c.n.replace("Ofiucho", "Ofiuco").replace("Bulino dello Incisore", "Bulino"), iau, el: z ? z.element : "", segni: sign ? [sign] : [],
+      id: "cos-" + iau, set: "costellazioni", r, n: CN[iau] || c.n, iau, el: z ? z.element : "", segni: sign ? [sign] : [],
       d, u: sign ? "È la figura in cielo del tuo segno, se sei " + (z ? z.name : "") + ": cercala nelle notti limpide e salutala. In vetrina ricorda da dove vieni." : "Cercala in una notte senza Luna, lontano dalle luci. Chi la trova da solo non la dimentica più.",
       link: "#/notte"
     });
@@ -281,7 +282,7 @@
     [10, "dust", 60], [30, "geode"], [60, "dust", 100], [100, "nebulosa"], [150, "dust", 150], [220, "sigillo"], [300, "geode"], [400, "dust", 250],
     [520, "nebulosa"], [660, "sigillo"], [820, "dust", 400], [1000, "radioso"], [1250, "sigillo"], [1500, "nebulosa"], [1800, "radioso"], [2200, "sigillo"], [2600, "radioso"], [3000, "radioso"]
   ];
-  T.TITLES = [[0, "Viandante"], [60, "Cercatore di stelle"], [220, "Custode dei segni"], [520, "Lettore del cielo"], [1000, "Guardiano dell'alba"], [1800, "Maestro delle costellazioni"], [3000, "Voce del firmamento"]];
+  T.TITLES = [[0, "Viandante"], [60, "Occhi al cielo"], [220, "Custode dei segni"], [520, "Interprete del cielo"], [1000, "Sentinella dell'alba"], [1800, "Guida delle costellazioni"], [3000, "Voce del firmamento"]];
 
   /* ---------- missioni del giorno: si completano visitando o usando una sezione ---------- */
   T.MISSIONS = [
