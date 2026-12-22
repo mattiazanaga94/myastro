@@ -81,7 +81,7 @@ function install(){ if(deferred){ deferred.prompt(); deferred=null; return; } co
 const sw=(k,on)=>`<button type="button" class="x-sw" role="switch" aria-checked="${on}" data-k="${k}"><i></i></button>`;
 const langSeg=cls=>`<div class="x-seg ${cls||""}" role="radiogroup" aria-label="Lingua">${(LG?LG.langs:["it"]).map(l=>`<button type="button" role="radio" aria-checked="${LG&&LG.lang===l}" data-l="${l}" lang="${l}">${LG?LG.names[l]:"Italiano"}</button>`).join("")}</div>`;
 function state(k){ return k==="musica"?sessionStorage.getItem("myastro.music")!=="0":k==="luci"?localStorage.getItem("ma27.motion")!=="0":k==="big"?root.classList.contains("x-big"):false; }
-function build(){ const body=$("#x-uni-body"), head=$(".x-uni-head"), tabs=$("#x-tabs"); if(!body||$("#x-set")) return;
+function build(){ const body=$("#x-uni-body"), head=$(".x-uni-head"); if(!body||$("#x-set")) return;
   body.insertAdjacentHTML("afterbegin",`<section class="x-set" id="x-set" aria-label="Impostazioni"><h2>Impostazioni</h2>
    <div class="x-set-row"><span><b>Lingua</b></span>${langSeg()}</div>
    <div class="x-set-row"><span><b>Musica e suoni</b></span>${sw("musica",state("musica"))}</div>
@@ -89,10 +89,8 @@ function build(){ const body=$("#x-uni-body"), head=$(".x-uni-head"), tabs=$("#x
    <div class="x-set-row"><span><b>Testo più grande</b></span>${sw("big",state("big"))}</div>
    <div class="x-set-links"><button type="button" id="x-invite">Invita chi ami</button><button type="button" id="x-install"${standalone()?" hidden":""}>Installa l'app</button>
     <a href="#/profilo">Il tuo profilo</a>${U.P.conto?`<a href="#/conto">Account</a>`:""}${U.P.privacy?`<a href="#/privacy">Privacy</a>`:""}<a href="classica.html" data-ext>Versione classica</a></div></section>`);
-  if(tabs&&!tabs.querySelector("[data-set]")) tabs.insertAdjacentHTML("afterbegin",`<button type="button" role="tab" data-set="1">Impostazioni</button>`);
-  if(head&&!$("#x-lang")){ const c=$("#x-close"); const b=document.createElement("button"); b.type="button"; b.className="x-btn x-lang"; b.id="x-lang"; b.setAttribute("aria-label","Lingua e impostazioni"); b.textContent=(LG?LG.lang:"it").toUpperCase(); head.insertBefore(b,c); }
-  const set=$("#x-set"); const top=()=>{ body.scrollTo({top:0,behavior:V.REDUCE?"auto":"smooth"}); set.classList.add("x-flash"); setTimeout(()=>set.classList.remove("x-flash"),1600); };
-  const lb=$("#x-lang"); if(lb) lb.onclick=top; const tb=tabs&&tabs.querySelector("[data-set]"); if(tb) tb.addEventListener("click",top);
+  if(head&&!$("#x-lang")){ const c=$("#x-cerca"); const b=document.createElement("button"); b.type="button"; b.className="x-btn x-lang"; b.id="x-lang"; b.setAttribute("aria-label","Lingua e impostazioni"); b.textContent=(LG?LG.lang:"it").toUpperCase(); head.insertBefore(b,c); }
+  const set=$("#x-set"), lb=$("#x-lang"); if(lb) lb.onclick=()=>MA.menu.impostazioni();
   set.addEventListener("click",e=>{ const l=e.target.closest("[data-l]"); if(l&&LG){ LG.set(l.dataset.l); return; }
     const s=e.target.closest(".x-sw"); if(s){ const k=s.dataset.k, on=s.getAttribute("aria-checked")!=="true"; s.setAttribute("aria-checked",on);
       if(k==="musica"){ try{ if(on){ sessionStorage.removeItem("myastro.music"); MA.audio.start(); } else { MA.audio.stop(); sessionStorage.setItem("myastro.music","0"); } V.drawSnd&&V.drawSnd(); }catch(x){} }

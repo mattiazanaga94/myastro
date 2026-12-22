@@ -1,0 +1,75 @@
+/* ===== MyAstro · Trova: menu, gruppi, tasti rapidi ===== */
+.tv{max-width:860px;margin:0 auto;padding-top:calc(var(--sat) + var(--bar) + 14px)}
+.tv a{text-decoration:none;color:var(--perla)}
+.tv-h{text-align:center;margin:0 0 6px}
+.tv-h h1{margin:0;font:italic 400 clamp(2.2rem,10vw,3.1rem)/1.05 var(--script,var(--serif));color:var(--oro-ch,var(--alba));letter-spacing:-.01em}
+.tv-h p{margin:8px auto 0;max-width:34ch;color:var(--velo);font-size:1rem;line-height:1.45}
+.tv-h .fg-box{margin:10px 0 0}
+.tv-s{margin:30px 0 0}
+.tv-s h2{margin:0 0 6px;font:500 1.02rem/1.2 var(--sans);color:var(--oro,var(--alba));letter-spacing:0;text-align:left}
+
+/* una voce: icona, nome, a che cosa serve */
+.tv-l{display:grid;grid-template-columns:minmax(0,1fr)}
+.tv-r{display:flex;align-items:center;gap:16px;width:100%;min-height:72px;padding:10px 0;border:0;border-bottom:1px solid var(--filo);background:none;color:var(--perla);text-align:left;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tv-l>.tv-r:last-child{border-bottom-color:transparent}
+.tv-r:active{background:oklch(1 0 0/.05)}
+.tv-ic{flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:4px;border:1px solid var(--oro-filo,var(--filo-2));color:var(--oro-ch,var(--alba));background:rgba(230,196,134,.05)}
+.tv-i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.tv-tx{min-width:0;display:grid;gap:3px}
+.tv-tx b{font:500 1.08rem/1.25 var(--sans);color:var(--perla)}
+.tv-tx small{font:400 .9rem/1.35 var(--sans);color:var(--velo)}
+
+/* i sei tasti rapidi */
+.tv-qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#view a.tv-q{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;min-height:118px;padding:16px 6px 12px;border:1px solid var(--oro-filo,var(--filo-2));border-radius:5px;background:oklch(.17 .035 272/.72);color:var(--perla);text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.tv-q .tv-ic{width:44px;height:44px;border:0;background:none}
+.tv-q .tv-i{width:38px;height:38px;stroke-width:1.05}
+.tv-q b{font:500 .95rem/1.22 var(--sans);text-wrap:balance;overflow-wrap:anywhere}
+#view a.tv-q:active,.tv-g:active{scale:.98}
+
+.tv-cam{margin:4px 0 0;text-align:center}
+#view .tv-cam a{display:inline-block;padding:12px 14px;color:var(--velo);font:400 .9rem/1 var(--sans);text-decoration:underline;text-decoration-color:var(--filo-2);text-underline-offset:4px}
+/* sul telefono la ruota lascia posto ai tasti: si vedono appena si apre l'app */
+@media (max-width:759px){.h27 .h27-sky{width:min(76%,36vh)}.h27 .h27-hint:not(:has(.h27-now)){display:none}.h27 .h27-date{margin:8px 0 10px}}
+
+/* i sei gruppi: la foto sopra, le parole sotto, mai una sull'altra */
+.tv-gs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+.tv-g{display:block;min-width:0;color:var(--perla);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.tv-g img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px;background:var(--crepuscolo);box-shadow:0 0 0 1px var(--oro-filo,var(--filo-2))}
+.tv-g[href$="futuro"] img{object-position:50% 42%}
+.tv-g b{display:block;margin:10px 0 0;font:500 1.16rem/1.2 var(--sans)}
+.tv-g small{display:block;margin:3px 0 0;font:400 .88rem/1.35 var(--sans);color:var(--velo)}
+
+/* dalla A alla Z */
+.tv-az{position:sticky;top:calc(var(--sat) + var(--bar));z-index:5;display:flex;gap:2px;overflow-x:auto;margin:16px calc(-1 * var(--pad)) 0;padding:4px var(--pad);background:var(--notte);border-block:1px solid var(--filo);scrollbar-width:none}
+.tv-az::-webkit-scrollbar{display:none}
+.tv-az button{flex:none;width:44px;height:44px;border:0;background:none;color:var(--oro-ch,var(--alba));font:500 1.05rem/1 var(--sans);cursor:pointer}
+
+/* scelta dei tasti */
+.tv-chs{display:flex;flex-wrap:wrap;gap:8px}
+.tv-ch{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:6px 14px 6px 10px;border:1px solid var(--filo-2);border-radius:4px;background:oklch(1 0 0/.04);color:var(--perla);font:500 .94rem/1.2 var(--sans);text-align:left;cursor:pointer}
+.tv-ch .tv-i{flex:none;width:22px;height:22px;color:var(--oro,var(--alba))}
+.tv-ch[aria-pressed=true]{background:linear-gradient(180deg,var(--oro-ch,var(--alba)),var(--alba-2));border-color:transparent;color:#1b1309}
+.tv-ch[aria-pressed=true] .tv-i{color:#1b1309}
+.tv-fine{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:34px 0 0}
+
+/* il menu a tutto schermo */
+.x-uni-sp{flex:1}
+.x-uni .tv{padding:14px calc(18px + var(--sar)) 0 calc(18px + var(--sal))}
+.x-uni:not([data-v=cerca]) .x-q,.x-uni[data-v=cerca] .x-uni-sp,.x-uni:not([data-v=menu]) #x-lang{display:none}
+.x-uni:not([data-v=menu]) #tv-menu,.x-uni:not([data-v=set]) #x-set,.x-uni:not([data-v=cerca]) #x-results{display:none}
+.tv-piede{margin-top:20px;border-top:1px solid var(--filo)}
+.x-uni .tv-r{min-height:64px}
+.x-uni .tv-ic{width:42px;height:42px}
+.x-uni [hidden]{display:none}
+
+@media (min-width:760px){
+  .tv-l{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}
+  .tv-gs{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}
+  .tv-piede{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (hover:hover){.tv-r:hover .tv-ic,#view a.tv-q:hover{border-color:var(--oro,var(--alba))}.tv-r:hover b,.tv-g:hover b{color:var(--oro-ch,var(--alba))}}
+@media (max-width:340px){.tv-qs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:is(.tv,.x-uni) :is(a,button):focus-visible,#view a.tv-q:focus-visible{outline:2px solid var(--alba);outline-offset:2px}
+/* sul pulsante dorato le parole sono scure, e sta al centro come il resto */
+#view button.h27-pill.x-share-day{display:flex;margin:18px auto 0;color:#1b1309;cursor:pointer}

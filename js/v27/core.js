@@ -43,7 +43,8 @@ const WORLDS=[
  {k:"oracoli",hue:312,mode:0,img:"tarocchi",say:"Tarocchi, rune, I Ching, sogni"},
  {k:"conoscenza",hue:172,mode:2,img:"pianeti",say:"Zodiaco, pianeti, numeri, chakra"},
  {k:"mondo",hue:38,mode:6,img:"tradizioni",say:"Tradizioni, storia, scienza, libri"}];
-const worldOf=id=>{ const i=U.NAV.findIndex(g=>g[1].some(x=>x[0]===id)); return i<0?0:Math.min(i,WORLDS.length-1); };
+const MONDI={oggi:0,futuro:4,chisei:5,giochi:3,coppia:2,impara:6,tu:0};
+const worldOf=id=>{ if(id==="m") return MONDI[location.hash.split("/")[2]]||0; const i=U.NAV.findIndex(g=>g[1].some(x=>x[0]===id)); return i<0?0:Math.min(i,WORLDS.length-1); };
 MA.v27.WORLDS=WORLDS; MA.v27.worldOf=worldOf;
 const labelOf=id=>{ for(const g of U.NAV) for(const x of g[1]) if(x[0]===id) return clean(x[2]).trim(); return ""; };
 MA.v27.labelOf=labelOf;
@@ -54,6 +55,7 @@ const IC={
  card:'<rect x="6.5" y="3.5" width="11" height="17" rx="2"/><path d="M12 8.2l2.1 3.8-2.1 3.8L9.9 12z"/>',
  dice:'<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r=".9" fill="currentColor"/><circle cx="15" cy="15" r=".9" fill="currentColor"/><circle cx="15" cy="9" r=".9" fill="currentColor"/><circle cx="9" cy="15" r=".9" fill="currentColor"/>',
  live:'<circle cx="8.5" cy="9" r="2.8"/><circle cx="16" cy="10" r="2.3"/><path d="M3.2 19c.7-3 2.7-4.6 5.3-4.6s4.6 1.6 5.3 4.6M14.8 15c2.7-.5 4.9.9 5.9 4"/>',
+ chi:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c.7-4.300 3.400-6.200 7.200-6.200s6.500 1.900 7.200 6.200"/>',
  two:'<circle cx="9" cy="12" r="5.2"/><circle cx="15" cy="12" r="5.2"/>',
  back:'<path d="M14.5 5.5L8 12l6.5 6.5"/>',
  close:'<path d="M6 6l12 12M18 6L6 18"/>',
@@ -65,7 +67,8 @@ const svg=(k,c="")=>`<svg class="x-i ${c}" viewBox="0 0 24 24" aria-hidden="true
 MA.v27.svg=svg;
 
 /* ---------- struttura: barra, dock, menu ---------- */
-const DOCK=[["home","home","Oggi",0],["tarocchi","card","Oracoli",4],["giochi","dice","Giochi",3],["live","live","Insieme",1],["coppia","two","Coppia",2]];
+/* le cinque voci in basso sono i gruppi di trova.js: stessi nomi e stesso contenuto del menu */
+const DOCK=[["home","home","Oggi","oggi"],["m/futuro","card","Futuro","futuro"],["m/chisei","chi","Chi sei","chisei"],["m/giochi","dice","Giochi","giochi"],["m/coppia","two","Coppia","coppia"]];
 document.body.insertAdjacentHTML("beforeend",`
 <div class="x-veil" aria-hidden="true"></div>
 <header class="x-top" id="x-top">
@@ -78,98 +81,22 @@ document.body.insertAdjacentHTML("beforeend",`
 <nav class="x-dock" id="x-dock" aria-label="Sezioni principali"><span class="x-dock-light" aria-hidden="true"></span>${DOCK.map(([id,ic,l])=>`<a href="#/${id}" data-t="${id}">${svg(ic)}<span>${l}</span></a>`).join("")}</nav>
 <div class="x-uni" id="x-uni" role="dialog" aria-modal="true" aria-label="Tutto MyAstro" hidden>
   <div class="x-uni-head">
-    <label class="x-q">${svg("search")}<input id="x-q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cerca: mano, amore, Luna, caffè" aria-label="Cerca in MyAstro"></label>
+    <button class="x-btn" id="x-uni-back" aria-label="Torna al menu" hidden>${svg("back")}</button>
+    <label class="x-q">${svg("search")}<input id="x-q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cerca una parola" aria-label="Cerca in MyAstro"></label>
+    <span class="x-uni-sp"></span>
+    <button class="x-btn" id="x-cerca" aria-label="Cerca una parola">${svg("search")}</button>
     <button class="x-btn" id="x-close" aria-label="Chiudi il menu">${svg("close")}</button>
   </div>
-  <div class="x-tabs" id="x-tabs" role="tablist" aria-label="Mondi"></div>
   <div class="x-uni-body" id="x-uni-body"></div>
 </div>`);
-const top=$("#x-top"), dock=$("#x-dock"), uni=$("#x-uni"), body=$("#x-uni-body"), tabs=$("#x-tabs"), q=$("#x-q"), mbtn=$("#x-menu");
+const top=$("#x-top"), dock=$("#x-dock"), uni=$("#x-uni");
 
-/* ---------- funzioni dentro ogni sezione: "Etichetta|testo da cercare nella pagina" ---------- */
-const FEAT={
- home:["Carta del giorno","La Luna di oggi|@a[href=\"#/luna\"]","Oggi per te","Prossimo evento"],
- mattino:["Promemoria del mattino","Widget sulla Home|schermata Home"],
- luna:["Prossimi 30 giorni","Diario lunare"],
- eventi:["Calendario degli eventi|Eventi astrali","Solstizi ed equinozi|Solstizio","Eclissi|Eclissi","Stelle cadenti|Perseidi"],
- notte:["Orione","Orsa Maggiore","Cassiopea","Pleiadi","Lira","Cigno","Scorpione","Andromeda"],
- profilo:["Badge","Carta tarocca personale","I tuoi dati"],
- anima:["Raccontati in 16 domande|16 domande"],
- coppia:["Sinastria e compatibilità|Il partner","Test d'intesa","Attività di coppia"],
- capsula:["Le vostre capsule"],
- live:["Test d'intesa|","Chi è più probabile|","Quanto mi conosci|","Test insieme|","Se fossi…|","Fiducia e amore|","Telepatia|","Tarocchi condivisi|","Ruota della fortuna|","Dadi e moneta|","Domande profonde|"],
- giochi:["Chi è più probabile","Quanto mi conosci","Ruota della fortuna","Il più fortunato oggi|più fortunato","Moneta del destino","Carta alta del destino","Dadi della sfida"],
- fortuna:["Palla di cristallo","Biscotto della fortuna","Numeri fortunati","Superstizioni"],
- gruppo:["Membri del gruppo|Membri","Giochi di gruppo"],
- oracoli:["Lenormand","Geomanzia","Ogham","Tzolk'in maya|Tzolk"],
- veggenza:["Carte Zener","Precognizione","Il pendolo","Scrying","Strumenti dei medium","Ricerca psichica"],
- futuro:["Linea del tempo","Altre dimensioni","Futuro di coppia"],
- sogni:["Diario dei sogni"],
- tarocchi:["Stese e letture|Stesa","Enciclopedia delle carte"],
- rune:["Le 24 rune"],
- zodiaco:["Ariete","Toro","Gemelli","Cancro","Leone","Vergine","Bilancia","Scorpione","Sagittario","Capricorno","Acquario","Pesci"],
- pianeti:["Sole","Luna","Venere","Marte","Saturno","Nodi lunari","Le 12 case","Gli aspetti"],
- elementi:["Fuoco","Terra","Aria","Acqua","Wu Xing cinese|Wu Xing","Zodiaco cinese"],
- mano:["Lettura guidata","I monti","Le rascette"],
- archetipi:["Enneagramma","I 12 archetipi","Animali guida"],
- cristalli:["Ametista","Quarzo rosa","Ossidiana","Rituali della fortuna"],
- mandala:["Il tuo mandala","Il tuo sigillo"],
- fengshui:["Colori fortunati","Numero Kua","Mappa Bagua"],
- olistica:["Il tuo dosha|dosha","Biorritmi"],
- suoni:["Frequenze solfeggio|396","Campane tibetane","Respiro 4-7-8|4-7-8"],
- tradizioni:["Jyotish indiano|Jyotish","Buddismo","Kabbalah","Taoismo","Maya e Aztechi","Antico Egitto","Celti e Norreni"],
- scienza:["Test di Carlson|Carlson","Effetto Barnum","Precessione","Perché ci crediamo"],
- biblioteca:["Classici dell'astrologia","Tarocchi e oracoli","Testi sacri"],
- crediti:["Immagini","Dati e calcoli"]};
-function feats(id){ const f=(FEAT[id]||(MA.FEATX&&MA.FEATX[id])||[]).map(s=>{ const [l,j]=s.split("|"); return {l,j:j||l,h:"#/"+id}; });
-  if(id==="test"&&MA.TESTS) return MA.TESTS.map(t=>({l:clean(t.n).split(/ [–-] /)[0].trim(),h:"#/test/"+t.id,j:""})).concat(f);
-  return f; }
-MA.v27.feats=feats;
-
-/* ---------- menu ---------- */
-let built=false, lastFocus=null;
-function build(){ built=true;
-  tabs.innerHTML=U.NAV.map(([g],i)=>`<button role="tab" data-w="${i}" style="--hue:${WORLDS[Math.min(i,6)].hue}">${esc(clean(g))}</button>`).join("");
-  body.innerHTML=`<div id="x-worlds">${U.NAV.map(([g,items],i)=>{ const W=WORLDS[Math.min(i,6)];
-    return `<section class="x-world" data-w="${i}" style="--hue:${W.hue}" aria-label="${esc(clean(g))}">
-      <header class="x-world-h" style="--img:url('${thumb(MA.IMG[W.img]||MA.IMG.default)}')"><h2>${esc(clean(g))}</h2><p>${esc(W.say)}</p></header>
-      ${items.map(([id,,lab])=>{ const fs=feats(id), L=clean(lab).trim();
-        return `<div class="x-item" data-id="${id}"><a class="x-row" href="#/${id}"><img src="${thumb(MA.IMG[id]||MA.IMG.default)}" alt="" loading="lazy" decoding="async" width="56" height="56"><span class="x-row-t"><b>${esc(L)}</b>${fs.length?`<small>${esc(fs.slice(0,3).map(f=>f.l).join(", "))}</small>`:""}</span>${svg("go","x-go")}</a>
-        ${fs.length?`<div class="x-feats">${fs.map(f=>`<a href="${f.h}" data-j="${esc(f.j||"")}">${esc(f.l)}</a>`).join("")}</div>`:""}</div>`; }).join("")}
-    </section>`; }).join("")}</div><div id="x-results" hidden></div>`;
-  /* la linguetta del mondo che stai guardando */
-  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) markTab(+e.target.dataset.w); }),{root:body,rootMargin:"-20% 0px -70% 0px"});
-  $$(".x-world",body).forEach(s=>io.observe(s)); }
-function markTab(i){ $$("button",tabs).forEach(b=>{ const on=+b.dataset.w===i; b.classList.toggle("on",on); b.setAttribute("aria-selected",on); if(on&&uni.classList.contains("on")) b.scrollIntoView({block:"nearest",inline:"center",behavior:REDUCE?"auto":"smooth"}); }); }
-function showWorld(i,smooth){ const s=$(`.x-world[data-w="${i}"]`,body); if(!s) return; body.scrollTo({top:s.offsetTop-4,behavior:smooth&&!REDUCE?"smooth":"auto"}); markTab(i); }
-function results(v){ const R=$("#x-results"), W=$("#x-worlds"); const on=v.trim().length>=2; R.hidden=!on; W.hidden=on; tabs.classList.toggle("off",on); if(!on) return;
-  const r=MA.search?MA.search(v):[]; body.scrollTop=0;
-  if(!r.length){ R.innerHTML=`<p class="x-none">Niente per «${esc(v)}». Prova con una parola sola: mano, amore, Luna, caffè, Shiva.</p>`; return; }
-  const grp=[["sez","Sezioni"],["sap","Nel Sapere"],["obj","Carte, segni e pietre"]];
-  R.innerHTML=grp.map(([k,n])=>{ const it=r.filter(x=>x.e.k===k); if(!it.length) return "";
-    return `<section class="x-res"><h3>${n}</h3>${it.slice(0,k==="sez"?12:14).map(x=>`<a class="x-hit" href="${x.e.h}" data-j="${esc(x.e.j||v)}"><b>${esc(x.e.t)}</b><small>${esc(clean(x.e.g))}</small>${x.sn?`<p>${x.sn}</p>`:""}</a>`).join("")}</section>`; }).join(""); }
-function open(w){ if(uni.classList.contains("on")) return; if(!built) build(); lastFocus=document.activeElement; q.value=""; results("");
-  $$(".x-item.here",body).forEach(e=>e.classList.remove("here")); const cur=pageOf(), it=$(`.x-item[data-id="${cur}"]`,body); if(it) it.classList.add("here");
-  uni.hidden=false; void uni.offsetWidth; uni.classList.add("on"); root.classList.add("x-lock"); mbtn.setAttribute("aria-expanded","true");
-  showWorld(typeof w==="number"?w:worldOf(cur),false); try{ MA.audio.sfx&&MA.audio.sfx("open"); }catch(e){}
-  setTimeout(()=>$("#x-close").focus({preventScroll:true}),60); }
-function close(){ if(!uni.classList.contains("on")) return; uni.classList.remove("on"); root.classList.remove("x-lock"); mbtn.setAttribute("aria-expanded","false"); q.blur();
-  setTimeout(()=>{ if(!uni.classList.contains("on")) uni.hidden=true; },REDUCE?0:420); if(lastFocus&&lastFocus.focus) try{ lastFocus.focus({preventScroll:true}); }catch(e){} }
-MA.menu={open,close};
-mbtn.onclick=()=>open(); $("#x-close").onclick=close;
-q.addEventListener("input",()=>results(q.value));
-tabs.addEventListener("click",e=>{ const b=e.target.closest("button"); if(b){ if(q.value){ q.value=""; results(""); } showWorld(+b.dataset.w,true); } });
-body.addEventListener("click",e=>{ const a=e.target.closest("a[href]"); if(!a) return; const j=a.dataset.j; if(j) sessionStorage.setItem("ma.jump",j); else sessionStorage.removeItem("ma.jump");
-  close(); if(a.getAttribute("href")===location.hash){ e.preventDefault(); if(j) MA.jump(); else scrollTo({top:0,behavior:REDUCE?"auto":"smooth"}); } });
-addEventListener("keydown",e=>{ if(e.key==="Escape"&&uni.classList.contains("on")){ e.stopPropagation(); close(); return; }
-  if(uni.classList.contains("on")&&e.key==="Tab"){ const f=$$('button,[href],input',uni).filter(x=>x.offsetParent!==null); if(!f.length) return; const a=f[0], z=f[f.length-1];
-    if(e.shiftKey&&document.activeElement===a){ e.preventDefault(); z.focus(); } else if(!e.shiftKey&&document.activeElement===z){ e.preventDefault(); a.focus(); } }
-  if((e.key==="m"||e.key==="M"||e.key==="/")&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!e.metaKey&&!e.ctrlKey){ e.preventDefault(); open(); if(e.key==="/") setTimeout(()=>q.focus(),80); } },true);
+/* il contenuto del menu, i gruppi e la ricerca stanno in trova.js */
 
 /* salta alla funzione scelta dentro la pagina */
-MA.jump=()=>{ const j=sessionStorage.getItem("ma.jump"); if(!j) return; sessionStorage.removeItem("ma.jump"); const n=j.toLowerCase();
-  setTimeout(()=>{ let el=null; try{ el=j[0]==="@"?$("#view "+j.slice(1)):$$("#view h2,#view h3,#view h4").find(h=>h.textContent.toLowerCase().includes(n))||$$("#view .eyebrow,#view label,#view b").find(h=>h.textContent.toLowerCase().includes(n)); }catch(e){}
-    if(!el) return; const box=el.closest(".panel,.card,.section")||el; const sc=box.closest(".grid");
+MA.jump=()=>{ const j=sessionStorage.getItem("ma.jump"); if(!j) return; sessionStorage.removeItem("ma.jump"); const n=j.toLowerCase(), n2=MA.lingua?MA.lingua.t(j).toLowerCase():n, ha=h=>{ const x=h.textContent.toLowerCase(); return x.includes(n)||x.includes(n2); };
+  setTimeout(()=>{ let el=null; try{ el=j[0]==="@"?$("#view "+j.slice(1)):$$("#view h2,#view h3,#view h4").find(ha)||$$("#view .eyebrow,#view label,#view b").find(ha); }catch(e){}
+    if(!el) return; const box=j[0]==="@"?el:el.closest(".panel,.card,.section")||el; const sc=box.closest(".grid");
     if(sc&&sc.scrollWidth>sc.clientWidth+8) sc.scrollTo({left:box.offsetLeft-sc.offsetLeft-16,behavior:"auto"});
     scrollTo({top:box.getBoundingClientRect().top+scrollY-(top.offsetHeight+16),behavior:REDUCE?"auto":"smooth"}); box.classList.add("x-flash"); setTimeout(()=>box.classList.remove("x-flash"),1800); },380); };
 
@@ -216,7 +143,7 @@ function watchTitle(page){ if(tio) tio.disconnect(); top.classList.remove("has-t
   tio=new IntersectionObserver(es=>es.forEach(e=>top.classList.toggle("has-title",!e.isIntersecting&&e.boundingClientRect.top<80)),{rootMargin:"-64px 0px 0px 0px"}); tio.observe(h); }
 
 /* il segnalino luminoso del dock */
-function dockLight(page){ const w=worldOf(page); let on=null; $$("a",dock).forEach((a,i)=>{ const is=a.dataset.t===page||(DOCK[i][3]===w&&!DOCK.some(d=>d[0]===page)); a.classList.toggle("on",is); if(is) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); if(is) on=a; });
+function dockLight(page){ const h=page==="m"?location.hash.split("/")[2]:page==="home"?"oggi":MA.trova?MA.trova.gruppo(page):""; let on=null; $$("a",dock).forEach((a,i)=>{ const is=DOCK[i][3]===h; a.classList.toggle("on",is); if(is) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); if(is) on=a; });
   const l=$(".x-dock-light",dock); if(on){ const g=dockGeo(on); l.style.transform=`translateX(${g[0]}px)`; l.style.width=g[1]+"px"; l.style.opacity=1; } else l.style.opacity=0; }
 /* le misure delle cinque voci non cambiano da una pagina all'altra: si leggono una volta, non a ogni cambio pagina */
 let geo=null; function dockGeo(a){ if(!geo||!(geo.get(a)||[])[1]){ geo=new Map(); $$("a",dock).forEach(x=>geo.set(x,[x.offsetLeft,x.offsetWidth])); } return geo.get(a)||[a.offsetLeft,a.offsetWidth]; }

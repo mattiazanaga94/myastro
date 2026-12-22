@@ -180,7 +180,7 @@ MA.afterRoute=function(page,arg){ ar&&ar(page,arg);
   }catch(e){ console.warn("vivo",e); } };
 
 /* ---------- la Home: la guida, la stagione, la domanda a due, l'anno ---------- */
-function home(){ const host=$("#view .h27"); if(!host||$(".vv-home",host)) return; const anchor=$(".h27-h",host); if(!anchor) return;
+function home(){ const host=$("#view .h27"); if(!host||$(".vv-home",host)) return; const anchor=$(".h27-dopo",host); if(!anchor) return;
   const v=st(), sea=V.season(), ss=V.seasonState(sea.key), p=U.me();
   const mis=V.missions?V.missions(sea):null, md=mis?mis.day.filter(m=>m.ok).length:0, mt=mis?mis.day.length:3;
   const duo=V.duoToday?V.duoToday():null, mo=new Date().getMonth(), yearOn=(mo===11||mo===0);
