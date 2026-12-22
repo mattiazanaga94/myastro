@@ -45,8 +45,11 @@ function forYou(c){ let p=null; try{ p=U.me(); }catch(e){} if(!p||!p.z) return "
    case "usare": t=`${n}, questo spazio è tuo. Torna ogni giorno anche solo per un minuto: la carta, la Luna, una pagina.`; break;
   } }catch(e){ t=""; }
   t=V.clean?V.clean(t):t; return t?`<aside class="lb-me"><span>Per te${n?", "+n:""}</span><p>${esc(t.trim())}</p></aside>`:""; }
-function body(c){ let first=true, me=forYou(c); return c.x.split(/\n\s*\n/).map(p=>{ p=p.trim(); if(!p) return "";
-  if(p.startsWith("## ")) return `<h2>${esc(p.slice(3))}</h2>`;
+/* fotografie dentro il capitolo: una prima di un titolo sì e uno no, caricate solo quando servono */
+const FC=new Set(MA.CNEW||[]);
+function fig([k,cap]){ return `<figure class="ft-fig"><div><img src="img/c/l/${k}.webp" alt="${esc(cap)}" width="1024" height="683" loading="lazy" decoding="async"></div><figcaption>${esc(cap)}</figcaption></figure>`; }
+function body(c){ let first=true, me=forYou(c), hs=0; const fs=((MA.LIBFOTO||{})[c.id]||[]).filter(f=>FC.has(f[0])); return c.x.split(/\n\s*\n/).map(p=>{ p=p.trim(); if(!p) return "";
+  if(p.startsWith("## ")){ hs++; const f=hs%2===1&&fs.length?fig(fs.shift()):""; return `${f}<h2>${esc(p.slice(3))}</h2>`; }
   if(first){ first=false; const h=`<p class="lb-lead">${esc(p)}</p>`; return h; } const h=`<p>${esc(p)}</p>`; if(me){ const m=me; me=""; return h+m; } return h; }).join(""); }
 
 function cover(){ const last=by(st.last), n=nDone(), marks=CH.filter(c=>st.marks[c.id]);

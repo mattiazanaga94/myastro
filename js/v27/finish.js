@@ -10,40 +10,44 @@ const A=V.abs;
 const B2="album anima capsula coppia domande elementi eventi fengshui fiducia fortuna futuro giochi gruppo iching intimita karma live luna mandala mattino notte oracoli oroscopo pianeti profilo rune sefossi sfide sogni suoni tarocchi tema test veggenza vitepassate".split(" ");
 const B1="archetipi chakra cristalli mano numerologia olistica scienza storia tradizioni zodiaco".split(" ");
 const PL="sole venere marte giove saturno urano nettuno plutone nodi".split(" ");
-const IMG={}; B2.forEach(k=>IMG[k]="img/bg2/"+k+".jpg"); B1.forEach(k=>IMG["b:"+k]="img/bg/"+k+".jpg"); PL.forEach(k=>IMG["p:"+k]="img/planets/"+k+".jpg"); (MA.CNEW||[]).forEach(k=>IMG["c:"+k]="img/c/"+k+".jpg");
+const IMG={}; B2.forEach(k=>IMG[k]="img/bg2/"+k+".jpg"); B1.forEach(k=>IMG["b:"+k]="img/bg/"+k+".jpg"); PL.forEach(k=>IMG["p:"+k]="img/planets/"+k+".jpg"); (MA.CNEW||[]).forEach(k=>IMG["c:"+k]="img/c/"+k+".webp");
 const has=k=>!!IMG[k];
+/* corrispondenza esatta titolo -> fotografia (js/data/foto.js), nella lingua in uso */
+const norm=t=>String(t).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,"").toLowerCase().replace(/\s+/g," ").trim();
+let EX=null;
+function exact(){ if(EX) return EX; EX={}; const T=MA.lingua&&MA.lingua.t; Object.entries(MA.FOTO||{}).forEach(([k,v])=>{ if(!has("c:"+k)) return; v.split("|").forEach(x=>{ if(!x) return; EX[norm(x)]=k; if(T) try{ EX[norm(T(x))]=k; }catch(e){} }); }); return EX; }
 const R=[
  [/\bdad[io]\b|dadi della/, "c:dadi giochi"],
- [/monet|testa o croce/, "c:moneta fortuna"],
- [/ruota/, "c:ruota fortuna"],
+ [/monet|testa o croce/, "c:monete fortuna"],
+ [/ruota/, "fortuna"],
  [/carta alta|carte da gioco|poker/, "c:carte giochi"],
  [/palla di cristallo|sfera|scrying|specchio/, "c:sfera c:specchio veggenza"],
  [/candel|rituale|rituali/, "c:candela c:incenso"],
- [/pendolo/, "c:pendolo veggenza"],
+ [/pendolo/, "veggenza"],
  [/zener|telepat|\besp\b|precogniz|medium|veggen|chiaroveg|psichic/, "c:occhio veggenza"],
  [/mano|chiromanz|\bmonti\b|rascett|palmo/, "c:mani b:mano"],
  [/intim|desider|eros|18\+|attrazion|sensual|passione/, "c:vino c:letto intimita"],
- [/fiducia|gelosia|fedelt/, "c:abbraccio fiducia"],
- [/amor|cuore|coppia|partner|innamor|anima gemella|sinastria|bacio/, "c:rosa c:cuori coppia"],
+ [/fiducia|gelosia|fedelt/, "c:mani fiducia"],
+ [/amor|cuore|coppia|partner|innamor|anima gemella|sinastria|bacio/, "c:rosa c:anelli coppia"],
  [/futur|destino|linea del tempo|predizion|profezi/, "c:clessidra futuro"],
  [/dimension|labirint|vite passate|vita passata|karma|reincarn/, "c:labirinto vitepassate karma"],
  [/talent|intelligen|genio|creativit/, "c:scacchi c:pianoforte c:pennelli"],
  [/big five|personalit|tratti|enneagramma|archetip|carattere/, "c:maschera b:archetipi"],
- [/gatto/, "c:gatto"], [/quadrifoglio/, "c:quadrifoglio"], [/ferro di cavallo/, "c:ferrocavallo"],
- [/fortun|portafortuna|scaramanz|superstiz/, "c:quadrifoglio c:ferrocavallo fortuna"],
+ [/gatto/, "c:gattonero"], [/ferro di cavallo/, "c:ferro"],
+ [/fortun|portafortuna|scaramanz|superstiz/, "c:monete c:ferro fortuna"],
  [/cronotipo|allodola|gufo|colibr|sonno|buonanotte/, "c:gufo notte"],
  [/fuoco|fiamma/, "c:fuoco elementi"], [/acqua|mare|oceano|onde/, "c:oceano elementi"], [/terra|montagna/, "c:montagna elementi"], [/\baria\b|vento|piuma/, "c:piuma elementi"], [/metallo|legno/, "elementi"],
  [/se fossi|animale|totem/, "c:lupo c:farfalla c:aquila c:cervo sefossi"],
  [/domand|conosci|probabile|verit/, "c:lanterna domande"],
  [/sogn|incubo/, "sogni c:nebbia"],
- [/meditaz|respir|suon|\bhz\b|campan|solfeggio/, "c:campana c:meditazione suoni"],
- [/chakra|olistic|dosha|ayurved|energia/, "b:chakra b:olistica c:meditazione"],
+ [/meditaz|respir|suon|\bhz\b|campan|solfeggio/, "c:campana c:yoga suoni"],
+ [/chakra|olistic|dosha|ayurved|energia/, "b:chakra b:olistica c:yoga"],
  [/biorit|orolog|tempo/, "c:orologio"],
- [/cristall|ametista|quarzo|citrino|ossidiana|lapislazz|occhio di tigre|pietra|giada|turchese|corniola/, "c:cristalli b:cristalli"],
+ [/cristall|ametista|quarzo|citrino|ossidiana|lapislazz|occhio di tigre|pietra|giada|turchese|corniola/, "c:quarzo b:cristalli"],
  [/libro|biblioteca|tetrabiblos|testi|bibbia|edda|gita|ching –|dhammapada|popol vuh|morti egizio|tao te/, "c:libro b:storia"],
- [/egitt|piramid/, "c:piramidi"], [/celt|norren|druid|vichingh/, "c:stonehenge"], [/buddh|induis|jyotish/, "c:buddha"],
- [/giappon|shinto|cina|tao|confuc/, "c:tempio"], [/cristianes|islam|ebrais|kabbal|chiesa/, "c:vetrata c:mosaico"], [/maya|aztec|africa|ifá|nativi/, "b:tradizioni"],
- [/grecia|roma|mesopotam/, "c:mosaico b:storia"],
+ [/egitt|piramid/, "c:piramide"], [/celt|norren|druid|vichingh/, "c:solstizio"], [/buddh|induis|jyotish/, "c:buddha"],
+ [/giappon|shinto|cina|tao|confuc/, "c:torii"], [/cristianes|islam|ebrais|kabbal|chiesa/, "c:vetrata"], [/maya|aztec|africa|ifá|nativi/, "b:tradizioni"],
+ [/grecia|roma|mesopotam/, "c:tempiogreco b:storia"],
  [/studio|doppio cieco|effetto|gemelli del tempo|precession|ci crediamo|ansia/, "c:telescopio c:astrolabio b:scienza"],
  [/storia|antic|origin/, "c:astrolabio b:storia"],
  [/feng|kua|ricchezza|carriera|fama|viaggi|colori fortunati/, "fengshui c:bussola"],
@@ -65,18 +69,24 @@ let tarotByName=null;
 function tarot(n){ if(!tarotByName){ tarotByName={}; try{ U.deck.forEach(c=>tarotByName[c.name.toLowerCase()]=c.id); }catch(e){} } const id=tarotByName[n]; return id?"img/tarot/"+id+".jpg":null; }
 function constImg(t){ if(!MA.CONSTN) return null; const k=CW.filter(w=>new RegExp("(^|[^a-zà-ù])"+w+"([^a-zà-ù]|$)").test(t)).sort((a,b)=>b.length-a.length)[0]; return k&&MA.CONSTN[k]?"img/const/s/"+MA.CONSTN[k]+".jpg":null; }
 const small=u=>/img\/(bg2|bg)\/[^/]+\.jpg$/.test(u)?u.replace(/\/([^/]+\.jpg)$/,"/s/$1"):u;
-function cands(title,page){ const t=title.toLowerCase().replace(/\s+/g," ").trim(); if(t.length<3) return [];
+function cands(title,page){ const t=norm(title); if(t.length<3) return [];
+  if(!/^(notte|zodiaco|tema|oroscopo)$/.test(page)){ const x=exact()[t]; if(x) return [IMG["c:"+x]]; }
   const tc=tarot(t); if(tc) return [tc];
+  /* qui ogni card ha un soggetto preciso: o la foto giusta o nessuna */
+  if(/^(fortuna|sogni|tradizioni|scienza|cristalli|oracoli|archetipi|elementi|fengshui)$/.test(page)) return [];
   if(SKY.test(page)||/costellaz/.test(t)){ const ci=constImg(t); if(ci) return [ci]; }
   const pl=PL.find(p=>t===p||t.startsWith(p+" ")); if(pl&&page!=="eventi") return [IMG["p:"+pl]];
+  if(page==="eventi") return [];
   for(const [re,keys] of R){ if(re.test(t)) return keys.split(" ").filter(has).map(k=>small(IMG[k])); }
   return []; }
 function photos(page){ const v=$("#view"); if(!v) return; const here=location.href.replace(/[#?].*$/,"").replace(/[^/]*$/,""); const base=small((MA.IMG[page]||"").replace(here,""));
   const used=new Set($$("[data-ph]",v).map(c=>c.dataset.ph).filter(x=>x!=="-")); if(base) used.add(base);
   $$(".card",v).forEach(c=>{ if(c.dataset.ph||c.classList.contains("img-card")||c.classList.contains("result")||c.closest("#mp,.rn2,.runner,.h27,.result")) return;
     if(c.querySelector("img,svg,canvas,input,select,textarea,video")){ c.dataset.ph="-"; return; }
-    const h=c.querySelector("h2,h3,h4,b"); const src=cands(h?h.textContent:"",page).find(u=>!used.has(u));
-    if(!src){ c.dataset.ph="-"; return; } used.add(src); c.dataset.ph=src; c.classList.add("x-ph"); c.style.setProperty("--ph",`url("${A(src)}")`); }); }
+    const h=c.querySelector("h2,h3,h4,b"); const own=c.classList.contains("ci")&&(c.style.getPropertyValue("--ci").match(/url\(['"]?([^'")]+)/)||[])[1]; /* chi ha già la sua foto tiene quella */
+    const src=own||cands(h?h.textContent:"",page).find(u=>!used.has(u)||exact()[norm(h.textContent)]);
+    if(!src){ c.dataset.ph="-"; return; } used.add(src); c.dataset.ph=src; c.classList.add("x-ph"); c.style.setProperty("--ph",`url("${A(src)}")`); });
+  MA.fotoVista&&MA.fotoVista(v); }
 MA.cardImg=photos;
 
 /* ---------- testata: i testi lunghi si aprono con un tocco ---------- */

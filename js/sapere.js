@@ -14,8 +14,9 @@ const OVR={"e-rune":B2("rune"),"e-iching":B2("iching"),"x-saturno":"img/planets/
 const MITI={perseo:"Per",orione:"Ori",orsa:"UMa",pleiadi:"Tau",lira:"Lyr",cigno:"Cyg",corona:"CrB",aquila:"Aql",ercole:"Her",ofiuco:"Oph",centauro:"Cen",vergine:"Vir",fetonte:"Eri",argo:"Car",gemelli:"Gem",pegaso:"Peg",leone:"Leo",capricorno:"Cap",pesci:"Psc",cane:"CMa"};
 const WSET=new Set(MA.WIMG||[]);
 const POOLX={meditazioni:["anima","mattino","sogni","benvenuto","home"],respiri:["mattino","anima","elementi"],rituali:["luna","notte","karma","mandala"],corpo:["elementi","mattino","fortuna"],stress:["sogni","notte","mattino"],sapori:["fengshui","mattino"],profumi:["mandala","anima"],festemondo:["eventi","fortuna"],popoli:["veggenza","vitepassate"],piante:["karma","sogni"]};
+const CSET=new Set(MA.CNEW||[]), SF=MA.SAPFOTO||{};
 const IMGMAP=(()=>{ const m={}, used=new Set();
-  SP.arts.forEach(a=>{ let u=OVR[a.id]; if(!u&&WSET.has(a.id)) u="img/w/"+a.id+".jpg"; if(!u&&MITI[a.id]) u="img/const/"+MITI[a.id]+".jpg"; if(u){ m[a.id]=u; used.add(u); } });
+  SP.arts.forEach(a=>{ let u=OVR[a.id]; if(!u&&WSET.has(a.id)) u="img/w/"+a.id+".jpg"; if(!u&&CSET.has(SF[a.id])) u="img/c/l/"+SF[a.id]+".webp"; if(!u&&MITI[a.id]) u="img/const/"+MITI[a.id]+".jpg"; if(u){ m[a.id]=u; used.add(u); } });
   const pool=[].concat(...Object.values(CIMG)).concat(Object.values(POOLX).flat().map(B2)).concat(Object.values(MITI).length?[]:[]);
   const constAll=Object.values(MA.CONSTN||{}).filter((v,i,l)=>l.indexOf(v)===i).map(c=>"img/const/"+c+".jpg");
   SP.arts.forEach(a=>{ if(m[a.id]) return; const pref=(CIMG[a.c]||[]).concat((POOLX[a.c]||[]).map(B2));
@@ -23,7 +24,7 @@ const IMGMAP=(()=>{ const m={}, used=new Set();
     let u=pref.find(x=>!used.has(x))||(sky?constAll.find(x=>!used.has(x)):null)||pref.slice().sort((x,y)=>cnt(x)-cnt(y))[0]||pool.find(x=>!used.has(x))||B2("notte"); m[a.id]=u; used.add(u); });
   return m; })();
 const img=a=>IMGMAP[a.id]||B2("notte");
-const small=u=>/img\/(w|bg2|bg|const)\/[^/]+\.jpg$/.test(u)?u.replace(/\/([^/]+\.jpg)$/,"/s/$1"):u;
+const small=u=>/img\/c\/l\//.test(u)?u.replace("/c/l/","/c/"):/img\/(w|bg2|bg|const)\/[^/]+\.jpg$/.test(u)?u.replace(/\/([^/]+\.jpg)$/,"/s/$1"):u;
 const byCat=c=>SP.arts.filter(a=>a.c===c);
 const cat=id=>SP.cats.find(c=>c.id===id)||{n:""};
 const WORLDS=[["Cielo e stelle","Miti delle costellazioni, Luna, storia e tecniche dell'astrologia",["miti","luna","storia","esperti"]],
