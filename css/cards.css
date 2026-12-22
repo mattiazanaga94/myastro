@@ -141,3 +141,11 @@ body.has3d #m2,#m2{z-index:200!important}
 .wk-rl a:hover{background:#ece8e1;color:#0b0b0c;border-color:#ece8e1}
 @media (max-width:760px){.wk{margin-top:40px}.wk-g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}.wk-g::-webkit-scrollbar{display:none}.wk-c{flex:0 0 84%;scroll-snap-align:start}.wk-rl{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}.wk-rl a{white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){.wk-c{opacity:1;transform:none;transition:none}}
+/* letture dalla foto: ciò che si vede, poi cosa significa */
+.pc-visto{color:var(--oro,#e6c486);font-size:.92rem;margin:0 0 6px}
+.pc-dot{display:inline-block;width:18px;height:3px;margin-right:10px;vertical-align:middle}
+.pc-no{opacity:.72}
+.pc-lato{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 6px}
+.pc-lato b{font-size:1.1rem;font-weight:500}
+.pc-ctl{gap:10px;flex-wrap:wrap}
+.pc-stage canvas{max-width:100%;max-height:100%;object-fit:contain}
