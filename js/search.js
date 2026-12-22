@@ -32,7 +32,9 @@ function plan(){ const out=[], jobs=[], P=U.P, NAV=U.NAV||[]; const label={}; NA
   return {out,jobs}; }
 function build(){ if(!PEND) PEND=plan(); while(PEND.jobs.length) PEND.jobs.shift()(); const o=PEND.out; PEND=null; return o; }
 const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:4000}):setTimeout(f,300);
-function warm(dl){ if(IDX) return; if(!PEND) PEND=plan(); const t0=performance.now();
+/* mai mentre si scorre o si tocca: l'indice aspetta che la pagina sia ferma da un po' */
+let MOSSO=0; ["scroll","touchstart","pointerdown","wheel"].forEach(t=>addEventListener(t,()=>{ MOSSO=performance.now(); },{passive:true,capture:true}));
+function warm(dl){ if(IDX) return; if(performance.now()-MOSSO<1500){ setTimeout(()=>idle(warm),1500); return; } if(!PEND) PEND=plan(); const t0=performance.now();
   while(PEND.jobs.length&&(dl&&dl.timeRemaining&&!dl.didTimeout?dl.timeRemaining()>3:performance.now()-t0<6)) PEND.jobs.shift()();
   if(PEND.jobs.length) idle(warm); else { IDX=PEND.out; PEND=null; } }
 setTimeout(()=>idle(warm),3500);

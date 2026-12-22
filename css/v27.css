@@ -143,7 +143,7 @@ html.lx-on .x-uni.on .x-item:nth-child(n+7){animation-delay:240ms}
 .lb-nav{width:min(100% - 44px,34em);margin:34px auto 10px;display:flex;flex-direction:column;gap:14px}
 .lb-next,.lb-promo{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:210px;padding:24px;border-radius:var(--r-l);overflow:hidden;color:var(--perla);text-decoration:none;border:1px solid var(--filo);isolation:isolate;background:var(--notte);transition:scale .3s var(--out)}
 .lb-next::before,.lb-promo::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--img) center/cover no-repeat;transition:scale 1.2s var(--out)}
-.lb-next::after,.lb-promo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,6,15,.25),rgba(5,6,15,.72) 55%,rgba(5,6,15,.94))}
+.lb-next::after,.lb-promo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,6,15,.5),rgba(5,6,15,.84) 48%,rgba(5,6,15,.96))}
 .lb-next:active,.lb-promo:active{scale:.98}
 .lb-next:hover::before,.lb-promo:hover::before{scale:1.06}
 .lb-next>span,.lb-promo>span{font-size:.84rem;color:var(--alba)}
@@ -395,7 +395,7 @@ html[data-nav="tab"]::view-transition-new(root){animation-name:x-in-t}
 
 /* ---------- 10. Dettagli nuovi dentro le pagine ---------- */
 .x-more{display:inline-flex;align-self:flex-start;align-items:center;height:36px;margin-top:8px;padding:0 14px;border-radius:18px;border:1px solid var(--filo-2);background:transparent;color:var(--perla);font:600 .86rem/1 var(--sans);cursor:pointer}
-.x-clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}
+.x-clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
@@ -525,7 +525,7 @@ html[data-pg=tarocchi] #view .panel{background:linear-gradient(180deg,oklch(1 0 
 .card.img-card>*{position:relative!important;z-index:1!important}
 .card.img-card h3{font-size:1.5rem!important;font-weight:400!important;margin:4px 0!important}
 .card.img-card small,.card.img-card p{color:var(--velo)!important}
-#view .panel.ci::after{background:linear-gradient(180deg,oklch(.1 .03 270/.7) 0,oklch(.1 .03 270/.86) 100%),var(--ci) center/cover no-repeat!important}
+#view .panel.ci::after{background:linear-gradient(180deg,oklch(.1 .03 270/.84) 0,oklch(.1 .03 270/.93) 100%),var(--ci) center/cover no-repeat!important}
 
 /* ---------- cerchi di luce ---------- */
 .pulsar{display:grid!important;place-items:center!important;width:132px!important;height:132px!important;margin:20px auto!important;border-radius:50%!important;border:1px solid var(--acc-line)!important;background:radial-gradient(circle at 50% 38%,var(--tinta),transparent 72%)!important;font:500 1.08rem/1.2 var(--serif)!important;color:var(--perla)!important}

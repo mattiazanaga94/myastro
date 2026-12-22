@@ -90,7 +90,7 @@ function photos(page){ const v=$("#view"); if(!v) return; const here=location.hr
 MA.cardImg=photos;
 
 /* ---------- testata: i testi lunghi si aprono con un tocco ---------- */
-function clamp(){ const p=$("#view .hero>p"); if(!p||p.dataset.cl||p.textContent.trim().length<230) return; p.dataset.cl=1; p.classList.add("x-clamp");
+function clamp(){ const p=$("#view .hero>p"); if(!p||p.dataset.cl||p.textContent.trim().length<150) return; p.dataset.cl=1; p.classList.add("x-clamp");
   const b=document.createElement("button"); b.className="x-more"; b.type="button"; b.textContent="Leggi tutto"; b.setAttribute("aria-expanded","false");
   b.onclick=()=>{ const shut=p.classList.toggle("x-clamp"); b.textContent=shut?"Leggi tutto":"Riduci"; b.setAttribute("aria-expanded",String(!shut)); }; p.insertAdjacentElement("afterend",b); }
 
