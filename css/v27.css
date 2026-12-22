@@ -71,14 +71,14 @@ hr{border:0;border-top:1px solid var(--filo);margin:24px 0}
 .x-moon{display:inline-block;vertical-align:middle;flex:none;filter:drop-shadow(0 0 14px oklch(.9 .05 80/.22))}
 .x-moon svg{display:block;width:100%;height:100%}
 /* ================= Luce: movimento e luce ================= */
-@keyframes lx-word{from{opacity:0;translate:0 .5em;filter:blur(10px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes lx-word{from{opacity:0;translate:0 .5em}to{opacity:1;translate:0 0}}
 @keyframes lx-kb{from{scale:1.02}to{scale:1.13}}
 @keyframes lx-par{to{translate:0 16%}}
 @keyframes lx-tap{0%{opacity:.6;scale:.15}100%{opacity:0;scale:1}}
 @keyframes lx-tw{0%,100%{opacity:.15}50%{opacity:1}}
 @keyframes lx-dawn{from{translate:-9% 0;opacity:.65}to{translate:9% 5%;opacity:1}}
 @keyframes lx-sheen{0%{translate:-130% 0}14%,100%{translate:260% 0}}
-@keyframes lx-result{0%{opacity:0;scale:.96;filter:brightness(1.9)}55%{filter:brightness(1.15)}100%{opacity:1;scale:1;filter:brightness(1)}}
+@keyframes lx-result{0%{opacity:0;scale:.96}100%{opacity:1;scale:1}}
 @keyframes lx-wheel{from{opacity:0;rotate:-30deg;scale:.88}to{opacity:1;rotate:0deg;scale:1}}
 @keyframes lx-menu{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
 @keyframes lx-pop{0%{scale:.92}60%{scale:1.05}100%{scale:1}}
@@ -195,7 +195,7 @@ html.x-big{font-size:112.5%}
 
 /* ---------- 4. Barra in alto ---------- */
 .x-top{position:fixed;z-index:90;top:0;left:0;right:0;height:calc(var(--sat) + var(--bar));padding:var(--sat) calc(10px + var(--sar)) 0 calc(10px + var(--sal));display:flex;align-items:center;gap:6px;view-transition-name:x-top;transition:background-color .35s var(--out),box-shadow .35s var(--out);background:linear-gradient(180deg,oklch(.07 .02 270/.72),transparent) no-repeat}
-.x-top.is-solid{background:oklch(.13 .03 272/.72);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 1px 0 var(--filo)}
+.x-top.is-solid{background:oklch(.105 .03 272/.94);box-shadow:0 1px 0 var(--filo)}
 .x-btn{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:0;background:transparent;color:var(--perla);cursor:pointer;padding:0;transition:background-color .2s,scale .25s var(--out)}
 .x-btn:active{scale:.9;background:oklch(1 0 0/.1)}
 @media (hover:hover){.x-btn:hover{background:oklch(1 0 0/.08)}}
@@ -215,7 +215,7 @@ body.x-has-back .x-wm{padding-left:2px}
 body.onb-on .x-top,body.onb-on .x-dock,body.onb-on .x-veil{display:none}
 
 /* ---------- 5. Dock ---------- */
-.x-dock{position:fixed;z-index:85;left:50%;translate:-50% 0;bottom:calc(12px + var(--sab));width:min(calc(100% - 24px - var(--sal) - var(--sar)),440px);height:66px;padding:6px;border-radius:33px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:oklch(.21 .04 272/.6);-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7);border:1px solid var(--filo-2);box-shadow:0 20px 50px -14px rgba(0,0,0,.75),inset 0 1px 0 oklch(1 0 0/.14);view-transition-name:x-dock;transition:translate .5s var(--out),opacity .3s}
+.x-dock{position:fixed;z-index:85;left:50%;translate:-50% 0;bottom:calc(12px + var(--sab));width:min(calc(100% - 24px - var(--sal) - var(--sar)),440px);height:66px;padding:6px;border-radius:33px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:oklch(.165 .04 272/.95);border:1px solid var(--filo-2);box-shadow:0 20px 50px -14px rgba(0,0,0,.75),inset 0 1px 0 oklch(1 0 0/.14);view-transition-name:x-dock;transition:translate .5s var(--out),opacity .3s}
 .x-dock.is-away{translate:-50% calc(100% + 40px + var(--sab));opacity:0}
 .x-dock a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:27px;color:var(--velo);font:600 .7rem/1 var(--sans);font-stretch:88%;letter-spacing:.005em;transition:color .3s var(--out),scale .25s var(--out);min-width:0}
 .x-dock a .x-i{width:22px;height:22px}
@@ -285,6 +285,12 @@ html.prat-open .x-dock,html.prat-open .x-top{display:none}
 html[data-nav="back"]::view-transition-old(root){animation-name:x-out-b}
 html[data-nav="back"]::view-transition-new(root){animation-name:x-in-b}
 html[data-nav="tab"]::view-transition-new(root){animation-name:x-in-t}
+/* ingresso di ogni pagina: sola opacità, la compone la scheda grafica e non ferma i tocchi */
+@keyframes x-pg{from{opacity:0}}
+#view>.page{animation:x-pg .24s var(--out)}
+@media (prefers-reduced-motion:reduce){#view>.page{animation:none}}
+/* la scritta dorata passa due volte e si ferma: un fondo che scorre per sempre ridisegna la pagina a ogni fotogramma */
+.shimmer{animation-iteration-count:2}
 @keyframes x-out{to{opacity:0;transform:scale(.985)}}
 @keyframes x-in{from{opacity:0;transform:translateY(26px)}}
 @keyframes x-out-b{to{opacity:0;transform:translateY(20px)}}
@@ -596,7 +602,8 @@ html[data-pg="tarocchi"] .form-row>.btn{align-self:flex-start!important;min-widt
 .onb .mode.on{background:linear-gradient(180deg,var(--alba),var(--alba-2))!important;border-color:transparent!important;color:#1c1420!important;box-shadow:0 10px 30px -12px oklch(.8 .12 70/.7)!important}
 
 /* ================= Luce: movimento e luce (solo con html.lx-on, mai con "riduci movimento") ================= */
-html.lx-on .hero::before{animation:lx-kb 30s ease-in-out infinite alternate!important;transform-origin:50% 30%!important;will-change:scale!important}
+html.lx-on /* la foto si avvicina piano una volta sola e poi resta ferma: un movimento senza fine tiene sveglio il telefono */
+.hero::before{animation:lx-kb 16s cubic-bezier(.2,.6,.3,1) both!important;transform-origin:50% 30%!important}
 html.lx-on .hero h1 .lw{display:inline-block!important;animation:lx-word .95s var(--out) both!important;animation-delay:calc(var(--i) * 60ms + 60ms)!important}
 html.lx-on .hero .eyebrow{animation:lx-menu .8s var(--out) both!important}
 html.lx-on .hero>p{animation:lx-menu .9s var(--out) .35s both!important}

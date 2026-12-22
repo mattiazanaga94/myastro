@@ -186,7 +186,9 @@ const back=$("#x-back"); let target=null; const trail=[location.hash||"#/home"];
 back.onclick=()=>{ try{ MA.audio.sfx&&MA.audio.sfx("click"); }catch(e){} if(target){ location.hash=target; return; } if(trail.length>1) history.back(); else location.hash="#/home"; };
 
 /* ---------- passaggio tra le pagine ---------- */
-const VT=typeof document.startViewTransition==="function"&&!REDUCE; let relay=false;
+/* La pagina nuova entra con una dissolvenza in CSS (base.css, #view>.page). Le view transition del browser
+   fermavano lo schermo e i tocchi per tutta la durata e raddoppiavano il lavoro su Android: non si usano. */
+const VT=false; let relay=false;
 addEventListener("hashchange",e=>{
   if(!relay){ const h=location.hash||"#/home"; if(trail.length>1&&trail[trail.length-2]===h){ trail.pop(); dir="back"; } else { trail.push(h); if(trail.length>40) trail.shift(); const a=pageOf(e.oldURL), b=pageOf(e.newURL); dir=DOCK.some(d=>d[0]===b)&&DOCK.some(d=>d[0]===a)?"tab":"fwd"; } root.dataset.nav=dir; }
   if(relay||!VT||document.hidden) return;
@@ -197,9 +199,12 @@ addEventListener("hashchange",e=>{
 
 /* ---------- scorrimento: barra che si fa vetro, dock che lascia spazio alla lettura ---------- */
 let lastY=0, tick=false, hidden=false;
+/* l'altezza della pagina si legge una volta e si rilegge solo quando il contenuto cambia misura: mai a ogni fotogramma */
+let pmax=-1; const pageMax=()=>{ if(pmax<0) pmax=root.scrollHeight-innerHeight; return pmax; };
+if(window.ResizeObserver){ const v0=$("#view"); if(v0) new ResizeObserver(()=>{ pmax=-1; }).observe(v0); } addEventListener("resize",()=>{ pmax=-1; },{passive:true});
 function onScroll(){ if(tick) return; tick=true; requestAnimationFrame(()=>{ tick=false; const y=Math.max(0,scrollY);
   top.classList.toggle("is-solid",y>18);
-  const max=root.scrollHeight-innerHeight; const down=y>lastY+6&&y>220&&y<max-80, up=y<lastY-6||y<=220||y>=max-80;
+  const max=pageMax(); const down=y>lastY+6&&y>220&&y<max-80, up=y<lastY-6||y<=220||y>=max-80;
   if(down&&!hidden){ hidden=true; dock.classList.add("is-away"); } else if(up&&hidden){ hidden=false; dock.classList.remove("is-away"); }
   lastY=y; }); }
 addEventListener("scroll",onScroll,{passive:true});
@@ -207,13 +212,15 @@ MA.v27.showDock=()=>{ hidden=false; dock.classList.remove("is-away"); };
 
 /* il titolo sale nella barra quando quello grande esce dallo schermo */
 let tio=null; const title=$("#x-title");
-function watchTitle(page){ if(tio) tio.disconnect(); top.classList.remove("has-title"); const h=$("#view h1"); title.textContent=h?(h.innerText||h.textContent).replace(/\s+/g," ").trim():labelOf(page); if(!h||page==="home") return;
+function watchTitle(page){ if(tio) tio.disconnect(); top.classList.remove("has-title"); const h=$("#view h1"); let tx=""; if(h){ const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT); while(w.nextNode()){ const n=w.currentNode; tx+=n.nodeType===3?n.nodeValue:(n.tagName==="BR"?" ":""); } } title.textContent=h?tx.replace(/\s+/g," ").trim():labelOf(page); if(!h||page==="home") return;
   tio=new IntersectionObserver(es=>es.forEach(e=>top.classList.toggle("has-title",!e.isIntersecting&&e.boundingClientRect.top<80)),{rootMargin:"-64px 0px 0px 0px"}); tio.observe(h); }
 
 /* il segnalino luminoso del dock */
 function dockLight(page){ const w=worldOf(page); let on=null; $$("a",dock).forEach((a,i)=>{ const is=a.dataset.t===page||(DOCK[i][3]===w&&!DOCK.some(d=>d[0]===page)); a.classList.toggle("on",is); if(is) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); if(is) on=a; });
-  const l=$(".x-dock-light",dock); if(on){ l.style.transform=`translateX(${on.offsetLeft}px)`; l.style.width=on.offsetWidth+"px"; l.style.opacity=1; } else l.style.opacity=0; }
-addEventListener("resize",()=>dockLight(pageOf()),{passive:true});
+  const l=$(".x-dock-light",dock); if(on){ const g=dockGeo(on); l.style.transform=`translateX(${g[0]}px)`; l.style.width=g[1]+"px"; l.style.opacity=1; } else l.style.opacity=0; }
+/* le misure delle cinque voci non cambiano da una pagina all'altra: si leggono una volta, non a ogni cambio pagina */
+let geo=null; function dockGeo(a){ if(!geo||!(geo.get(a)||[])[1]){ geo=new Map(); $$("a",dock).forEach(x=>geo.set(x,[x.offsetLeft,x.offsetWidth])); } return geo.get(a)||[a.offsetLeft,a.offsetWidth]; }
+addEventListener("resize",()=>{ geo=null; dockLight(pageOf()); },{passive:true});
 
 /* ---------- dopo ogni pagina ---------- */
 function absImg(){ $$('#view [style*="--img"]').forEach(e=>{ const m=e.getAttribute("style").match(/--img:\s*url\(['"]?([^'")]+)['"]?\)/); if(m&&!/^(https?:|data:|file:|blob:)/.test(m[1])) e.style.setProperty("--img",`url("${abs(m[1])}")`); }); }

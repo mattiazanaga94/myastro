@@ -45,17 +45,21 @@ const sky=$(".x-aether"); if(sky){ const mk=(n,seed)=>{ let r=seed; const rnd=()
 /* ---------- linea di luce: quanto hai letto della pagina ---------- */
 const bar=document.createElement("i"); bar.className="lx-read"; bar.setAttribute("aria-hidden","true"); const topbar=$("#x-top"); if(topbar) topbar.appendChild(bar);
 /* l'altezza della pagina si misura solo quando cambia, mai durante lo scorrimento */
-let maxY=0, sy=0, rt=0, lastR=0; function measure(){ maxY=document.documentElement.scrollHeight-innerHeight; sy=scrollY; read(); }
+let maxY=0, sy=0, rt=0, lastR=0, mt=0; function measure(){ maxY=document.documentElement.scrollHeight-innerHeight; sy=scrollY; read(); }
 function read(){ rt=0; lastR=performance.now(); bar.style.transform=`scaleX(${maxY>200?Math.min(1,sy/maxY).toFixed(3):0})`; }
 /* la linea si aggiorna poche volte al secondo e scivola con una transizione: lo scorrimento resta libero */
 addEventListener("scroll",()=>{ sy=scrollY; if(rt) return; const w=Math.max(0,140-(performance.now()-lastR)); rt=setTimeout(read,w); },{passive:true});
 if(window.ResizeObserver&&view){ let rm=0; new ResizeObserver(()=>{ clearTimeout(rm); rm=setTimeout(measure,200); }).observe(view); } addEventListener("resize",()=>setTimeout(measure,200),{passive:true});
 
 /* ---------- risultati: quando compare una risposta, il cielo si accende ---------- */
-function burst(n){ if(n.nodeType!==1) return; const r=n.matches&&n.matches(".result,.reveal")?n:n.querySelector&&n.querySelector(".result,.reveal"); if(!r||r.dataset.lxb) return; r.dataset.lxb=1; const b=r.getBoundingClientRect(); MA.aether&&MA.aether.pulse&&MA.aether.pulse(b.left+b.width/2,Math.max(80,Math.min(innerHeight-80,b.top+80)),1); }
+function burst(n){ if(n.nodeType!==1) return; const r=n.matches&&n.matches(".result,.reveal")?n:n.querySelector&&n.querySelector(".result,.reveal"); if(!r||r.dataset.lxb) return; r.dataset.lxb=1;
+  /* la posizione si legge dopo che la pagina è stata disegnata, non mentre si sta ancora costruendo */
+  setTimeout(()=>{ if(!r.isConnected) return; const b=r.getBoundingClientRect(); MA.aether&&MA.aether.pulse&&MA.aether.pulse(b.left+b.width/2,Math.max(80,Math.min(innerHeight-80,b.top+80)),1); },90); }
 
 /* ---------- dopo ogni pagina e a ogni contenuto nuovo ---------- */
-const ar=MA.afterRoute; MA.afterRoute=(p,a)=>{ ar&&ar(p,a); words($("#view .hero h1")); words($("#view .h27-say")); arm(view); measure(); };
+const ar=MA.afterRoute; MA.afterRoute=(p,a)=>{ ar&&ar(p,a); words($("#view .hero h1")); words($("#view .h27-say")); arm(view);
+  /* la linea riparte da zero subito; l'altezza si misura dopo, a pagina ferma (niente calcoli forzati nel cambio pagina) */
+  sy=0; maxY=0; read(); clearTimeout(mt); mt=setTimeout(measure,350); };
 let tm=0; if(view) new MutationObserver(ms=>{ ms.forEach(m=>m.addedNodes.forEach(burst)); clearTimeout(tm); tm=setTimeout(()=>arm(view),120); }).observe(view,{childList:true,subtree:true});
 V.luce={arm,words,fast:()=>fast};
 })();

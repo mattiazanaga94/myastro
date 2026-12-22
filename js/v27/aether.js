@@ -72,7 +72,7 @@ function init(){ try{ gl=cv.getContext("webgl",{antialias:false,alpha:false,dept
     const b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW); const l=gl.getAttribLocation(p,"p"); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
     ["uR","uC","uT","uM","uN","uS","uK","uV","uP","uA","uB","uA2","uB2"].forEach(k=>U[k]=gl.getUniformLocation(p,k)); }
   catch(e){ console.warn("Etere: sfondo statico",e); gl=null; wrap.classList.add("no-gl"); return false; }
-  cv.addEventListener("webglcontextlost",e=>{ e.preventDefault(); cancelAnimationFrame(raf); raf=0; });
+  cv.addEventListener("webglcontextlost",e=>{ e.preventDefault(); stop(); });
   cv.addEventListener("webglcontextrestored",()=>{ U={}; if(init()){ size(true); kick(); } });
   return true; }
 let cw=0, ch=0;
@@ -86,12 +86,17 @@ function draw(now){ if(!gl) return; const t=(now-t0)/1000;
   gl.uniform3fv(U.uA,S.A); gl.uniform3fv(U.uB,S.B); gl.uniform3fv(U.uA2,S.A2); gl.uniform3fv(U.uB2,S.B2);
   gl.drawArrays(gl.TRIANGLES,0,3); }
 /* la posizione si legge solo quando la pagina scorre, mai dentro al disegno: niente ricalcoli forzati */
-let sY=0, vH=innerHeight||800; addEventListener("scroll",()=>{ sY=scrollY; },{passive:true}); addEventListener("resize",()=>{ vH=innerHeight||800; },{passive:true});
-function loop(now){ raf=requestAnimationFrame(loop); if(now-last<33) return; last=now; const y=Math.min(1,Math.max(0,sY/(vH*1.2))); S.scroll+=(y-S.scroll)*.2;
+let sY=0, vH=innerHeight||800; addEventListener("scroll",()=>{ sY=scrollY; if(tmo&&!raf&&S.vel<=.02){ clearTimeout(tmo); tmo=0; raf=requestAnimationFrame(loop); } },{passive:true}); addEventListener("resize",()=>{ vH=innerHeight||800; },{passive:true});
+/* Il cielo si ridisegna a 30 fps solo mentre succede qualcosa (cambio pagina, scorrimento, tocco); da fermo deriva
+   lentissimo e bastano 15 fps. Tra un disegno e l'altro non si chiede nessun fotogramma: il telefono riposa. */
+let tmo=0;
+function loop(now){ raf=0; last=now; const y=Math.min(1,Math.max(0,sY/(vH*1.2))); S.scroll+=(y-S.scroll)*.2;
   /* lo scorrimento veloce accende il cielo; ogni tocco lascia un bagliore che si spegne */
-  const dy=Math.abs(sY-S.lastY); S.lastY=sY; S.vel+=(Math.min(1,dy/90)-S.vel)*.18; if(S.pulse>.002) S.pulse*=.9; else S.pulse=0; draw(now); }
-function kick(){ if(!gl) return; if(REDUCE){ S.K=1; draw(performance.now()); return; } if(!raf) raf=requestAnimationFrame(loop); }
-function stop(){ cancelAnimationFrame(raf); raf=0; }
+  const dy=Math.abs(sY-S.lastY); S.lastY=sY; S.vel+=(Math.min(1,dy/90)-S.vel)*.18; if(S.pulse>.002) S.pulse*=.9; else S.pulse=0; draw(now);
+  const busy=S.K<1||S.vel>.02||S.pulse>0||Math.abs(y-S.scroll)>.004;
+  tmo=setTimeout(()=>{ tmo=0; if(!document.hidden) raf=requestAnimationFrame(loop); },busy?22:60); }
+function kick(){ if(!gl) return; if(REDUCE){ S.K=1; draw(performance.now()); return; } if(!raf){ clearTimeout(tmo); tmo=0; raf=requestAnimationFrame(loop); } }
+function stop(){ cancelAnimationFrame(raf); clearTimeout(tmo); raf=0; tmo=0; }
 document.addEventListener("visibilitychange",()=>{ document.hidden?stop():kick(); });
 addEventListener("resize",()=>{ size(); if(REDUCE) kick(); },{passive:true});
 
@@ -103,7 +108,7 @@ MA.aether={
     if(gl){ const e=S.K*S.K*(3-2*S.K); S.A=S.A.map((v,i)=>v+(S.A2[i]-v)*e); S.B=S.B.map((v,i)=>v+(S.B2[i]-v)*e); S.M=e>.5?S.N:S.M; }
     S.A2=A; S.B2=B; S.N=W.mode; S.K=REDUCE?1:0; wrap.style.setProperty("--hue",W.hue); kick(); },
   /* un bagliore nel punto toccato (coordinate dello schermo) */
-  pulse(x,y,k){ if(!gl||REDUCE) return; const mn=Math.min(innerWidth,innerHeight); S.cx=(x-innerWidth/2)/mn; S.cy=(innerHeight/2-y)/mn-.16+S.scroll*.22; S.pulse=Math.min(1,k||1); },
+  pulse(x,y,k){ if(!gl||REDUCE) return; const mn=Math.min(innerWidth,innerHeight); S.cx=(x-innerWidth/2)/mn; S.cy=(innerHeight/2-y)/mn-.16+S.scroll*.22; S.pulse=Math.min(1,k||1); kick(); },
   pause:stop, resume:kick };
 if(init()){ size(true); kick(); }
 })();

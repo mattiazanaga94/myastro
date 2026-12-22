@@ -135,6 +135,16 @@
 <script src="js/v27/foto.js"></script>
 <script src="js/v27/finish.js"></script>
 <script>/* le pagine ridefinite dopo l'avvio vengono ridisegnate */(function(){var pg=(location.hash.slice(2).split("/")[0])||"home",U=MA.ui;if(U.P[pg]!==(MA._p0||{})[pg]||U.A[pg]!==(MA._a0||{})[pg])U.route();})();</script>
-<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js");</script>
+<script>/* L'app parte dalla memoria del telefono (sw.js). Quando arriva una versione nuova: se non hai ancora toccato nulla si ricarica subito,
+   altrimenti al primo cambio di sezione o al rientro nell'app. Mai dentro una stanza a distanza. */
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) (function(){ var sw=navigator.serviceWorker, had=!!sw.controller, pend=false, touched=false;
+  addEventListener("pointerdown",function(){ touched=true; },{capture:true,passive:true,once:true});
+  function calmo(){ return !/^#\/(live|sfide)/.test(location.hash); }
+  function nuova(){ if(pend&&calmo()){ pend=false; location.reload(); } }
+  sw.addEventListener("controllerchange",function(){ if(!had){ had=true; return; } pend=true; if(!touched) nuova(); });
+  addEventListener("hashchange",function(){ if(/^#\/[a-z0-9-]*$/i.test(location.hash)) nuova(); });
+  document.addEventListener("visibilitychange",function(){ if(!document.hidden) nuova(); });
+  sw.register("sw.js",{updateViaCache:"none"}).then(function(r){ document.addEventListener("visibilitychange",function(){ if(!document.hidden) r.update().catch(function(){}); }); }).catch(function(){});
+})();</script>
 </body>
 </html>
