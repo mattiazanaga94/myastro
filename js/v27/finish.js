@@ -88,7 +88,7 @@ function clamp(){ const p=$("#view .hero>p"); if(!p||p.dataset.cl||p.textContent
 const ar=MA.afterRoute; const view=$("#view");
 /* crediti delle cose nuove di questa versione */
 function credits(){ const v=$("#view"); if(!v||v.querySelector(".x-cred")) return; const f=v.querySelector(".footer");
-  const d=document.createElement("div"); d.className="section panel x-cred"; d.innerHTML=`<h2>Versione 2027</h2><p>La Luna della Home e del calendario lunare è un'immagine del NASA Scientific Visualization Studio, costruita sui dati della sonda Lunar Reconnaissance Orbiter. I caratteri sono Bodoni Moda e Instrument Sans, con licenza SIL Open Font.</p><p>La versione precedente dell'app resta disponibile: <a href="classica.html">apri la versione classica</a>.</p>`;
+  const d=document.createElement("div"); d.className="section panel x-cred"; d.innerHTML=`<h2>Versione 2027</h2><p>La Luna della Home e del calendario lunare è un'immagine del NASA Scientific Visualization Studio, costruita sui dati della sonda Lunar Reconnaissance Orbiter. I caratteri sono Instrument Sans e Instrument Serif, con licenza SIL Open Font.</p><p>La versione precedente dell'app resta disponibile: <a href="classica.html">apri la versione classica</a>.</p>`;
   f?f.before(d):v.appendChild(d); }
 MA.afterRoute=(p,a)=>{ ar&&ar(p,a); V.moons&&V.moons(view); clamp(); photos(p); if(p==="crediti") credits(); };
 let tm=0; if(view) new MutationObserver(()=>{ clearTimeout(tm); tm=setTimeout(()=>{ V.moons&&V.moons(view); photos(V.pageOf()); },160); }).observe(view,{childList:true,subtree:true});

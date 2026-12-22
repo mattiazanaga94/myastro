@@ -236,8 +236,8 @@
   /* ================= cartoline ================= */
   function rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
   function wrap(x, text, maxW) { const ws = String(text).split(/\s+/), L = []; let l = ""; ws.forEach((w) => { const y = l ? l + " " + w : w; if (x.measureText(y).width > maxW && l) { L.push(l); l = w; } else l = y; }); if (l) L.push(l); return L; }
-  const fontsReady = () => (document.fonts && document.fonts.load ? Promise.all([document.fonts.load('600 60px "Cifre"', "0123456789%"), document.fonts.load('500 60px "Bodoni Moda"'), document.fonts.load('italic 500 60px "Bodoni Moda"'), document.fonts.load('500 30px "Instrument Sans"')]).catch(() => {}) : Promise.resolve());
-  const SERIF = '"Cifre","Bodoni Moda",Didot,Georgia,serif', SANS = '"Instrument Sans",Helvetica,Arial,sans-serif';
+  const fontsReady = () => (document.fonts && document.fonts.load ? Promise.all([document.fonts.load('500 60px "MyAstro Titoli"', "Aa 09"), document.fonts.load('italic 500 60px "MyAstro Titoli"', "Aa 09"), document.fonts.load('500 30px "Instrument Sans"')]).catch(() => {}) : Promise.resolve());
+  const SERIF = '"MyAstro Titoli","Instrument Sans",Helvetica,Arial,sans-serif', SANS = '"Instrument Sans",Helvetica,Arial,sans-serif';
   const siteLine = () => (location.host + location.pathname.replace(/index\.html$/, "").replace(/\/$/, "")) || "MyAstro";
   function backdrop(x, W, H, glow, seed, tone) {
     const g = x.createLinearGradient(0, 0, 0, H); const T2 = { notte: ["#04050d", "#14113a"], alba: ["#0b0714", "#4a2530"], nebulosa: ["#05061a", "#2a1a5e"], oro: ["#0a0805", "#3a2a10"] }[tone || "notte"];

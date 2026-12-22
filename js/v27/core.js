@@ -207,7 +207,7 @@ MA.v27.showDock=()=>{ hidden=false; dock.classList.remove("is-away"); };
 
 /* il titolo sale nella barra quando quello grande esce dallo schermo */
 let tio=null; const title=$("#x-title");
-function watchTitle(page){ if(tio) tio.disconnect(); top.classList.remove("has-title"); const h=$("#view h1"); title.textContent=h?h.textContent.trim():labelOf(page); if(!h||page==="home") return;
+function watchTitle(page){ if(tio) tio.disconnect(); top.classList.remove("has-title"); const h=$("#view h1"); title.textContent=h?(h.innerText||h.textContent).replace(/\s+/g," ").trim():labelOf(page); if(!h||page==="home") return;
   tio=new IntersectionObserver(es=>es.forEach(e=>top.classList.toggle("has-title",!e.isIntersecting&&e.boundingClientRect.top<80)),{rootMargin:"-64px 0px 0px 0px"}); tio.observe(h); }
 
 /* il segnalino luminoso del dock */

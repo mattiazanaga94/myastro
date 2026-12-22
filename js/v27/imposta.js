@@ -48,14 +48,14 @@ function card(o){ const W=1080,H=1350, c=document.createElement("canvas"); c.wid
   if(moonOK){ const R=150; x.save(); x.shadowColor="rgba(255,214,170,.55)"; x.shadowBlur=90; x.beginPath(); x.arc(W/2,300,R,0,7); x.fillStyle="#d8d2c8"; x.fill(); x.restore(); x.save(); x.beginPath(); x.arc(W/2,300,R,0,7); x.clip(); x.drawImage(moonImg,W/2-R,300-R,R*2,R*2); x.restore(); }
   x.textAlign="center"; x.fillStyle="#ffd9ae"; x.font='500 34px "Instrument Sans",Helvetica,Arial,sans-serif'; x.fillText(String(o.kicker||"").slice(0,54),W/2,560);
   let fs=o.title&&o.title.length>120?52:o.title&&o.title.length>70?62:78, L; x.fillStyle="#f3eff9";
-  do{ x.font=`italic 500 ${fs}px "Bodoni Moda",Didot,Georgia,serif`; L=wrap(x,o.title||"",W-180); fs-=4; }while(L.length>8&&fs>36);
+  do{ x.font=`italic 400 ${fs}px "MyAstro Titoli","Instrument Sans",Helvetica,Arial,sans-serif`; L=wrap(x,o.title||"",W-180); fs-=4; }while(L.length>8&&fs>36);
   const lh=(fs+4)*1.24; let y=650+Math.max(0,(8-L.length))*lh*.28; L.forEach(l=>{ x.fillText(l,W/2,y); y+=lh; });
   if(o.sub){ x.fillStyle="#c2bed6"; x.font='400 36px "Instrument Sans",Helvetica,Arial,sans-serif'; wrap(x,o.sub,W-220).slice(0,2).forEach((l,i)=>x.fillText(l,W/2,y+34+i*48)); }
-  x.fillStyle="#f3eff9"; x.font='500 54px "Bodoni Moda",Didot,Georgia,serif'; x.fillText("MyAstro",W/2,H-128);
+  x.fillStyle="#f3eff9"; x.font='500 54px "MyAstro Titoli","Instrument Sans",Helvetica,Arial,sans-serif'; x.fillText("MyAstro",W/2,H-128);
   x.fillStyle="#ffd9ae"; x.font='400 30px "Instrument Sans",Helvetica,Arial,sans-serif'; x.fillText(location.host+location.pathname.replace(/index\.html$/,"").replace(/\/$/,""),W/2,H-76);
   return new Promise(res=>{ try{ c.toBlob(b=>res(b?new File([b],"myastro.jpg",{type:"image/jpeg"}):null),"image/jpeg",.9); }catch(e){ res(null); } }); }
 function shareCard(o){ if(!moonImg.src) moonImg.src="img/luna27.jpg"; const go=()=>card(o).then(f=>share({file:f||undefined,title:"MyAstro",text:o.text||t("Scopri il tuo su MyAstro"),url:o.url||BASE}));
-  const ready=()=>(document.fonts&&document.fonts.load?Promise.all([document.fonts.load('italic 500 60px "Bodoni Moda"'),document.fonts.load('500 30px "Instrument Sans"')]).catch(()=>{}):Promise.resolve());
+  const ready=()=>(document.fonts&&document.fonts.load?Promise.all([document.fonts.load('italic 400 60px "MyAstro Titoli"','Aa 09'),document.fonts.load('500 30px "Instrument Sans"')]).catch(()=>{}):Promise.resolve());
   return ready().then(()=>moonOK?go():new Promise(r=>{ moonImg.addEventListener("load",r,{once:true}); moonImg.addEventListener("error",r,{once:true}); setTimeout(r,1500); }).then(go)); }
 MA.shareCard=shareCard;
 setTimeout(()=>{ if(!moonImg.src) moonImg.src="img/luna27.jpg"; },4000);

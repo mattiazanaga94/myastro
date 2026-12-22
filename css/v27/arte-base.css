@@ -2,10 +2,9 @@
    Un atlante celeste dell'Ottocento che prende vita: fregi scritti a penna, cornici incise, rosoni a bulino,
    oro su notte. Tutto nasce da geometria (js/v27/fregi.js), niente immagini da caricare.
    Questo foglio vale solo con html.arte. Sorgenti: css/v27/arte-base.css + arte-over.css, generato da build.py. */
-@font-face{font-family:"Pinyon Script";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/pinyon-script.woff2") format("woff2")}
 html.arte{
   --oro:#e6c486; --oro-ch:#f7e7c0; --oro-sc:#a9813f; --oro-filo:rgba(230,196,134,.34); --oro-velo:rgba(230,196,134,.14);
-  --script:"Cifre Fini","Pinyon Script","Snell Roundhand","Apple Chancery","URW Chancery L",cursive;
+  --script:var(--serif);
   --r-s:6px; --r-m:5px; --r-l:5px; --r-x:8px;
   --alba:#f3d9a4; --alba-2:#e2b873;
 }
@@ -42,7 +41,7 @@ html.arte.lx-on .ar-ros.r2{animation:ar-gira-r 320s linear infinite}
 .ar-carta{position:absolute;left:50%;top:-18vmin;width:150vmin;aspect-ratio:1;translate:-50% 0;background:var(--ar-carta) center/contain no-repeat;opacity:.5;pointer-events:none}
 
 /* ---------- Home ---------- */
-html.arte .h27-hello{margin:4px 0 0;text-align:center;font:400 clamp(2.1rem,9.4vw,3rem)/1.05 var(--script);color:var(--oro-ch);text-shadow:0 0 26px rgba(230,196,134,.35)}
+html.arte .h27-hello{margin:4px 0 0;text-align:center;font:italic 400 clamp(1.9rem,8.4vw,2.6rem)/1.08 var(--script);letter-spacing:-.01em;color:var(--oro-ch);text-shadow:0 0 26px rgba(230,196,134,.35)}
 html.arte .h27-hello b{font-weight:400;color:inherit}
 html.arte .h27-sky .ar-ros{left:50%;top:50%;width:118%;translate:-50% -50%;opacity:.5;z-index:0}
 html.arte .h27-sky .ar-ros.r2{width:64%;opacity:.42}
@@ -60,9 +59,9 @@ html.arte .h27-say{margin:10px auto 0;text-align:center;max-width:22ch}
 html.arte .h27-sign{justify-content:center}
 html.arte .h27-h{flex-direction:column;align-items:center;text-align:center;gap:2px;margin:56px 0 18px}
 html.arte .h27-h h2{font-size:clamp(1.9rem,8vw,2.6rem)}
-html.arte .h27-h a{order:3;margin-top:8px;font:400 1.36rem/1 var(--script);color:var(--oro);padding:6px 12px}
+html.arte .h27-h a{order:3;margin-top:8px;font:italic 400 1.12rem/1 var(--script);color:var(--oro);padding:6px 12px}
 html.arte .h27-t,html.arte .h27-w{border-color:transparent;box-shadow:0 18px 44px -22px #000}
-html.arte .h27-t .k,html.arte .h27-w>span{font:400 1.42rem/1.05 var(--script);font-stretch:100%;color:var(--oro-ch);letter-spacing:0}
+html.arte .h27-t .k,html.arte .h27-w>span{font:italic 400 1.14rem/1.1 var(--script);font-stretch:100%;color:var(--oro-ch);letter-spacing:0}
 html.arte .h27-t{padding:22px 22px 24px}
 html.arte .h27-t h3{font-size:1.72rem}
 html.arte .h27-w{padding:84px 24px 24px}
@@ -91,7 +90,7 @@ html.arte .lb-prev,html.arte .lb-promo{position:relative}
 html.arte .lb-body p.lb-lead+p::first-letter{color:var(--oro-ch);padding:.16em .2em .1em;margin:.06em .14em 0 0;background:var(--ar-capo) center/contain no-repeat;text-shadow:0 0 18px rgba(230,196,134,.5)}
 html.arte .lb-me{border:1px solid transparent;border-image:var(--ar-cornice) 72 / 26px / 0 stretch;border-radius:0;padding:24px 24px}
 html.arte .lb-rom{font-style:italic;color:var(--oro)}
-html.arte .lb-meta,html.arte .lb-try>b{font-family:var(--script)}
+html.arte .lb-meta,html.arte .lb-try>b{font-family:var(--script);font-style:italic}
 html.arte .lb-ch small{font:italic 400 .86rem/1.3 var(--serif);color:var(--velo)}
 html.arte .lb-meta{font-size:1.4rem;line-height:1.1}
 .fg-box.ar-sotto{margin:-2px 0 18px}
@@ -109,7 +108,7 @@ html.arte .x-intro .ar-ros{left:50%;top:50%;width:min(132vw,720px);translate:-50
 html.arte .x-intro-in{position:relative;z-index:1}
 html.arte .x-intro-star{display:none}
 html.arte .x-intro h1{margin-top:10px}
-html.arte .x-intro p{font:400 1.7rem/1.2 var(--script);color:var(--oro-ch);max-width:18ch}
+html.arte .x-intro p{font:italic 400 1.4rem/1.22 var(--script);color:var(--oro-ch);max-width:18ch}
 html.arte .x-intro p b{font-weight:400;color:#fff}
 html.arte .x-intro button{border-radius:4px;background:linear-gradient(180deg,#fbf0d2,#e9c784 55%,#d2a55b);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4),inset 0 0 0 3px rgba(96,64,14,.45),0 14px 40px -12px rgba(230,196,134,.8)}
 html.arte .onb{position:relative}
@@ -121,7 +120,7 @@ html.arte .onb .fg-box.ar-testa{margin:0 0 10px}
 .tav img{display:block;width:100%;height:auto;aspect-ratio:960/671;object-fit:cover}
 html.arte.lx-on .tav-in::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);translate:-120% 0;animation:ar-lama 9s cubic-bezier(.5,0,.3,1) 1.5s infinite;pointer-events:none}
 .tav figcaption{margin-top:16px;text-align:center;font:italic 500 1.3rem/1.2 var(--serif);color:var(--perla)}
-.tav figcaption small{display:block;margin-top:2px;font:400 1.34rem/1.15 var(--script);color:var(--oro)}
+.tav figcaption small{display:block;margin-top:2px;font:italic 400 1.08rem/1.2 var(--script);color:var(--oro)}
 html.arte .h27-t.tav-t{justify-content:flex-end;background:#0b0d20}
 html.arte .h27-t.tav-t::before{inset:14px 14px auto 14px;height:54%;z-index:0;background:var(--img) center/cover;border-radius:2px;box-shadow:0 0 0 1px rgba(230,196,134,.5)}
 html.arte .h27-t.tav-t::after{display:none}
