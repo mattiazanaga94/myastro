@@ -156,7 +156,7 @@
     return '<svg class="tz-o tz-o-razzo" viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="' + id + 'b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a1930"/><stop offset=".45" stop-color="#e2475f"/><stop offset="1" stop-color="#5c0b1d"/></linearGradient><linearGradient id="' + id + 'g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a6772c"/><stop offset=".45" stop-color="#fff1c9"/><stop offset="1" stop-color="#8a5f1c"/></linearGradient></defs>' +
       '<ellipse cx="120" cy="222" rx="46" ry="6" fill="#000" opacity=".5"/><g class="tz-rk"><rect x="117" y="150" width="6" height="74" rx="2" fill="#8a6a44"/>' +
       '<path d="M96 62L120 18L144 62Z" fill="url(#' + id + 'g)" stroke="#5a3e10" stroke-width="1.2" stroke-linejoin="round"/><rect x="96" y="62" width="48" height="96" rx="4" fill="url(#' + id + 'b)" stroke="#3d0a16" stroke-width="1.2"/>' +
-      '<rect x="96" y="76" width="48" height="9" fill="url(#' + id + 'g)"/><rect x="96" y="136" width="48" height="9" fill="url(#' + id + 'g)"/><text x="120" y="118" text-anchor="middle" font-family="Bodoni Moda,Didot,Georgia,serif" font-size="21" font-weight="600" fill="#fff1c9">2027</text>' +
+      '<rect x="96" y="76" width="48" height="9" fill="url(#' + id + 'g)"/><rect x="96" y="136" width="48" height="9" fill="url(#' + id + 'g)"/><text x="120" y="118" text-anchor="middle" font-family="MyAstro Titoli,Instrument Sans,Helvetica,Arial,sans-serif" font-size="21" font-weight="600" fill="#fff1c9">2027</text>' +
       '<path class="tz-rk-fuse" d="M132 158q10 12 4 24t8 22" fill="none" stroke="#d9c9a8" stroke-width="2.4" stroke-linecap="round" pathLength="100"/><circle class="tz-rk-spark" cx="144" cy="204" r="5" fill="#ffd27a"/></g></svg>';
   }
   const KINDS = {
