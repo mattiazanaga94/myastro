@@ -127,7 +127,7 @@ const DAY={
  d_guida:["Saluta la tua guida",d=>d.saluto,"#/guida",0],d_oroscopo:["Leggi il tuo oroscopo",d=>d.oroscopo,"#/oroscopo",0],d_segno:["Chiedi un segno alla tua guida",d=>d.segno,"#/guida",0],d_carta:["Gira una carta",d=>d.carta,"#/tarocchi",0],
  d_leggi:["Leggi per 3 minuti",d=>(d.lettura||0)>=3,"#/sapere",1],d_medita:["Un minuto di respiro con la tua guida",d=>d.meditazione,"#/guida",1],
  d_gioca:["Fai un gioco o un test",d=>(d.gioco||0)+(d.test||0),"#/giochi",2],d_oracolo:["Interroga un oracolo",d=>d.oracolo,"#/oracoli",2],d_luna:["Scrivi una riga nel diario della Luna",d=>d.luna,"#/luna",2],d_duo:["Rispondi alla domanda a due",d=>d.duo,"#/duo",2]};
-const XP_DAY=8, XP_FULL=10, XP_SEASON=25, CHEST="stagione";
+const XP_DAY=8, XP_FULL=10, XP_SEASON=25, CHEST="nebulosa";
 function dayIds(){ const r=V.rng(V.day()+"missioni"), v=V.st(), pick=g=>{ const a=Object.keys(DAY).filter(k=>DAY[k][3]===g&&(k!=="d_duo"||v.duo.cid)); return a[Math.floor(r()*a.length)]; }; return [pick(0),pick(1),pick(2)]; }
 V.missions=function(sea){ sea=sea||V.season(); const v=V.st(), ss=V.seasonState(sea.key), t=T[sea.z.id];
   const day=dayIds().map(id=>({id,l:DAY[id][0],ok:!!DAY[id][1](v.day.n),h:DAY[id][2]}));
@@ -144,7 +144,7 @@ function check(){ if(checking||!U.S().profile) return; checking=true; try{
   M.day.forEach(m=>{ if(m.ok&&!v.day.done[m.id]){ v.day.done[m.id]=1; V.log("missione",1,{xp:XP_DAY}); V.reward(5,null,"Missione del giorno"); toast("Missione compiuta: "+m.l); V.emit("missione",{tipo:"giorno",id:m.id}); } });
   if(M.dayDone&&!v.day.full){ v.day.full=1; V.log("missione",1,{xp:XP_FULL}); V.reward(10,null,"Tutte le missioni del giorno"); toast("Giornata piena: tre missioni su tre"); }
   M.season.forEach(m=>{ if(m.ok&&!ss.done[m.id]){ ss.done[m.id]=V.day(); V.log("missione",1,{xp:XP_SEASON}); V.reward(25,null,"Missione di stagione"); toast("Missione di stagione compiuta: "+m.l); V.emit("missione",{tipo:"stagione",id:m.id}); } });
-  if(M.season.every(m=>ss.done[m.id])&&!ss.seal){ ss.seal=V.day(); V.log("missione",1,{xp:60}); V.reward(100,CHEST,"Sigillo "+V.DI[sea.z.id]); toast("Hai conquistato il sigillo "+V.DI[sea.z.id]); V.emit("stagione",{key:sea.key,sign:sea.z.id}); }
+  if(M.season.every(m=>ss.done[m.id])&&!ss.seal){ ss.seal=V.day(); V.log("missione",1,{xp:60}); V.reward(100,CHEST,"Sigillo "+V.DI[sea.z.id],["sta-"+sea.z.id]); toast("Hai conquistato il sigillo "+V.DI[sea.z.id]); V.emit("stagione",{key:sea.key,sign:sea.z.id}); }
   V.save(); }finally{ checking=false; } }
 V.on("log",e=>{ if(e.kind!=="missione") check(); });
 V.checkMissions=check;

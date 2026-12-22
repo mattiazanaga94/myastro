@@ -97,9 +97,16 @@ V.stats=()=>{ const v=st(); return {xp:v.xp,level:V.level(v.xp),guida:v.g||null,
 
 /* ---------- premi che passano dai bauli, se ci sono ---------- */
 V.tz=()=>MA.tz||null;
-V.reward=function(dust,chest,why){ const t=MA.tz; if(!t) return false; let ok=false;
+/* i sigilli delle stagioni entrano nella collezione: si registrano una volta sola, quando i bauli sono caricati */
+let tzReady=false;
+V.tzInit=function(){ const t=MA.tz; if(tzReady||!t||!t.addSet||!t.addItems) return; tzReady=true;
+  try{ t.addSet({id:"stagioni",n:"Sigilli delle stagioni",say:"Uno per ogni segno che attraversi insieme al Sole.",hue:38,link:"#/stagione",special:true});
+    t.addItems(MA.zodiac.map(z=>({id:"sta-"+z.id,set:"stagioni",r:2,n:"Sigillo "+V.DI[z.id],el:z.element,segni:[z.id],d:"Si conquista vivendo fino in fondo la stagione "+V.DI[z.id]+": le sue missioni, la sua storia, il suo rito.",u:"Resta per sempre nella tua collezione e nella ruota delle stagioni.",link:"#/stagione/"+z.id,glyph:z.glyph,special:true})));
+    (st().st?Object.keys(st().st):[]).forEach(k=>{ if(st().st[k].seal&&t.give&&t.has&&!t.has("sta-"+k.split("-")[1])) t.give("sta-"+k.split("-")[1]); });
+  }catch(e){ console.warn("vivo tz",e); } };
+V.reward=function(dust,chest,why,extra){ const t=MA.tz; if(!t) return false; V.tzInit(); let ok=false;
   try{ if(dust&&t.addDust){ t.addDust(dust,why||"MyAstro"); ok=true; } }catch(e){}
-  try{ if(chest&&t.grantChest){ t.grantChest(chest); ok=true; } }catch(e){}
+  try{ if(chest&&t.grantChest){ t.grantChest(chest,why||"",extra); ok=true; } }catch(e){}
   return ok; };
 
 /* ---------- il conto dei giorni di fila ---------- */
@@ -162,6 +169,9 @@ MA.afterRoute=function(page,arg){ ar&&ar(page,arg);
     if(page==="oroscopo"&&!V.today("oroscopo")) V.log("oroscopo",1);
     if(page==="home"){ if(!V.today("cartag")){ const p=U.me(), r=MA.rng(p.name+U.today()), c=U.deck[Math.floor(r()*78)]; V.log("cartag",1,{card:c.id}); } home(); }
     if(page==="sfide"||page==="coppia") bridge(page);
+    if(page==="guida"||page==="stagione"||page==="duo"||page==="anno"){ const h=$("#view .page .hero"); if(h&&!$("#view .page>.vv-fregio")) h.insertAdjacentHTML("afterend",V.fregio()); }
+    if(page==="crediti"){ const v=$("#view"); if(v&&!$(".vv-cred",v)){ const d=document.createElement("div"); d.className="section panel vv-cred"; d.innerHTML=`<h2>Guide, stagioni e ornamenti</h2><p>Le sagome degli spiriti guida vengono da <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> (Lorc, Delapouite e altri autori), con licenza Creative Commons BY 3.0, e sono state ridisegnate come costellazioni. Le date delle stagioni sono calcolate dalla posizione reale del Sole. Fregi e cantonali sono disegnati per MyAstro.</p>`; const f=$(".footer",v); f?f.before(d):v.appendChild(d); } }
+    V.tzInit();
     emit("pagina",{page,arg});
   }catch(e){ console.warn("vivo",e); } };
 
@@ -186,6 +196,12 @@ V.home=home;
 function bridge(page){ const pg=$("#view .page"); if(!pg||$(".vv-bridge",pg)) return; const d=V.duoToday?V.duoToday():null; if(!d) return;
   const html=`<a class="vv-bridge" href="#/duo"><small>Anche da lontano</small><b>La domanda di oggi, per voi due</b><span>${esc(d.label)}</span></a>`;
   const ref=page==="sfide"?$(".reveal",pg):$(".hero",pg); if(ref) ref.insertAdjacentHTML("afterend",html); }
+
+/* ---------- ornamenti: fregi a penna e cantonali incisi, come nei frontespizi dell'Ottocento ---------- */
+const FR=[["M170 22c14 0 20-12 34-12 10 0 16 6 16 12 0 6-5 10-10 9-5-1-6-7-2-9", 1.1], ["M176 24c12 8 30 10 46 6 16-4 30-8 44-8 10 0 20 2 30 0", 0.8], ["M232 20c6-8 16-10 24-6", 0.8], ["M262 30c6 4 14 4 20 0", 0.8]], CA=[["M2 78V26C2 12 12 2 26 2h52", 1.1], ["M8 78V30C8 17 17 8 30 8h48", 0.6], ["M14 46c0-18 14-32 32-32", 0.8], ["M20 20c8-3 15 3 13 10-2 6-10 7-13 2-2-4 1-8 5-7", 1.1], ["M14 46c4 2 8 0 9-4M46 14c2 4 0 8-4 9", 0.8]];
+V.ORN={fregio:FR,canto:CA};
+V.fregio=function(cls){ const half=FR.map(([d,w],i)=>`<path pathLength="1" d="${d}" stroke-width="${w}" style="--i:${i}"/>`).join("")+`<circle class="f" cx="300" cy="22" r="1.6"/><circle class="f" cx="312" cy="22" r=".9"/>`;
+  return `<svg class="vv-fregio ${cls||""}" viewBox="0 0 320 44" aria-hidden="true"><g>${half}</g><g transform="translate(320 0) scale(-1 1)">${half}</g><path pathLength="1" d="M160 10l7 12-7 12-7-12z" stroke-width="1"/><path class="f" d="M160 16l3.5 6-3.5 6-3.5-6z"/></svg>`; };
 
 /* ---------- piccoli aiuti condivisi dalle mie pagine ---------- */
 V.sfx=n=>{ try{ MA.audio&&MA.audio.sfx&&MA.audio.sfx(n); }catch(e){} };

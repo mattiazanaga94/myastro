@@ -67,7 +67,7 @@ function take(o){ const d=D();
   else notice={k:"invito",n:o.n};
   V.save(); }
 function done(date){ const d=D(), r=run(); if(r.run>(d.best||0)) d.best=r.run; V.log("duo2",1);
-  const m=MILE.filter(x=>x<=r.run).pop(); if(m&&m>(d.mil||0)){ d.mil=m; V.log("missione",1,{xp:10+m}); V.reward(20+m*2,m>=7?"serie":null,"Serie a due di "+m+" giorni"); (V.toast||U.toast)(`Serie a due: ${m} giorni di fila`); }
+  const m=MILE.filter(x=>x<=r.run).pop(); if(m&&m>(d.mil||0)){ d.mil=m; V.log("missione",1,{xp:10+m}); V.reward(20+m*2,m>=30?"radioso":m>=7?"alba":null,"Serie a due di "+m+" giorni"); (V.toast||U.toast)(`Serie a due: ${m} giorni di fila`); }
   V.save(); V.emit("duo",{date,run:r.run}); }
 
 /* ---------- la pagina ---------- */
