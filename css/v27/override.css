@@ -224,4 +224,5 @@ html.lx-on .x-moon,html.lx-on .h27-core .moon{animation:x-breathe 7s ease-in-out
 .card:not(.img-card)::before{content:"";display:block;position:absolute;inset:0;z-index:0;width:auto;height:auto;border-radius:inherit;pointer-events:none;background:radial-gradient(280px circle at var(--mx,50%) var(--my,-40%),oklch(1 0 0/.1),transparent 70%);opacity:0;transition:opacity .4s;-webkit-mask:none;mask:none;transform:none;animation:none}
 .card:not(.img-card):hover::before{opacity:1}
 }
-
+/* nessuna voce sintetica */
+#n2-v,#ns-v,label:has(#prat-voice){display:none}
