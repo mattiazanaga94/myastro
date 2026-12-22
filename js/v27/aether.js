@@ -85,9 +85,11 @@ function draw(now){ if(!gl) return; const t=(now-t0)/1000;
   gl.uniform2f(U.uR,cv.width,cv.height); gl.uniform1f(U.uT,t); gl.uniform1f(U.uM,S.M); gl.uniform1f(U.uN,S.N); gl.uniform1f(U.uK,e); gl.uniform1f(U.uS,S.scroll); gl.uniform1f(U.uV,S.vel); gl.uniform1f(U.uP,S.pulse); gl.uniform2f(U.uC,S.cx,S.cy);
   gl.uniform3fv(U.uA,S.A); gl.uniform3fv(U.uB,S.B); gl.uniform3fv(U.uA2,S.A2); gl.uniform3fv(U.uB2,S.B2);
   gl.drawArrays(gl.TRIANGLES,0,3); }
-function loop(now){ raf=requestAnimationFrame(loop); if(now-last<33) return; last=now; const y=Math.min(1,Math.max(0,scrollY/(innerHeight*1.2))); S.scroll+=(y-S.scroll)*.2;
+/* la posizione si legge solo quando la pagina scorre, mai dentro al disegno: niente ricalcoli forzati */
+let sY=0, vH=innerHeight||800; addEventListener("scroll",()=>{ sY=scrollY; },{passive:true}); addEventListener("resize",()=>{ vH=innerHeight||800; },{passive:true});
+function loop(now){ raf=requestAnimationFrame(loop); if(now-last<33) return; last=now; const y=Math.min(1,Math.max(0,sY/(vH*1.2))); S.scroll+=(y-S.scroll)*.2;
   /* lo scorrimento veloce accende il cielo; ogni tocco lascia un bagliore che si spegne */
-  const dy=Math.abs(scrollY-S.lastY); S.lastY=scrollY; S.vel+=(Math.min(1,dy/90)-S.vel)*.18; if(S.pulse>.002) S.pulse*=.9; else S.pulse=0; draw(now); }
+  const dy=Math.abs(sY-S.lastY); S.lastY=sY; S.vel+=(Math.min(1,dy/90)-S.vel)*.18; if(S.pulse>.002) S.pulse*=.9; else S.pulse=0; draw(now); }
 function kick(){ if(!gl) return; if(REDUCE){ S.K=1; draw(performance.now()); return; } if(!raf) raf=requestAnimationFrame(loop); }
 function stop(){ cancelAnimationFrame(raf); raf=0; }
 document.addEventListener("visibilitychange",()=>{ document.hidden?stop():kick(); });

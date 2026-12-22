@@ -28,3 +28,11 @@ def imp(m):
 b2=re.sub(r'([^{}]+)\{([^{}]*)\}',imp,re.sub(r'(\d)\.(\d)00\b',r'\1.\2',b))
 open(os.path.join(HERE,'..','v27.css'),'w').write(a.rstrip()+"\n\n/* ================= 2) Componenti storici ridisegnati ================= */\n@layer over27{\n"+b2.strip()+"\n}\n")
 print(len(a),len(b2))
+
+# La direzione artistica "Ottocento 2027": stessa regola, in un foglio a parte (css/arte.css).
+pa,pb=os.path.join(HERE,'arte-base.css'),os.path.join(HERE,'arte-over.css')
+if os.path.exists(pa) and os.path.exists(pb):
+    a=open(pa).read(); b=open(pb).read()
+    b2=re.sub(r'([^{}]+)\{([^{}]*)\}',imp,re.sub(r'/\*.*?\*/','',b,flags=re.S))
+    open(os.path.join(HERE,'..','arte.css'),'w').write(a.rstrip()+"\n\n@layer over27{\n"+b2.strip()+"\n}\n")
+    print('arte',len(a),len(b2))

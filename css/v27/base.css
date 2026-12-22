@@ -72,20 +72,18 @@ hr{border:0;border-top:1px solid var(--filo);margin:24px 0}
 @keyframes lx-kb{from{scale:1.02}to{scale:1.13}}
 @keyframes lx-par{to{translate:0 16%}}
 @keyframes lx-tap{0%{opacity:.6;scale:.15}100%{opacity:0;scale:1}}
-@keyframes lx-tw{0%,100%{opacity:.12;scale:.6}50%{opacity:1;scale:1}}
+@keyframes lx-tw{0%,100%{opacity:.15}50%{opacity:1}}
 @keyframes lx-dawn{from{translate:-9% 0;opacity:.65}to{translate:9% 5%;opacity:1}}
 @keyframes lx-sheen{0%{translate:-130% 0}14%,100%{translate:260% 0}}
 @keyframes lx-result{0%{opacity:0;scale:.96;filter:brightness(1.9)}55%{filter:brightness(1.15)}100%{opacity:1;scale:1;filter:brightness(1)}}
 @keyframes lx-wheel{from{opacity:0;rotate:-30deg;scale:.88}to{opacity:1;rotate:0deg;scale:1}}
-@keyframes lx-stars{from{translate:0 3%}to{translate:0 -3%}}
 @keyframes lx-menu{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
 @keyframes lx-pop{0%{scale:.92}60%{scale:1.05}100%{scale:1}}
 .lx-tap{position:fixed;z-index:400;left:0;top:0;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(closest-side,oklch(.93 .07 70/.42),oklch(.85 .1 70/.12) 46%,transparent 70%)}
 .lx-tap.go{animation:lx-tap .75s var(--out) both}
-.lx-tw{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px oklch(.95 .03 260/.8);animation:lx-tw 5s ease-in-out infinite}
-.lx-tw.big{width:3px;height:3px;box-shadow:0 0 12px 3px oklch(.95 .05 80/.7)}
-.lx-dawn{position:absolute;left:10%;top:-32vh;width:80%;height:72vh;border-radius:50%;background:radial-gradient(closest-side,oklch(.88 .08 70/.13),transparent);animation:lx-dawn 22s ease-in-out infinite alternate}
-.lx-read{position:absolute;left:0;right:0;bottom:-1px;height:2px;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,transparent,var(--alba) 30%,#fff);box-shadow:0 0 10px var(--alba);opacity:.9;pointer-events:none}
+.lx-tw{position:absolute;inset:0;animation:lx-tw 6.5s ease-in-out infinite;will-change:opacity}
+.lx-tw.b{animation-duration:9s;animation-delay:-4s}
+.lx-read{position:absolute;left:0;right:0;bottom:-1px;height:2px;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,transparent,var(--alba) 30%,#fff);box-shadow:0 0 10px var(--alba);opacity:.9;pointer-events:none;will-change:transform;transition:transform .18s linear}
 html.lx-on .h27-sky>svg{animation:lx-wheel 1.7s var(--out) both;transform-origin:50% 50%}
 html.lx-on .h27-hello{animation:lx-menu .8s var(--out) both}
 html.lx-on .h27-say .lw{display:inline-block;animation:lx-word .9s var(--out) both;animation-delay:calc(var(--i) * 45ms + 500ms)}
@@ -97,7 +95,6 @@ html.lx-on .x-uni.on .x-item:nth-child(5){animation-delay:160ms}
 html.lx-on .x-uni.on .x-item:nth-child(6){animation-delay:200ms}
 html.lx-on .x-uni.on .x-item:nth-child(n+7){animation-delay:240ms}
 @supports (animation-timeline:scroll()){
-html.lx-on .x-ae-stars{scale:1.08;animation:lx-stars linear both;animation-timeline:scroll(root)}
 }
 /* ================= Il libro ================= */
 :root{--lb-fs:1}
