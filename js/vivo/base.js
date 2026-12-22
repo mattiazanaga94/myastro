@@ -203,6 +203,27 @@ V.ORN={fregio:FR,canto:CA};
 V.fregio=function(cls){ const half=FR.map(([d,w],i)=>`<path pathLength="1" d="${d}" stroke-width="${w}" style="--i:${i}"/>`).join("")+`<circle class="f" cx="300" cy="22" r="1.6"/><circle class="f" cx="312" cy="22" r=".9"/>`;
   return `<svg class="vv-fregio ${cls||""}" viewBox="0 0 320 44" aria-hidden="true"><g>${half}</g><g transform="translate(320 0) scale(-1 1)">${half}</g><path pathLength="1" d="M160 10l7 12-7 12-7-12z" stroke-width="1"/><path class="f" d="M160 16l3.5 6-3.5 6-3.5-6z"/></svg>`; };
 
+/* ---------- account: come si uniscono i progressi di due telefoni dello stesso conto ---------- */
+const mx=(a,b)=>{ const o=Object.assign({},a||{}); Object.keys(b||{}).forEach(k=>{ o[k]=Math.max(+o[k]||0,+b[k]||0); }); return o; };
+const un=(a,b)=>Object.assign({},b||{},a||{});
+V.merge=function(a,b){ if(!a||typeof a!=="object") return b; if(!b||typeof b!=="object") return a;
+  const hi=(+b.xp||0)>(+a.xp||0)?b:a, o=JSON.parse(JSON.stringify(hi)); o.xp=Math.max(+a.xp||0,+b.xp||0);
+  const ga=a.g, gb=b.g; o.g=ga&&gb?(String(ga.born||"9")<=String(gb.born||"9")?ga:gb):(ga||gb||null);
+  o.st={}; new Set([...Object.keys(a.st||{}),...Object.keys(b.st||{})]).forEach(k=>{ const x=(a.st||{})[k]||{}, y=(b.st||{})[k]||{};
+    o.st[k]={n:mx(x.n,y.n),d:un(x.d,y.d),ch:[...new Set([...(x.ch||[]),...(y.ch||[])])],done:un(x.done,y.done)}; const s=[x.seal,y.seal].filter(Boolean).sort()[0]; if(s) o.st[k].seal=s; });
+  o.y={}; new Set([...Object.keys(a.y||{}),...Object.keys(b.y||{})]).forEach(k=>{ const x=(a.y||{})[k]||{}, y=(b.y||{})[k]||{}; o.y[k]={d:un(x.d,y.d),n:mx(x.n,y.n),c:mx(x.c,y.c)}; const ar=[...new Set([...(x.a||[]),...(y.a||[])])]; if(ar.length) o.y[k].a=ar.slice(0,400); });
+  const da=a.duo||{d:{}}, db=b.duo||{d:{}}; if(da.cid&&db.cid&&da.cid!==db.cid) o.duo=JSON.parse(JSON.stringify(a.duo));
+  else{ const dd={}; new Set([...Object.keys(da.d||{}),...Object.keys(db.d||{})]).forEach(k=>{ const x=(da.d||{})[k]||{}, y=(db.d||{})[k]||{}, e={}; ["a","b","ta","tb"].forEach(f=>{ const v=x[f]!==undefined&&x[f]!==""?x[f]:y[f]; if(v!==undefined) e[f]=v; }); dd[k]=e; });
+    o.duo=Object.assign({},db,da,{d:dd,best:Math.max(+da.best||0,+db.best||0),mil:Math.max(+da.mil||0,+db.mil||0)}); const mie=[...new Set([da.me,db.me,...(da.mie||[]),...(db.mie||[])].filter(Boolean))].sort(); if(mie.length){ o.duo.me=mie[0]; o.duo.mie=mie; } }
+  const ya=a.day||{}, yb=b.day||{}; if(ya.k===yb.k) o.day=Object.assign({},yb,ya,{n:mx(ya.n,yb.n),xp:mx(ya.xp,yb.xp),done:un(ya.done,yb.done),full:ya.full||yb.full}); else o.day=String(ya.k||"")>String(yb.k||"")?ya:yb;
+  o.up=null; return o; };
+(MA.CONTO_UNISCI=MA.CONTO_UNISCI||{})["myastro.v1#vv"]=V.merge;
+window.addEventListener("ma:dati",()=>{ try{ const pg=(location.hash.split("/")[1]||""); if(["guida","stagione","duo","anno"].includes(pg)&&!document.documentElement.classList.contains("prat-open")) U.route(); }catch(e){} });
+/* una riga per la notifica del giorno: solo quando c'è qualcosa di tuo da dire, e non tutti i giorni */
+(MA.AVVISO_RIGHE=MA.AVVISO_RIGHE||[]).push(function(data,ctx){ try{ if(ctx&&ctx.lingua&&String(ctx.lingua).slice(0,2)!=="it") return ""; const v=st(), dt=new Date(data||Date.now()), n=Math.floor((isNaN(dt)?Date.now():+dt)/864e5);
+    const r=V.duoRun?V.duoRun():null; if(r&&r.run>0&&v.duo.other&&n%2===0) return `Serie a due di ${r.run} ${r.run===1?"giorno":"giorni"}: oggi c'è una domanda nuova per te e ${v.duo.other}.`;
+    if(v.g&&v.g.name&&n%3===0) return `${v.g.name} ti aspetta sotto il cielo di oggi.`; }catch(e){} return ""; });
+
 /* ---------- piccoli aiuti condivisi dalle mie pagine ---------- */
 V.sfx=n=>{ try{ MA.audio&&MA.audio.sfx&&MA.audio.sfx(n); }catch(e){} };
 V.buzz=n=>{ try{ navigator.vibrate&&navigator.vibrate(n||8); }catch(e){} };

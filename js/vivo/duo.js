@@ -70,6 +70,31 @@ function done(date){ const d=D(), r=run(); if(r.run>(d.best||0)) d.best=r.run; V
   const m=MILE.filter(x=>x<=r.run).pop(); if(m&&m>(d.mil||0)){ d.mil=m; V.log("missione",1,{xp:10+m}); V.reward(20+m*2,m>=30?"radioso":m>=7?"alba":null,"Serie a due di "+m+" giorni"); (V.toast||U.toast)(`Serie a due: ${m} giorni di fila`); }
   V.save(); V.emit("duo",{date,run:r.run}); }
 
+/* ---------- con l'account: le risposte si scambiano da sole ----------
+   Se tutti e due hanno l'account attivo, le risposte passano da una stanza condivisa e cifrata (MA.conto.stanza),
+   aperta dal codice di coppia che conoscono solo i due telefoni. Il link serve solo la prima volta, per conoscersi. */
+const conto=()=>{ try{ const c=MA.conto; return c&&c.stanza&&c.stato&&c.stato().disponibile?c:null; }catch(e){ return null; } };
+V.duoConto=()=>!!conto();
+const okAns=(k,a)=>{ const q=question(k); return q.type==="t"?(a===0||a===1):(typeof a==="string"&&a.length>0&&a.length<=320); };
+let syncing=false, lastSync=0;
+async function sync(force){ const d=D(), c=conto(); if(!c||!d.cid||syncing) return false; if(!force&&Date.now()-lastSync<20000) return false;
+  syncing=true; lastSync=Date.now(); let changed=false;
+  try{ const room=c.stanza("myastro-duo-"+d.cid), me=d.me||(d.me=newCid()), nome=myName().slice(0,20), from=V.iso(V.addDays(new Date(),-45));
+    const mine={}; Object.keys(d.d).forEach(k=>{ if(k>=from&&has(d.d[k].a)) mine[k]=d.d[k].a; });
+    let doc=await room.leggi(); if(!doc||typeof doc!=="object") doc=null;
+    const need=!doc||!doc.p||!doc.p[me]||doc.p[me].n!==nome||Object.keys(mine).some(k=>!doc.d||!doc.d[k]||doc.d[k][me]===undefined);
+    if(need) await room.scrivi(old=>{ const o=old&&typeof old==="object"?old:{}; o.v=1; o.p=o.p||{}; o.p[me]={n:nome}; o.d=o.d||{};
+      Object.keys(mine).forEach(k=>{ (o.d[k]=o.d[k]||{})[me]=mine[k]; }); Object.keys(o.d).forEach(k=>{ if(k<from) delete o.d[k]; }); doc=o; return o; });
+    if(doc&&doc.d){ const ou=Object.keys(doc.p||{}).filter(x=>x!==me&&doc.p[x]&&!(d.mie||[]).includes(x))[0];
+      if(ou){ const on=String(doc.p[ou].n||"").slice(0,24); if(on&&d.other!==on){ d.other=on; changed=true; }
+        Object.keys(doc.d).sort().forEach(k=>{ const a=doc.d[k]&&doc.d[k][ou]; if(a===undefined||k>V.day()||!/^\d{4}-\d\d-\d\d$/.test(k)||!okAns(k,a)) return;
+          const e=d.d[k]||(d.d[k]={}); if(has(e.b)) return; const was=complete(e); e.b=a; e.tb=Date.now(); changed=true; if(!was&&complete(e)) done(k); }); } }
+    if(changed||need) V.save();
+  }catch(e){ console.warn("vivo duo",e); }
+  syncing=false; return changed; }
+V.duoSync=sync;
+V.on("pagina",e=>{ if(e.page==="home"||e.page==="coppia") sync(); });
+
 /* ---------- la pagina ---------- */
 U.P.duo=arg=>{ if(arg&&arg!=="diario"){ const o=dec(arg); if(valid(o)) take(o); else notice={k:"rotto"}; try{ history.replaceState(null,"",base()+"#/duo"); }catch(e){} }
   const d=D(), today=V.day(), yest=V.iso(V.addDays(new Date(),-1)), r=run(), o=otherName(), ey=d.d[yest]||{};
@@ -85,7 +110,7 @@ U.P.duo=arg=>{ if(arg&&arg!=="diario"){ const o=dec(arg); if(valid(o)) take(o); 
    ${openY?`<h2 class="vv-sub2">Ieri è rimasta aperta</h2>${card(yest,false)}`:""}
    <details class="vv-paste"><summary>Hai ricevuto un link e non si è aperto qui?</summary><p class="vv-dim">Succede se l'app è installata sulla schermata del telefono. Copia il link ricevuto e incollalo qui sotto.</p><label class="vv-in"><textarea id="vv-paste" placeholder="Incolla qui il link"></textarea></label><button class="btn ghost" id="vv-paste-go">Apri la risposta</button></details>
    <section class="vv-sec"><h2>Il vostro diario</h2>${diary.length?`<p class="vv-dim">Le domande a cui avete risposto tutti e due, dalla più recente.</p><div class="vv-diary">${diary.slice(0,60).map(k=>entry(k)).join("")}</div>`:`<p class="vv-dim">Qui restano, giorno dopo giorno, le vostre risposte: tra un anno sarà una delle cose più belle da rileggere insieme.</p>`}</section>
-   <section class="vv-sec vv-capire"><h2>Come funziona</h2><p>Rispondi, poi manda il link che compare: su WhatsApp o dove preferite. Chi lo apre vede la stessa domanda e risponde a sua volta, poi ti rimanda il suo link. Quando ci sono tutte e due, le risposte si aprono e il giorno entra nella serie.</p><p>Per completare un giorno avete tempo fino alla sera del giorno dopo: così la serie regge anche con fusi orari e turni diversi. Le risposte viaggiano dentro al link, da un telefono all'altro: non vengono inviate a nessun server.</p>${d.cid?`<p><button class="vv-link" id="vv-unlink">Sciogli questo legame e ricomincia con un'altra persona</button></p>`:""}</section>
+   <section class="vv-sec vv-capire"><h2>Come funziona</h2><p>Rispondi, poi manda il link che compare: su WhatsApp o dove preferite. Chi lo apre vede la stessa domanda e risponde a sua volta, poi ti rimanda il suo link. Quando ci sono tutte e due, le risposte si aprono e il giorno entra nella serie.</p><p>Per completare un giorno avete tempo fino alla sera del giorno dopo: così la serie regge anche con fusi orari e turni diversi. ${V.duoConto()?"Con l'account attivo su tutti e due i telefoni, dopo il primo link le risposte si scambiano da sole: viaggiano cifrate, e solo i vostri due telefoni possono leggerle.":"Le risposte viaggiano dentro al link, da un telefono all'altro: non vengono inviate a nessun server."}</p>${d.cid?`<p><button class="vv-link" id="vv-unlink">Sciogli questo legame e ricomincia con un'altra persona</button></p>`:""}</section>
   </div>`; };
 function note(){ const n=notice; if(!n) return ""; const who=esc(n.n||"");
   const t={altro:`Questo link arriva da <b>${who}</b>, ma qui hai già una serie aperta${otherName()?" con "+esc(otherName()):""}. <button class="btn ghost" id="vv-switch">Passa a ${who}</button>`,
@@ -100,7 +125,7 @@ function card(date,isToday){ const d=D(), q=question(date), e=d.d[date]||{}, o=o
     return `<article class="vv-q done" data-date="${date}">${head}<div class="vv-two"><div><small>${esc(myName())}</small><p>${ansHtml(q,e.a)}</p></div><div><small>${esc(o)}</small><p>${ansHtml(q,e.b)}</p></div></div>${q.type==="t"?`<p class="vv-same">${same?"Stessa scelta: oggi siete in sintonia.":"Scelte diverse: raccontatevi il perché."}</p>`:""}
      <div class="vv-send"><p class="vv-dim">Dall'altra parte non si vede ancora la tua? Rimanda il link.</p>${sendBtns(date)}</div></article>`; }
   if(has(e.a)) return `<article class="vv-q wait" data-date="${date}">${head}<div class="vv-two"><div><small>${esc(myName())}</small><p>${ansHtml(q,e.a)}</p></div><div class="att"><small>${esc(o)}</small><p>In attesa</p></div></div>
-     <div class="vv-send"><p><b>Manda la tua risposta.</b> ${d.other?esc(o)+" la vedrà":"Chi riceve il link la vedrà"} solo dopo aver risposto.</p>${sendBtns(date)}</div></article>`;
+     <div class="vv-send">${V.duoConto()&&d.other?`<p><b>La tua risposta è partita.</b> Quella di ${esc(o)} arriva qui da sola appena risponde. Se vuoi, avvisa con il link.</p>`:`<p><b>Manda la tua risposta.</b> ${d.other?esc(o)+" la vedrà":"Chi riceve il link la vedrà"} solo dopo aver risposto.</p>`}${sendBtns(date)}</div></article>`;
   return `<article class="vv-q ask" data-date="${date}">${head}${has(e.b)?`<p class="vv-got">${esc(o)} ha già risposto. La sua risposta si apre appena rispondi tu.</p>`:""}
     ${q.type==="t"?`<div class="vv-ab">${q.opt.map((x,i)=>`<button data-a="${i}">${esc(x)}</button>`).join("")}</div>`
     :`<label class="vv-in wide"><span>La tua risposta, con parole tue</span><textarea maxlength="280" placeholder="Scrivi qui"></textarea></label><button class="btn gold" data-send>Rispondi</button>`}</article>`; }
@@ -110,7 +135,8 @@ function entry(k){ const d=D(), e=d.d[k], q=question(k), o=otherName()||"L'altra
 const shareText=date=>{ const d=D(), e=d.d[date]||{}; return has(e.a)?`${myName()} ha risposto alla domanda di oggi su MyAstro. La sua risposta si apre quando rispondi anche tu:`:`${myName()} ti invita su MyAstro: una domanda al giorno, per voi due.`; };
 
 U.A.duo=()=>{ const d=D(); notice=null;
-  const answer=(date,a)=>{ if(!d.cid){ d.cid=newCid(); d.since=V.day(); } const e=d.d[date]||(d.d[date]={}); if(has(e.a)) return; e.a=a; e.ta=Date.now(); V.save(); V.log("duo",1); V.sfx("magic"); V.buzz(12); if(complete(e)){ done(date); V.burst(); } U.route(); };
+  sync().then(ch=>{ if(ch&&/^#\/duo/.test(location.hash)&&!document.querySelector(".vv-q.ask textarea:focus")){ const ta=document.querySelector(".vv-q.ask textarea"); if(!ta||!ta.value) U.route(); } });
+  const answer=(date,a)=>{ if(!d.cid){ d.cid=newCid(); d.since=V.day(); } const e=d.d[date]||(d.d[date]={}); if(has(e.a)) return; e.a=a; e.ta=Date.now(); V.save(); V.log("duo",1); V.sfx("magic"); V.buzz(12); if(complete(e)){ done(date); V.burst(); } U.route(); sync(true).then(ch=>{ if(ch&&/^#\/duo/.test(location.hash)) U.route(); }); };
   $$(".vv-q.ask").forEach(c=>{ const date=c.dataset.date;
     $$(".vv-ab button",c).forEach(b=>b.onclick=()=>answer(date,+b.dataset.a));
     const s=$("[data-send]",c), ta=$("textarea",c); if(s) s.onclick=()=>{ const t=ta.value.trim(); if(t.length<2){ U.toast("Scrivi almeno una parola: è per chi ami"); ta.focus(); return; } answer(date,t.slice(0,280)); }; });
