@@ -1,0 +1,50 @@
+/* componenti storici: ogni dichiarazione riceve !important dal generatore */
+html.arte .section>h2{text-align:center;font-size:clamp(1.9rem,8vw,2.7rem);text-wrap:balance}
+html.arte .section>h2::after{display:none}
+html.arte .eyebrow{font:400 1.5rem/1.05 var(--script);font-stretch:100%;letter-spacing:0;color:var(--oro-ch);margin:0 0 4px}
+html.arte .hero{justify-content:flex-end;align-items:center;text-align:center}
+html.arte .hero .eyebrow{font-size:1.72rem;color:var(--oro-ch);text-shadow:0 1px 14px rgba(4,5,13,.95)}
+html.arte .hero h1{max-width:13ch;margin:.06em auto .16em;text-wrap:balance}
+html.arte .hero p{margin:0 auto;max-width:34ch;text-wrap:pretty}
+html.arte .hero .stat,html.arte .hero .chips{justify-content:center}
+html.arte .hero .ar-ros{position:absolute;z-index:0;left:50%;bottom:-6%;width:min(118vw,620px);translate:-50% 0;opacity:.34;z-index:0}
+html.arte .card{border:1px solid transparent;border-image:var(--ar-cornice) 72 / 26px / 0 stretch;border-radius:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.016) 0 1px,transparent 1px 5px),linear-gradient(180deg,rgba(230,196,134,.05),rgba(255,255,255,.012)),oklch(.16 .035 272/.7);box-shadow:0 18px 40px -26px #000}
+html.arte .card.img-card{border-image:none;border-color:transparent}
+html.arte .panel{border:1px solid transparent;border-image:var(--ar-cornice) 72 / 34px / 0 stretch;border-radius:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.014) 0 1px,transparent 1px 5px),linear-gradient(180deg,rgba(230,196,134,.045),rgba(255,255,255,.01)),oklch(.14 .035 272/.78);box-shadow:0 22px 50px -30px #000;padding:clamp(24px,6vw,36px) clamp(20px,5vw,34px)}
+html.arte .result,html.arte .reveal{border:1px solid transparent;border-image:var(--ar-cornice-2) 72 / 44px / 0 stretch;border-radius:0;background:radial-gradient(90% 60% at 50% 0%,rgba(230,196,134,.14),transparent 70%),repeating-linear-gradient(135deg,rgba(255,255,255,.016) 0 1px,transparent 1px 5px),oklch(.15 .04 272/.86);box-shadow:0 30px 70px -34px rgba(230,196,134,.5);padding-top:34px}
+html.arte .note{border-radius:0;border-left:0;background:linear-gradient(90deg,rgba(230,196,134,.1),rgba(230,196,134,.03));box-shadow:inset 2px 0 0 var(--oro),inset 5px 0 0 rgba(8,10,26,.6),inset 6px 0 0 var(--oro-filo);padding:16px 18px 16px 22px}
+html.arte .quote{border-left:0;padding:8px 0;text-align:center;font-size:1.4rem}
+html.arte .btn{border-radius:4px;border-color:var(--oro-filo);background:rgba(230,196,134,.06);box-shadow:inset 0 0 0 3px rgba(8,10,26,.55),inset 0 0 0 4px rgba(230,196,134,.2);font:500 1rem/1.15 var(--sans)}
+html.arte .btn.gold{background:linear-gradient(180deg,#fbf0d2,#e9c784 55%,#d2a55b);color:#231704;border-color:rgba(120,84,24,.5);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4),inset 0 0 0 3px rgba(96,64,14,.45),0 12px 30px -12px rgba(230,196,134,.7)}
+html.arte .btn.gold:hover,html.arte .btn.gold:active,html.arte .btn.gold:focus-visible{background:linear-gradient(180deg,#fff7e2,#efd193 55%,#d9ad63);color:#231704;border-color:rgba(120,84,24,.5)}
+html.arte .chip,html.arte .chips button,html.arte .tapsel button{border-radius:3px}
+html.arte hr{border:0;height:30px;background:var(--ar-fregio) center/contain no-repeat;opacity:.9;margin:26px auto}
+html.arte .footer{border-top:0;text-align:center;margin-left:auto;margin-right:auto;padding-top:6px}
+html.arte .big-num{font-style:italic}
+html.arte .tag,html.arte .badge-pill{border-radius:3px}
+html.arte input[type="text"],html.arte input[type="date"],html.arte input[type="time"],html.arte input[type="search"],html.arte textarea,html.arte select{border-radius:4px}
+html.arte .hero>.fg-box{margin:0 auto 2px}
+html.arte .tcard .back-f{background:var(--ar-rosone-2) center/74% no-repeat,var(--ar-rosone) center/150% no-repeat,radial-gradient(70% 55% at 50% 50%,rgba(230,196,134,.16),transparent 70%),linear-gradient(160deg,#141737,#090b1f);border:1px solid transparent;border-image:var(--ar-cornice) 72 / 24px / 0 stretch;border-radius:5px;box-shadow:inset 0 0 0 4px #0a0c20,inset 0 0 0 5px rgba(230,196,134,.35),0 14px 30px -14px #000}
+html.arte .tcard .back-f::after{color:var(--oro-ch);font-size:2rem;text-shadow:0 0 16px rgba(230,196,134,.8)}
+html.arte .tcard .face{border-radius:5px}
+html.arte .onb .mode{border-radius:4px}
+
+/* ingresso: le quattro domande come frontespizio */
+html.arte .onb{padding:46px 26px 40px;margin-top:22px;background:linear-gradient(180deg,oklch(.2 .04 285/.82),oklch(.12 .03 285/.92))}
+html.arte .onb::before{opacity:.28;filter:brightness(.7) saturate(.6);animation:none;transform:none}
+html.arte .onb::after{display:none}
+html.arte .onb .big-glyph{font-size:2.4rem;color:var(--oro);min-height:0;margin-bottom:6px}
+html.arte .onb input,html.arte input:not([type]),html.arte .mp-code input,html.arte .mp-chat input{border-radius:4px}
+html.arte .onb input{border:1px solid var(--oro-filo);background:oklch(1 0 0/.04);box-shadow:inset 0 0 0 3px oklch(0 0 0/.25)}
+html.arte .onb .fg-box.ar-testa{margin:2px 0 12px}
+/* stanze a distanza */
+html.arte .mp-head,html.arte .mp-chat,html.arte .mp-stage,html.arte .mp-big,html.arte .mp-analysis{border-radius:5px;border:1px solid var(--oro-filo);box-shadow:inset 0 0 0 4px oklch(0 0 0/.22),inset 0 0 0 5px oklch(.85 .08 85/.14)}
+html.arte .mp-act,html.arte .mp-card,html.arte .mp-die,html.arte .mp-o,html.arte .mp-tc .fr{border-radius:4px}
+html.arte .mp-fx button,html.arte .mp-st{border-radius:4px}
+html.arte .onb .eyebrow{font-size:1.32rem;white-space:normal;line-height:1.15}
+/* ultimi tondi: suggerimenti, schede a linguetta, ricerca del menu */
+html.arte .sugg button,html.arte .chips-tabs button,html.arte .wk-rl a,html.arte .x-more,html.arte .x-feats a,html.arte .lb-promo em{border-radius:4px}
+html.arte .x-q{border-radius:5px;border-color:var(--oro-filo)}
+html.arte .x-q input{border-radius:0;border:0;background:none;box-shadow:none}
+html.arte .tthumb,html.arte .x-row img{border-radius:3px}
+html.arte .x-row{border-radius:5px}
